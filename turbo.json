@@ -2,12 +2,8 @@
   "$schema": "https://turborepo.com/schema.json",
   "globalPassThroughEnv": ["HUSKY", "npm_config_registry", "pnpm_config_registry"],
   "tasks": {
-    "generate": {
-      "outputs": ["src/generated/**"]
-    },
     "build": {
-      "outputs": ["dist/**"],
-      "dependsOn": ["generate"]
+      "outputs": ["dist/**"]
     },
     "pack:tarball": {
       "dependsOn": ["build"],
@@ -24,25 +20,23 @@
       "dependsOn": ["lint:publint"],
       "cache": false
     },
-    "lint:type": {
-      "dependsOn": ["generate"]
-    },
+    "lint:type": {},
     "lint:oxlint": {
       "env": ["TSRS_FAST"],
-      "cache": false,
-      "dependsOn": ["generate"]
+      "cache": false
     },
     "lint:oxfmt": {
       "cache": false
     },
     "ci:lint": {
-      "dependsOn": ["lint:type", "lint:oxlint", "lint:oxfmt"]
+      "dependsOn": ["check:generated", "lint:type", "lint:oxlint", "lint:oxfmt"]
     },
-    "test:unit": {
-      "dependsOn": ["generate"]
-    },
+    "test:unit": {},
     "ci:test": {
       "dependsOn": ["test:unit"]
+    },
+    "check:generated": {
+      "cache": false
     }
   }
 }

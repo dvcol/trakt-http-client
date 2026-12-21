@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtempDisposable, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 
+import { defineOxfmtConfig } from '@dvcol/lint-config/oxfmt';
 import { generateClient } from '@dvcol/open-api-fetch-client/generate';
+import { format } from 'oxfmt';
 
 import { ALIASES } from './operations.ts';
 import contract from '../contracts/trakt.json' with { type: 'json' };
 
 const SUCCESS = 200;
 const OUTPUT = 'src/generated/api.ts';
-const INPUT = '.local/normalized.json';
+const HEADER = '// Generated from contracts/trakt.json by pnpm run generate. Do not edit by hand.';
 
 // Resolve the two wire models by operation ID so moving a path preserves the client surface.
 const operations = Object.values(contract.paths);
@@ -28,13 +32,26 @@ viewing.type = 'string';
 selection.ids.items.type = 'string';
 selection.ids.items.format = 'decimal-id';
 
-await mkdir('src/generated', { recursive: true });
-await mkdir('.local', { recursive: true });
-await writeFile(INPUT, JSON.stringify(contract));
-const options = { input: INPUT, output: OUTPUT, aliases: ALIASES };
-await generateClient(options);
+/** Render into a temporary directory so verification never overwrites the source being checked. */
+async function render(input: string, output: string): Promise<string> {
+  await generateClient({ input, output, aliases: ALIASES });
+  const source = await readFile(output, 'utf8');
+  const { code, errors } = await format(OUTPUT, `${HEADER}\n${source}`, defineOxfmtConfig());
+  if (errors.length > 0) throw new AggregateError(errors, 'Invalid generated Trakt client');
+  return code;
+}
+
+await using directory = await mkdtempDisposable(path.join(tmpdir(), 'trakt-api-'));
+const input = path.join(directory.path, 'normalized.json');
+const output = path.join(directory.path, 'api.ts');
+await writeFile(input, JSON.stringify(contract));
+const generated = await render(input, output);
 if (process.argv.includes('--check')) {
-  const first = await readFile(OUTPUT, 'utf8');
-  await generateClient(options);
-  assert.equal(await readFile(OUTPUT, 'utf8'), first);
+  const repeated = await render(input, output);
+  if (repeated !== generated) throw new Error('Trakt client generation is not deterministic');
+  const tracked = await readFile(OUTPUT, 'utf8');
+  if (tracked !== generated) throw new Error('Stale src/generated/api.ts. Run pnpm run generate and commit the updated source.');
+} else {
+  await mkdir(path.dirname(OUTPUT), { recursive: true });
+  await writeFile(OUTPUT, generated);
 }

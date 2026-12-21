@@ -38,11 +38,13 @@ pnpm exec tsc -p .local/open-api-fetch-client/tsconfig.build.json
 pnpm run verify
 ```
 
-The generated module stays out of Git. Run `pnpm run generate` after changing the contract. The [consumer fixture](fixtures/consumer.ts) resolves local sources in the editor. Its package test copies only the TypeScript entry into a clean project and checks it against the installed tarball without Orval or local type aliases.
+Git tracks the [selected contract](contracts/trakt.json) and the [generated client](src/generated/api.ts) together. `pnpm run build` compiles the checked-in source directly. The npm tarball includes JavaScript and declarations under `dist/`. Consumers import `createTrakt` from the package root and need no generator. The [consumer fixture](fixtures/consumer.ts) verifies this in a clean project without Orval or local type aliases.
 
 ## Contract review
 
-Run `pnpm run update:contract` to refresh the selected operations, security schemes and hosts. A missing or duplicate operation ID requires manual review. The weekly and manual workflows run the [breaking change check](https://github.com/oasdiff/oasdiff-action), compare two generations and test intercepted HTTP. Only the normalized JSON snapshot crosses into the draft PR job. Enable GitHub Actions pull request creation in repository settings for that job. Nothing merges or publishes automatically.
+Run `pnpm run update:contract` to refresh the selected operations, security schemes and hosts. A missing or duplicate operation ID requires manual review. Run `pnpm run generate` after a contract, alias or generator change. Review both diffs and commit them together. `pnpm run check:generated` regenerates twice in temporary storage and fails on inconsistent or stale output. It leaves the working tree unchanged.
+
+The weekly and manual workflows [check for breaking changes](https://github.com/oasdiff/oasdiff-action), regenerate the client and test intercepted HTTP. The draft PR job receives only the contract and generated TypeScript. Enable GitHub Actions pull request creation in repository settings for that job. Nothing merges or publishes automatically.
 
 ## Release
 
