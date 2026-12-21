@@ -1,0 +1,31 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "generate": {
+      "outputs": ["src/generated/**", ".local/normalized.json"]
+    },
+    "lint:oxfmt": {},
+    "lint:oxlint": {
+      "dependsOn": ["generate"]
+    },
+    "lint:type": {
+      "dependsOn": ["generate"]
+    },
+    "test:unit": {
+      "dependsOn": ["generate"]
+    },
+    "build": {
+      "dependsOn": ["generate"],
+      "outputs": ["dist/**"]
+    },
+    "pack:tarball": {
+      "dependsOn": ["build"],
+      "outputs": ["trakt-http-client.tgz"],
+      "cache": false
+    },
+    "test:package": {
+      "dependsOn": ["pack:tarball"],
+      "cache": false
+    }
+  }
+}

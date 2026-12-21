@@ -1,0 +1,6 @@
+.local/
+dist/
+node_modules/
+src/generated/
+.turbo/
+*.tgz

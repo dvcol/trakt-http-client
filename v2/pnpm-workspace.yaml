@@ -1,0 +1,11 @@
+registry: https://registry.npmjs.org/
+strictPeerDependencies: true
+minimumReleaseAgeStrict: true
+overrides:
+  # Load the reviewed preset locally until its initial npm release.
+  '@dvcol/lint-config': link:./.local/lint-config
+  # Exercise the packed Fetch runtime and generator while their first release is under review.
+  '@dvcol/open-api-fetch-client': link:./.local/open-api-fetch-client
+allowBuilds:
+  # Tests use the platform binary installed by pnpm without running a download script.
+  esbuild: false

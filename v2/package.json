@@ -1,0 +1,60 @@
+{
+  "name": "@dvcol/trakt-http-client",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Standalone Trakt API client v2 preview",
+  "license": "MIT",
+  "author": "dvcol",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "update:contract": "node scripts/update.ts",
+    "generate": "node scripts/generate.ts",
+    "check:generated": "node scripts/generate.ts --check",
+    "build": "tsc -p tsconfig.build.json",
+    "pack:tarball": "pnpm pack --out trakt-http-client.tgz",
+    "lint": "pnpm run lint:type && pnpm run lint:oxlint && pnpm run lint:oxfmt",
+    "lint:type": "tsc --noEmit",
+    "lint:oxlint": "oxlint",
+    "lint:oxfmt": "oxfmt --check",
+    "lint:commitlint": "commitlint --strict",
+    "test:unit": "vitest run --dir test/unit",
+    "test:package": "vitest run --dir test/package"
+  },
+  "dependencies": {
+    "@dvcol/open-api-fetch-client": "1.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/types": "21.3.0",
+    "@dvcol/lint-config": "1.0.0",
+    "@faker-js/faker": "10.3.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@types/node": "26.6.12",
+    "@types/picomatch": "4.0.2",
+    "execa": "9.6.1",
+    "orval": "8.54.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "tsrs": "7.1.0",
+    "turbo": "2.11.17",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "packageManager": "pnpm@12.30.1"
+}

@@ -1,0 +1,152 @@
+name: 🧪 Trakt v2
+on:
+  pull_request:
+    paths:
+      - v2/**
+      - .github/workflows/trakt-v2.yml
+      - vitest.config.ts
+  push:
+    branches: [main]
+    paths:
+      - v2/**
+      - .github/workflows/trakt-v2.yml
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trakt-v2-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: 🧪 Generate and verify
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: '0'
+      TSRS_FAST: '0'
+      TURBO_TELEMETRY_DISABLED: '1'
+    defaults:
+      run:
+        working-directory: v2
+    outputs:
+      snapshot: ${{ steps.snapshot.outputs.artifact-id }}
+    steps:
+      - name: ⛙ Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The root package still uses the v1 toolchain.
+      - name: 🏗️ Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: v2/.node-version
+          package-manager-cache: false
+
+      - name: 🏗️ Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: v2/package.json
+
+      # ================= 📦 Unpublished dependencies =================
+      - name: ⛙ Checkout the reviewed lint preset
+        uses: actions/checkout@v7
+        with:
+          repository: dvcol/lint-config
+          ref: 04911e558d64c0223c54bb819580d7d36c19f935
+          path: v2/.local/lint-config
+          persist-credentials: false
+
+      - name: ⛙ Checkout the verified Fetch client
+        uses: actions/checkout@v7
+        with:
+          repository: dvcol/open-api-fetch-client
+          ref: 48f0ef155a2c4e2e4fe3ae4ffcced37c20995f3b
+          path: v2/.local/open-api-fetch-client
+          persist-credentials: false
+
+      - name: 🧱 Build the preset
+        working-directory: v2/.local/lint-config
+        run: |
+          pnpm install --ignore-workspace --ignore-scripts --frozen-lockfile
+          pnpm --ignore-workspace run build
+
+      - name: 🧱 Install the client and compile the linked generator
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          pnpm exec tsc -p .local/open-api-fetch-client/tsconfig.build.json
+
+      # ================= 🔎 Upstream contract =================
+      - name: 🔎 Check the official contract
+        id: update
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: pnpm run update:contract
+
+      - name: 📦 Preserve only the normalized snapshot for review
+        id: snapshot
+        if: steps.update.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: trakt-openapi
+          path: v2/contracts/trakt.json
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: 🔎 Report breaking changes including OAuth
+        if: steps.update.outcome == 'success'
+        uses: oasdiff/oasdiff-action/breaking@v0
+        with:
+          base: HEAD:v2/contracts/trakt.json
+          revision: v2/contracts/trakt.json
+          fail-on: ERR
+
+      # ================= 🧪 Consumer verification =================
+      - name: 🧬 Compare two generated clients
+        if: ${{ !cancelled() && (steps.update.outcome == 'success' || steps.update.outcome == 'skipped') }}
+        id: generate
+        run: pnpm run check:generated
+
+      - name: 🧪 Lint, test and install the tarball
+        if: ${{ !cancelled() && steps.generate.outcome == 'success' }}
+        run: pnpm exec turbo run lint:type lint:oxlint lint:oxfmt test:unit test:package
+
+  review:
+    name: 📝 Propose contract updates
+    needs: verify
+    if: >-
+      !cancelled() && needs.verify.outputs.snapshot != '' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # No install or code generation runs in this job with write access.
+      - name: ⛙ Checkout the baseline
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 📦 Download the reviewed input
+        uses: actions/download-artifact@v8
+        with:
+          name: trakt-openapi
+          path: v2/contracts
+
+      - name: 📝 Open or update the draft
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: dvcol/trakt-contract
+          base: main
+          draft: true
+          add-paths: v2/contracts/trakt.json
+          title: 'chore(api): refresh the Trakt contract'
+          commit-message: 'chore(api): refresh the Trakt contract'
+          body: |
+            Review the [upstream contract](https://developer.trakt.tv/openapi.json) and the [verification run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
+            Verification finished with **${{ needs.verify.result }}**. Resolve any incompatible changes before merging.
