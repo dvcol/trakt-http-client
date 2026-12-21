@@ -1,0 +1,48 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalPassThroughEnv": ["HUSKY", "npm_config_registry", "pnpm_config_registry"],
+  "tasks": {
+    "generate": {
+      "outputs": ["src/generated/**"]
+    },
+    "build": {
+      "outputs": ["dist/**"],
+      "dependsOn": ["generate"]
+    },
+    "pack:tarball": {
+      "dependsOn": ["build"],
+      "outputs": ["trakt-http-client.tgz"],
+      "cache": false
+    },
+    "lint:commitlint": {
+      "cache": false
+    },
+    "lint:publint": {
+      "dependsOn": ["pack:tarball"]
+    },
+    "test:package": {
+      "dependsOn": ["lint:publint"],
+      "cache": false
+    },
+    "lint:type": {
+      "dependsOn": ["generate"]
+    },
+    "lint:oxlint": {
+      "env": ["TSRS_FAST"],
+      "cache": false,
+      "dependsOn": ["generate"]
+    },
+    "lint:oxfmt": {
+      "cache": false
+    },
+    "ci:lint": {
+      "dependsOn": ["lint:type", "lint:oxlint", "lint:oxfmt"]
+    },
+    "test:unit": {
+      "dependsOn": ["generate"]
+    },
+    "ci:test": {
+      "dependsOn": ["test:unit"]
+    }
+  }
+}

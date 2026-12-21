@@ -1,0 +1,7 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": { "@dvcol/trakt-http-client": ["../src/index.ts"] }
+  },
+  "include": ["consumer.ts"]
+}

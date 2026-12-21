@@ -1,50 +1,68 @@
 name: ☁️ Publish
+run-name: ☁️ Publish - ${{ github.ref_name }}
 
 on:
-  workflow_call:
-    inputs:
-      commit-hash:
-        description: Commit to checkout
-        required: false
-        type: string
-      tag-name:
-        description: Tag name
-        required: false
-        type: string
   workflow_dispatch:
-    inputs:
-      commit-hash:
-        description: Commit to checkout
-        required: false
-        type: string
-      tag-name:
-        description: Tag name
-        required: false
-        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  publish-npm:
-    name: ☁️ Publish
+  package:
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
-
+    env:
+      HUSKY: '0'
+      TSRS_FAST: '0'
     steps:
-      - name: ⛙ Checkout branch ${{ github.ref }}
-        uses: actions/checkout@v4
+      - name: ⛙ Checkout release
+        uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ inputs.commit-hash || 'main' }}
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: 🚧 Build
-        uses: ./.github/actions/build
+      - name: 🧱 Install
+        uses: dvcol/ci-tools/actions/setup@v1.0.0
 
-      - name: ☁️ Publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          # =================  ☁️ Publish =================
-          # Check status
-          git status
-          git diff --color -U0 | cat
-          
-          # Publish
-          pnpm publish
+      - name: 📦 Verify the release tarball
+        run: pnpm exec turbo run ci:lint ci:test test:package
+
+      - name: 📦 Save verified package
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: package
+          path: |
+            trakt-http-client.tgz
+            .node-version
+            package.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: 📦 Download verified package
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: package
+
+      - name: 🏗️ Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: 🏗️ Setup pnpm
+        uses: pnpm/action-setup@v6.1.1
+
+      - name: ☁️ Publish with npm provenance
+        run: pnpm publish ./trakt-http-client.tgz --access public --provenance --ignore-scripts --no-git-checks

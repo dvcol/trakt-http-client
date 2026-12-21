@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      commitlint:
+        patterns: ['@commitlint/*']
+      generator:
+        patterns: ['orval', '@faker-js/faker', '@modelcontextprotocol/server', '@types/picomatch']
+  - package-ecosystem: github-actions
+    commit-message:
+      prefix: chore(ci)
+    directory: /
+    schedule:
+      interval: weekly

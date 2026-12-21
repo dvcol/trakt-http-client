@@ -105,3 +105,9 @@ dist
 
 # IDE
 .idea
+
+# Local dependencies, generation and package checks
+.local/
+src/generated/
+.turbo/
+*.tsbuildinfo
