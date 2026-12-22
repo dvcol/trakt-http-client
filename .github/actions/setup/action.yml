@@ -12,10 +12,8 @@ runs:
         path: .local/open-api-fetch-client
         persist-credentials: false
 
-    - name: 🧱 Install the pinned tools, lint preset and client
-      uses: dvcol/ci-tools/actions/setup@v1.0.0
-      with:
-        lint-config-ref: 04911e558d64c0223c54bb819580d7d36c19f935
+    - name: 🧱 Install the pinned tools and dependencies
+      uses: dvcol/ci-tools/actions/setup@v2.0.0
 
     - name: 🧱 Compile the linked generator
       shell: bash
