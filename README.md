@@ -50,7 +50,7 @@ The weekly and manual workflows [check for breaking changes](https://github.com/
 
 Run **Release** manually from `main`. Leave **Skip npm publish** checked for a GitHub-only release. The [shared workflow](https://github.com/dvcol/ci-tools) calculates the version from Conventional Commits since the last reachable stable `vX.Y.Z` tag. A fix or performance change bumps the patch, a feature bumps the minor, and a breaking change bumps the major. With no releasable commits, the workflow stops before tagging.
 
-The breaking rewrite after `v1.7.0` selects `2.0.0` even though the manifest already has that version. Run `pnpm run verify` and preview the changelog with `pnpm run release --release-as 2.0.0 --dry-run` for this release. The workflow checks the versioned package before pushing the release commit and annotated tag together.
+The breaking rewrite after `v1.7.0` selects `2.0.0` even though the manifest already has that version. Run `pnpm run verify` and follow the [ci-tools preview instructions](https://github.com/dvcol/ci-tools#preview-a-release) to check the version and changelog locally. The workflow checks the versioned package before pushing the release commit and annotated tag together.
 
 Before going live, replace the local overrides with tested registry dependencies. Remove the temporary source checkouts, linked generator compilation, consumer test override and `local-setup` input. Regenerate the lockfile and verify the tarball from a clean checkout. Publication also checks that the pinned Fetch runtime exists on npm.
 
