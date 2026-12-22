@@ -44,8 +44,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: 🧱 Set up the client and linked dependencies
-        uses: ./.github/actions/setup
+      - name: 🧱 Install
+        uses: dvcol/ci-tools/actions/setup@v2.0.0
 
       - name: 📝 Validate the squash commit title
         if: matrix.task == 'ci:lint' && github.event_name == 'pull_request'
@@ -68,8 +68,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: 🧱 Set up the client and linked dependencies
-        uses: ./.github/actions/setup
+      - name: 🧱 Install
+        uses: dvcol/ci-tools/actions/setup@v2.0.0
 
       # ================= 🔎 Upstream contract =================
       - name: 🔎 Check the official contract

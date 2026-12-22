@@ -181,16 +181,13 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@dvcol/open-api-fetch-client': link:./.local/open-api-fetch-client
-
 importers:
 
   .:
     dependencies:
       '@dvcol/open-api-fetch-client':
-        specifier: link:.local/open-api-fetch-client
-        version: link:.local/open-api-fetch-client
+        specifier: 1.0.0
+        version: 1.0.0(orval@8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7))
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -412,6 +409,15 @@ packages:
       stylelint-order:
         optional: true
       tsrs:
+        optional: true
+
+  '@dvcol/open-api-fetch-client@1.0.0':
+    resolution: {integrity: sha512-XB9upIL/XrYUYR1LZgF8agP7xNRHEOOve8WYPYUMOMTTw22rsT5jerAU3+G5i2qhhflQwFwe9CNQjNcSexTHqA==}
+    engines: {node: '>=26.0.0'}
+    peerDependencies:
+      orval: 8.54.0
+    peerDependenciesMeta:
+      orval:
         optional: true
 
   '@esbuild/aix-ppc64@0.28.2':
@@ -2488,6 +2494,10 @@ snapshots:
       oxfmt: 0.83.0
       oxlint: 1.98.0
       tsrs: 7.1.0
+
+  '@dvcol/open-api-fetch-client@1.0.0(orval@8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7))':
+    optionalDependencies:
+      orval: 8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true

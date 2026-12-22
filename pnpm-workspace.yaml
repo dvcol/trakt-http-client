@@ -4,9 +4,6 @@ minimumReleaseAgeStrict: true
 # We publish @dvcol packages ourselves. Keep the 24-hour wait for third-party releases.
 minimumReleaseAgeExclude:
   - '@dvcol/*'
-overrides:
-  # Exercise the packed Fetch runtime and generator while their first release is under review.
-  '@dvcol/open-api-fetch-client': link:./.local/open-api-fetch-client
 allowBuilds:
   # Tests use the platform binary installed by pnpm without running a download script.
   esbuild: false
