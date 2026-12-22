@@ -22,8 +22,6 @@ jobs:
     permissions:
       contents: write
     uses: dvcol/ci-tools/.github/workflows/release.yml@v2.0.0
-    with:
-      local-setup: true
 
   # Start at the tag so npm provenance refers to the versioned commit.
   publish:

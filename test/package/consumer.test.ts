@@ -12,22 +12,17 @@ import config from '../../tsconfig.json' with { type: 'json' };
 const TIMEOUT = 90_000;
 const ARCHIVE = path.resolve('trakt-http-client.tgz');
 
-/** Install outside the source tree. Only the unpublished runtime uses a local override. */
+/** Install the tarball in a clean consumer project. */
 async function install(cwd: string): Promise<void> {
   const versions = manifest.devDependencies;
   const dependencies = { [manifest.name]: `file:${ARCHIVE}`, typescript: versions.typescript, '@types/node': versions['@types/node'] };
   const consumer = { private: true, type: 'module', packageManager: manifest.packageManager, dependencies };
-  const runtime = path.resolve('.local/open-api-fetch-client');
-  const workspace = {
-    autoInstallPeers: false,
-    registry: 'https://registry.npmjs.org/',
-    overrides: { '@dvcol/open-api-fetch-client': `file:${runtime}` },
-  };
   await writeFile(path.join(cwd, 'package.json'), JSON.stringify(consumer));
-  await writeFile(path.join(cwd, 'pnpm-workspace.yaml'), JSON.stringify(workspace));
+  await copyFile('pnpm-workspace.yaml', path.join(cwd, 'pnpm-workspace.yaml'));
   await writeFile(path.join(cwd, 'tsconfig.json'), JSON.stringify({ compilerOptions: config.compilerOptions, include: ['consumer.ts'] }));
   await copyFile('fixtures/consumer.ts', path.join(cwd, 'consumer.ts'));
-  await run('pnpm', ['install', '--ignore-scripts'], { cwd });
+  // Keep the consumer independent of the generator even when the caller installs peers automatically.
+  await run('pnpm', ['install', '--ignore-scripts', '--config.autoInstallPeers=false'], { cwd });
 }
 
 describe('packed Trakt client', () => {
