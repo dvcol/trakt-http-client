@@ -4,7 +4,6 @@ import type { Trakt, TraktGrant, TraktOptions } from '../../src/index.ts';
 import { vi } from 'vitest';
 import { createTrakt } from '../../src/index.ts';
 
-const LAST = -1;
 const REDIRECT = 'https://test.invalid/auth/trakt';
 const GRANT: TraktGrant = {
   access_token: 'fresh',
@@ -24,14 +23,19 @@ interface Fixture {
 }
 
 /** Keep all traffic intercepted and each simulated account independent. */
-function fixture(): Fixture {
+function fixture(beforeSave?: () => Promise<void>): Fixture {
+  let grant: TraktGrant | undefined;
   const request = vi.fn<typeof fetch>();
-  const save = vi.fn<TraktOptions['save']>().mockReturnValue(Promise.resolve());
-  const clear = vi.fn<TraktOptions['clear']>().mockReturnValue(Promise.resolve());
+  async function persist(value?: TraktGrant): Promise<void> {
+    if (value) await beforeSave?.();
+    grant = value;
+  }
+  const save = vi.fn<TraktOptions['save']>(persist);
+  const clear = vi.fn<TraktOptions['clear']>(async () => persist());
   const options = {
     clientId: 'app',
     redirectUri: REDIRECT,
-    current: (): TraktGrant | undefined => save.mock.calls.at(LAST)?.[0],
+    current: (): TraktGrant | undefined => grant,
     save,
     clear,
     fetch: request,

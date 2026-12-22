@@ -1,3 +1,4 @@
+import type { Fixture } from './fixture.ts';
 import { describe, expect, it, vi, afterEach, beforeEach } from 'vitest';
 import { createTrakt, RateLimit } from '../../src/index.ts';
 import { fixture, GRANT } from './fixture.ts';
@@ -88,12 +89,21 @@ function throttled(seconds: string): Response {
   return new Response(undefined, { status: 429, headers: { 'Retry-After': seconds } });
 }
 
+/** Issue a code through the same account that will poll it. */
+async function deviceFixture(): Promise<Fixture & { device: Awaited<ReturnType<Fixture['client']['oauth']['startDevice']>> }> {
+  const account = fixture();
+  account.request.mockResolvedValueOnce(Response.json(DEVICE));
+  const device = await account.client.oauth.startDevice();
+  account.request.mockClear();
+  return { ...account, device };
+}
+
 describe('device polling', () => {
   it('respects Retry-After before sending another device token request', async () => {
     expect.assertions(3);
-    const { client, request, save } = fixture();
+    const { client, device, request, save } = await deviceFixture();
     request.mockResolvedValueOnce(throttled('10')).mockResolvedValueOnce(Response.json(GRANT));
-    const poll = client.oauth.poll({ ...DEVICE, expiresAt: Date.now() + 60_000 });
+    const poll = client.oauth.poll(device);
     await vi.advanceTimersByTimeAsync(10_999);
     expect(request).toHaveBeenCalledOnce();
     await vi.advanceTimersByTimeAsync(1);
@@ -104,19 +114,19 @@ describe('device polling', () => {
 
   it('stops without retrying when the throttle would outlive the device code', async () => {
     expect.assertions(2);
-    const { client, request } = fixture();
+    const { client, device, request } = await deviceFixture();
     request.mockResolvedValueOnce(throttled('90')).mockResolvedValueOnce(Response.json(GRANT));
-    const poll = client.oauth.poll({ ...DEVICE, expiresAt: Date.now() + 60_000 });
+    const poll = client.oauth.poll(device);
     await Promise.all([expect(poll).rejects.toThrow('expired_token'), vi.advanceTimersByTimeAsync(4000)]);
     expect(request).toHaveBeenCalledOnce();
   });
 
   it('drops a device token arriving after sign-out', async () => {
     expect.assertions(2);
-    const { client, request, save } = fixture();
+    const { client, device, request, save } = await deviceFixture();
     const response = Promise.withResolvers<Response>();
     request.mockReturnValueOnce(response.promise);
-    const poll = client.oauth.poll({ ...DEVICE, expiresAt: Date.now() + 60_000 });
+    const poll = client.oauth.poll(device);
     await vi.advanceTimersByTimeAsync(1000);
     await client.oauth.revoke();
     response.resolve(Response.json(GRANT));

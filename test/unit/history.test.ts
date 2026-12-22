@@ -65,16 +65,24 @@ describe('movie lists', () => {
     expect(request).toHaveBeenCalledTimes(2);
   });
 
-  it('sends account credentials only to the API host and propagates cancellation', async () => {
-    expect.assertions(3);
+  it('sends account credentials only to the API host', async () => {
+    expect.assertions(2);
     const { client, request, save } = fixture();
     await save(GRANT);
-    const controller = new AbortController();
-    request.mockResolvedValueOnce(Response.json({ title: 'Entry' }));
-    await client.movies.trending({}, { signal: controller.signal });
+    request.mockResolvedValueOnce(Response.json([]));
+    await client.movies.trending();
     const { headers, url } = captured(request, 0);
     expect(url).toBe('https://api.trakt.tv/movies/trending');
     expect(Object.fromEntries(headers)).toMatchObject({ authorization: 'Bearer fresh', 'trakt-api-key': 'app', 'trakt-api-version': '2' });
-    expect(request.mock.calls[0]?.[1]?.signal).toBe(controller.signal);
+  });
+
+  it('propagates caller cancellation to the HTTP request', async () => {
+    expect.assertions(1);
+    const { client, request } = fixture();
+    const controller = new AbortController();
+    request.mockResolvedValueOnce(Response.json([]));
+    await client.movies.trending({}, { signal: controller.signal });
+    controller.abort();
+    expect(request.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
   });
 });

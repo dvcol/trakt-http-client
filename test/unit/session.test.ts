@@ -57,10 +57,9 @@ describe('single-use refresh tokens', () => {
 
 /** A slow credential store exposes whether sign-out can overtake an accepted login. */
 function delayedStore(): Fixture & { started: Promise<boolean>; finish: () => void } {
-  const account = fixture();
   const started = Promise.withResolvers<boolean>();
   const writing = Promise.withResolvers<boolean>();
-  account.save.mockImplementationOnce(async (): Promise<void> => {
+  const account = fixture(async (): Promise<void> => {
     started.resolve(true);
     await writing.promise;
   });

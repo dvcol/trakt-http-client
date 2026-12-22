@@ -142,15 +142,24 @@ describe('device sign-in', () => {
     expect(save).toHaveBeenCalledExactlyOnceWith(GRANT);
   });
 
-  it('stops before the next request on cancellation or expiry', async () => {
-    expect.assertions(3);
+  it('stops before the next request on cancellation', async () => {
+    expect.assertions(2);
     const { client, request } = fixture();
-    const device = { ...DEVICE, expiresAt: Date.now() + 60_000 };
+    request.mockResolvedValueOnce(Response.json(DEVICE));
+    const device = await client.oauth.startDevice();
     const controller = new AbortController();
     const polling = client.oauth.poll(device, controller.signal);
     controller.abort();
     await expect(polling).rejects.toMatchObject({ name: 'AbortError' });
-    await expect(client.oauth.poll({ ...device, expiresAt: 0 })).rejects.toThrow('expired_token');
-    expect(request).not.toHaveBeenCalled();
+    expect(request).toHaveBeenCalledOnce();
+  });
+
+  it('refuses to poll if the next interval extends past expiry', async () => {
+    expect.assertions(2);
+    const { client, request } = fixture();
+    request.mockResolvedValueOnce(Response.json({ ...DEVICE, expires_in: 1, interval: 2 }));
+    const expiring = await client.oauth.startDevice();
+    await expect(client.oauth.poll(expiring)).rejects.toThrow('expired_token');
+    expect(request).toHaveBeenCalledOnce();
   });
 });

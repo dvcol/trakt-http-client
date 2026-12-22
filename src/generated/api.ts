@@ -1,5 +1,5 @@
 // Generated from contracts/trakt.json by pnpm run generate. Do not edit by hand.
-import { createTransport, type ClientOptions } from '@dvcol/open-api-fetch-client';
+import { createTransport, type ClientOptions as $ClientOptions } from '@dvcol/open-api-fetch-client';
 export type ApiMoviesSummaryParams = {
   extended?: unknown;
 };
@@ -1525,7 +1525,7 @@ const getApiMoviesSummaryUrl = (id: string, params?: ApiMoviesSummaryParams) => 
 };
 
 const apiMoviesSummary =
-  (send: Send) =>
+  (send: $Send) =>
   async (id: string, params?: ApiMoviesSummaryParams, options?: RequestInit): Promise<apiMoviesSummaryResponseSuccess> => {
     return send<apiMoviesSummaryResponseSuccess>(getApiMoviesSummaryUrl(id, params), {
       ...options,
@@ -1557,7 +1557,7 @@ const getApiMoviesTrendingUrl = (params?: ApiMoviesTrendingParams) => {
 };
 
 const apiMoviesTrending =
-  (send: Send) =>
+  (send: $Send) =>
   async (params?: ApiMoviesTrendingParams, options?: RequestInit): Promise<apiMoviesTrendingResponseSuccess> => {
     return send<apiMoviesTrendingResponseSuccess>(getApiMoviesTrendingUrl(params), {
       ...options,
@@ -1589,7 +1589,7 @@ const getApiOauthAuthorizeUrl = (params?: ApiOauthAuthorizeParams) => {
 };
 
 const apiOauthAuthorize =
-  (send: Send) =>
+  (send: $Send) =>
   async (params?: ApiOauthAuthorizeParams, options?: RequestInit): Promise<apiOauthAuthorizeResponseSuccess> => {
     return send<apiOauthAuthorizeResponseSuccess>(getApiOauthAuthorizeUrl(params), {
       ...options,
@@ -1611,7 +1611,7 @@ const getApiOauthDeviceCodeUrl = () => {
 };
 
 const apiOauthDeviceCode =
-  (send: Send) =>
+  (send: $Send) =>
   async (apiOauthDeviceCodeBody?: ApiOauthDeviceCodeBody, options?: RequestInit): Promise<apiOauthDeviceCodeResponseSuccess> => {
     return send<apiOauthDeviceCodeResponseSuccess>(getApiOauthDeviceCodeUrl(), {
       ...options,
@@ -1643,7 +1643,7 @@ const getApiOauthDeviceTokenUrl = () => {
 };
 
 const apiOauthDeviceToken =
-  (send: Send) =>
+  (send: $Send) =>
   async (apiOauthDeviceTokenBody?: ApiOauthDeviceTokenBody, options?: RequestInit): Promise<apiOauthDeviceTokenResponseSuccess> => {
     return send<apiOauthDeviceTokenResponseSuccess>(getApiOauthDeviceTokenUrl(), {
       ...options,
@@ -1667,7 +1667,7 @@ const getApiOauthRevokeUrl = () => {
 };
 
 const apiOauthRevoke =
-  (send: Send) =>
+  (send: $Send) =>
   async (apiOauthRevokeBody?: ApiOauthRevokeBody, options?: RequestInit): Promise<apiOauthRevokeResponseSuccess> => {
     return send<apiOauthRevokeResponseSuccess>(getApiOauthRevokeUrl(), {
       ...options,
@@ -1699,7 +1699,7 @@ const getApiOauthTokenUrl = () => {
 };
 
 const apiOauthToken =
-  (send: Send) =>
+  (send: $Send) =>
   async (apiOauthTokenBody?: ApiOauthTokenBody, options?: RequestInit): Promise<apiOauthTokenResponseSuccess> => {
     return send<apiOauthTokenResponseSuccess>(getApiOauthTokenUrl(), {
       ...options,
@@ -1723,7 +1723,7 @@ const getApiHistoryAddUrl = () => {
 };
 
 const apiHistoryAdd =
-  (send: Send) =>
+  (send: $Send) =>
   async (apiHistoryAddBody?: ApiHistoryAddBody, options?: RequestInit): Promise<apiHistoryAddResponseSuccess> => {
     return send<apiHistoryAddResponseSuccess>(getApiHistoryAddUrl(), {
       ...options,
@@ -1759,7 +1759,7 @@ const getApiHistoryListUrl = (type: string, id: string, params?: ApiHistoryListP
 };
 
 const apiHistoryList =
-  (send: Send) =>
+  (send: $Send) =>
   async (type: string, id: string, params?: ApiHistoryListParams, options?: RequestInit): Promise<apiHistoryListResponseSuccess> => {
     return send<apiHistoryListResponseSuccess>(getApiHistoryListUrl(type, id, params), {
       ...options,
@@ -1781,7 +1781,7 @@ const getApiHistoryRemoveUrl = () => {
 };
 
 const apiHistoryRemove =
-  (send: Send) =>
+  (send: $Send) =>
   async (apiHistoryRemoveBody?: ApiHistoryRemoveBody, options?: RequestInit): Promise<apiHistoryRemoveResponseSuccess> => {
     return send<apiHistoryRemoveResponseSuccess>(getApiHistoryRemoveUrl(), {
       ...options,
@@ -1791,10 +1791,10 @@ const apiHistoryRemove =
     });
   };
 
-type Send = <Result>(path: string, init: RequestInit) => Promise<Result>;
+type $Send = <Result>(path: string, init: RequestInit) => Promise<Result>;
 
-export function createClient(options: ClientOptions) {
-  const send = createTransport(options) as Send;
+export function createClient(options: $ClientOptions) {
+  const send = createTransport(options) as $Send;
   return {
     movies: { summary: apiMoviesSummary(send), trending: apiMoviesTrending(send) },
     oauth: {

@@ -63,7 +63,9 @@ function limitRequests(limit: RateLimit, request: typeof fetch): typeof fetch {
   async function send(input: RequestInfo | URL, init: RequestInit = {}, attempt = 0): Promise<Response> {
     const read = init.method === 'GET' || init.method === 'HEAD';
     await limit.reserve(read, init.signal);
+    init.signal?.throwIfAborted();
     const response = await request(input, { ...init, redirect: 'error' });
+    init.signal?.throwIfAborted();
     limit.observe(response, attempt);
     if (!read || response.status !== LIMITED || attempt >= MAX_RETRIES) return response;
     await response.body?.cancel();

@@ -45,6 +45,7 @@ async function waitForRotation(rotation: Promise<void>, signal?: AbortSignal): P
 /** One lifetime per sign-in session. Revoking it invalidates every outstanding grant request. */
 class GrantSession {
   readonly #store: GrantStore;
+  #attempt = new AbortController();
   #lifetime = new AbortController();
   #rotation: Promise<void> | undefined;
   #saving: Promise<void> | undefined;
@@ -60,6 +61,27 @@ class GrantSession {
     if (!caller) return signal;
     caller.throwIfAborted();
     return AbortSignal.any([signal, caller]);
+  }
+
+  /** Supersede both browser and device requests, but leave the current account usable until sign-in succeeds. */
+  public beginLogin(caller?: AbortSignal): void {
+    this.#lifetime.signal.throwIfAborted();
+    caller?.throwIfAborted();
+    if (this.#saving) throw new OAuthError(SESSION_ERROR, 'session_changed');
+    this.#attempt.abort(new OAuthError(SESSION_ERROR, 'session_changed'));
+    this.#attempt = new AbortController();
+  }
+
+  public loginSignal(caller?: AbortSignal): AbortSignal {
+    return AbortSignal.any([this.signal(caller), this.#attempt.signal]);
+  }
+
+  /** A login changes the account boundary. A token refresh stays inside the same session. */
+  public async signIn(data: unknown, signal: AbortSignal): Promise<void> {
+    await this.save(data, signal);
+    if (this.#lifetime.signal.aborted) return;
+    this.#invalidate();
+    this.#lifetime = new AbortController();
   }
 
   /** A provider may still return a response after cancellation. Check again at the persistence boundary. */
@@ -95,11 +117,15 @@ class GrantSession {
     }
   }
 
+  #invalidate(): void {
+    this.#lifetime.abort(new OAuthError(SESSION_ERROR, 'session_changed'));
+    this.#rotation = undefined;
+  }
+
   /** Invalidate pending requests immediately and finish an already-started save before clearing its grant. */
   public async revoke(disconnect: (accessToken: string) => Promise<void>): Promise<void> {
     this.#lifetime.signal.throwIfAborted();
-    this.#lifetime.abort(new OAuthError(SESSION_ERROR, 'session_changed'));
-    this.#rotation = undefined;
+    this.#invalidate();
     try {
       if (this.#saving) await this.#saving;
       const current = this.#store.current();
