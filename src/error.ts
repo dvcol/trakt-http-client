@@ -1,16 +1,20 @@
 import { z } from 'zod';
 
+import { retryAt } from './rate.ts';
+
 const FAILURE = z.object({
   error: z.enum(['invalid_grant', 'invalid_client', 'invalid_request', 'access_denied', 'authorization_pending', 'slow_down', 'expired_token']),
 });
 
-/** Expose only status and a recognized code. Never pass a response or credentials to a caller. */
+/** Expose only status, retry time and a recognized code. Never pass a response or credentials to a caller. */
 class OAuthError extends Error {
   public readonly status: number;
-  public constructor(status: number, code: string) {
+  public readonly retryAt: number;
+  public constructor(status: number, code: string, retryTime = 0) {
     super(code);
     this.name = 'OAuthError';
     this.status = status;
+    this.retryAt = retryTime;
   }
 }
 
@@ -32,7 +36,8 @@ function authorizedFetch(request: typeof fetch): typeof fetch {
   return async (input, init): Promise<Response> => {
     const response = await request(input, { ...init, redirect: 'error' });
     if (response.ok) return response;
-    throw new OAuthError(response.status, await errorCode(response));
+    const retryTime = retryAt(response.headers);
+    throw new OAuthError(response.status, await errorCode(response), retryTime);
   };
 }
 

@@ -3,6 +3,7 @@ import { writeFile } from 'node:fs/promises';
 
 import { z } from 'zod';
 
+import { normalize } from './normalize.ts';
 import { ALIASES } from './operations.ts';
 
 const TIMEOUT = 30_000;
@@ -18,16 +19,6 @@ const DOCUMENT = z.object({
 });
 const RESPONSES = z.record(z.string(), z.looseObject({}));
 const OPERATION = z.looseObject({ operationId: z.string(), responses: RESPONSES });
-const PROSE = new Set(['description', 'example', 'examples', 'externalDocs', 'summary']);
-
-/** Stable key order keeps the diff focused on changes to the selected wire shapes. */
-function normalize(key: string, value: unknown): unknown {
-  if (PROSE.has(key) && key !== 'description') return undefined;
-  if (key === 'description') return value === 'Response' ? value : undefined;
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return value;
-  const entries = Object.entries(value);
-  return Object.fromEntries(entries.toSorted(([left], [right]) => left.localeCompare(right, 'en')));
-}
 
 const response = await fetch(SOURCE, { signal: AbortSignal.timeout(TIMEOUT) });
 if (!response.ok) throw new Error(`Contract fetch failed with HTTP ${response.status}`);
@@ -48,4 +39,4 @@ for (const [route, methods] of Object.entries(paths)) {
 }
 assert.deepEqual(found, new Set(Object.keys(ALIASES)));
 const info = { title: 'Trakt client subset', version: '2.0.0' };
-await writeFile('contracts/trakt.json', `${JSON.stringify({ openapi, info, servers, components, paths: selected }, normalize, INDENT)}\n`);
+await writeFile('contracts/trakt.json', `${JSON.stringify(normalize({ openapi, info, servers, components, paths: selected }), undefined, INDENT)}\n`);

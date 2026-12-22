@@ -72,4 +72,4 @@ function limitRequests(limit: RateLimit, request: typeof fetch): typeof fetch {
   return send;
 }
 
-export { RateLimit, limitRequests };
+export { RateLimit, limitRequests, retryAt };

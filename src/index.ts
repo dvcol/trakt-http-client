@@ -1,5 +1,5 @@
 import type { OAuthOptions } from './oauth.ts';
-import type { ApiHistoryListParams, apiHistoryListResponse, apiHistoryRemoveResponse } from './generated/api.ts';
+import type { ApiHistoryListParams, apiHistoryListResponseSuccess, apiHistoryRemoveResponseSuccess } from './generated/api.ts';
 
 import { createClient } from './generated/api.ts';
 import { OAuth } from './oauth.ts';
@@ -21,9 +21,9 @@ interface Trakt {
   oauth: OAuth;
   movies: Endpoints['movies'];
   history: {
-    list: (target: Target, params?: ApiHistoryListParams, signal?: AbortSignal) => Promise<apiHistoryListResponse>;
+    list: (target: Target, params?: ApiHistoryListParams, signal?: AbortSignal) => Promise<apiHistoryListResponseSuccess>;
     add: Endpoints['history']['add'];
-    remove: (ids: readonly string[], signal?: AbortSignal) => Promise<apiHistoryRemoveResponse>;
+    remove: (ids: readonly string[], signal?: AbortSignal) => Promise<apiHistoryRemoveResponseSuccess>;
   };
 }
 
@@ -40,13 +40,13 @@ function createTrakt(options: TraktOptions): Trakt {
   const { movies, history } = createClient({ ...transport, fetch: request });
 
   /** Only the typed history removal body needs unquoted int64 tokens. */
-  async function remove(ids: readonly string[], signal?: AbortSignal): Promise<apiHistoryRemoveResponse> {
+  async function remove(ids: readonly string[], signal?: AbortSignal): Promise<apiHistoryRemoveResponseSuccess> {
     const body = removalBody(ids);
     const exact = createClient({ ...transport, fetch: async (input, init): Promise<Response> => request(input, { ...init, body }) });
     return exact.history.remove({ ids: [...ids] }, { ...(signal && { signal }) });
   }
 
-  async function list({ type, id }: Target, params?: ApiHistoryListParams, signal?: AbortSignal): Promise<apiHistoryListResponse> {
+  async function list({ type, id }: Target, params?: ApiHistoryListParams, signal?: AbortSignal): Promise<apiHistoryListResponseSuccess> {
     const page = await history.list(type, id, params, { ...(signal && { signal }) });
     return { ...page, data: uniquePlays(page.data) };
   }

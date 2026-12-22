@@ -1,4 +1,6 @@
-import type { ApiOauthAuthorizeParams, ApiOauthToken200 } from './generated/api.ts';
+import type { ApiOauthAuthorizeParams } from './generated/api.ts';
+
+import type { GrantStore } from './session.ts';
 
 import { createHash, randomBytes } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -7,6 +9,7 @@ import { z } from 'zod';
 
 import { OAuthError, authorizedFetch } from './error.ts';
 import { createClient } from './generated/api.ts';
+import { GrantSession } from './session.ts';
 import { decode } from './viewings.ts';
 
 const ORIGIN = 'https://auth.trakt.tv';
@@ -15,14 +18,6 @@ const SECOND = 1000;
 const PENDING = 400;
 const SLOW_DOWN = 429;
 const SUCCESS = 200;
-const GRANT = z.object({
-  access_token: z.string().min(1),
-  refresh_token: z.string().min(1),
-  token_type: z.string(),
-  scope: z.string(),
-  expires_in: z.number().positive(),
-  created_at: z.number(),
-});
 const DEVICE = z.object({
   device_code: z.string().min(1),
   user_code: z.string(),
@@ -31,14 +26,10 @@ const DEVICE = z.object({
   interval: z.number().positive(),
 });
 
-interface OAuthOptions {
+interface OAuthOptions extends GrantStore {
   clientId: string;
   redirectUri: string;
   fetch?: typeof globalThis.fetch;
-  /** Persist rotated credentials in the caller's secret store. */
-  clear: () => Promise<void>;
-  save: (grant: ApiOauthToken200) => Promise<void>;
-  current: () => ApiOauthToken200 | undefined;
 }
 
 interface Authorization {
@@ -79,13 +70,6 @@ function begin(options: OAuthOptions): Authorization {
   return { state, verifier, url: url.href };
 }
 
-/** Treat a malformed grant as a failed login and never store a partial result. */
-async function accept(data: unknown, options: OAuthOptions): Promise<void> {
-  const parsed = GRANT.safeParse(data);
-  if (!parsed.success) throw new OAuthError(SUCCESS, 'invalid_token_response');
-  await options.save(parsed.data);
-}
-
 /** A malformed token response can include credential fragments in a JSON syntax error. */
 async function decodeGrant(response: Response): Promise<unknown> {
   try {
@@ -100,14 +84,17 @@ async function decodeGrant(response: Response): Promise<unknown> {
 class OAuth {
   readonly #options: OAuthOptions;
   readonly #api: Endpoints;
+  readonly #session: GrantSession;
   #pending: Authorization | undefined;
 
   public constructor(options: OAuthOptions) {
     this.#options = options;
+    this.#session = new GrantSession(options);
     this.#api = createClient({ baseUrl: ORIGIN, fetch: authorizedFetch(options.fetch ?? globalThis.fetch), decode: decodeGrant }).oauth;
   }
 
   public authorize(): string {
+    this.#session.signal();
     this.#pending = begin(this.#options);
     return this.#pending.url;
   }
@@ -117,60 +104,62 @@ class OAuth {
     const pending = this.#pending;
     if (!pending || state !== pending.state || !code) throw new OAuthError(PENDING, 'invalid_callback');
     this.#pending = undefined;
-    await this.#token({ code, code_verifier: pending.verifier, grant_type: 'authorization_code' }, signal);
+    await this.#token({ code, code_verifier: pending.verifier, grant_type: 'authorization_code' }, this.#session.signal(signal));
   }
 
   public async refresh(signal?: AbortSignal): Promise<void> {
-    const current = this.#options.current();
-    if (!current) throw new OAuthError(PENDING, 'signed_out');
-    await this.#token({ refresh_token: current.refresh_token, grant_type: 'refresh_token' }, signal);
+    await this.#session.refresh(async (token, lifetime) => {
+      await this.#token({ refresh_token: token, grant_type: 'refresh_token' }, lifetime);
+    }, signal);
   }
 
   async #token(
     grant: { code: string; code_verifier: string; grant_type: 'authorization_code' } | { refresh_token: string; grant_type: 'refresh_token' },
-    signal?: AbortSignal,
+    signal: AbortSignal,
   ): Promise<void> {
     const { clientId, redirectUri } = this.#options;
-    const result = await this.#api.token({ client_id: clientId, redirect_uri: redirectUri, ...grant }, { ...(signal && { signal }) });
+    const result = await this.#api.token({ client_id: clientId, redirect_uri: redirectUri, ...grant }, { signal });
     if ('refresh_token' in grant && grant.refresh_token !== this.#options.current()?.refresh_token) {
       throw new OAuthError(PENDING, 'session_changed');
     }
-    await accept(result.data, this.#options);
+    await this.#session.save(result.data, signal);
   }
 
   public async startDevice(signal?: AbortSignal): Promise<Device> {
-    const result = await this.#api.deviceCode({ client_id: this.#options.clientId }, { ...(signal && { signal }) });
+    const lifetime = this.#session.signal(signal);
+    const result = await this.#api.deviceCode({ client_id: this.#options.clientId }, { signal: lifetime });
+    lifetime.throwIfAborted();
     const parsed = DEVICE.safeParse(result.data);
     if (!parsed.success) throw new OAuthError(SUCCESS, 'invalid_device_response');
     return { ...parsed.data, expiresAt: Date.now() + parsed.data.expires_in * SECOND };
   }
 
   public async poll(device: Device, signal?: AbortSignal): Promise<void> {
-    return this.#poll(device, device.interval * SECOND, signal);
+    return this.#poll(device, device.interval * SECOND, this.#session.signal(signal));
   }
 
   /** Delay each request until its interval elapses and stop before the device code expires. */
-  async #poll(device: Device, interval: number, signal?: AbortSignal): Promise<void> {
+  async #poll(device: Device, interval: number, signal: AbortSignal): Promise<void> {
     await waitForDevice(device, interval, signal);
     try {
       const body = { client_id: this.#options.clientId, code: device.device_code };
-      const response = await this.#api.deviceToken(body, { ...(signal && { signal }) });
-      await accept(response.data, this.#options);
+      const response = await this.#api.deviceToken(body, { signal });
+      await this.#session.save(response.data, signal);
     } catch (error) {
       if (!(error instanceof OAuthError)) throw error;
       const pending = error.status === PENDING && ['authorization_pending', 'oauth_failed'].includes(error.message);
       if (!pending && error.status !== SLOW_DOWN) throw error;
-      const next = pending ? interval : interval + device.interval * SECOND;
+      const next = pending ? interval : Math.max(interval + device.interval * SECOND, error.retryAt - Date.now());
       await this.#poll(device, next, signal);
     }
   }
 
   public async revoke(signal?: AbortSignal): Promise<void> {
-    const current = this.#options.current();
+    signal?.throwIfAborted();
     this.#pending = undefined;
-    if (!current) return;
-    await this.#api.revoke({ client_id: this.#options.clientId, token: current.access_token }, { ...(signal && { signal }) });
-    if (current.access_token === this.#options.current()?.access_token) await this.#options.clear();
+    await this.#session.revoke(async (token) => {
+      await this.#api.revoke({ client_id: this.#options.clientId, token }, { ...(signal && { signal }) });
+    });
   }
 }
 

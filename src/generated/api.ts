@@ -1508,8 +1508,6 @@ export type apiMoviesSummaryResponseSuccess = apiMoviesSummaryResponse200 & {
   headers: Headers;
 };
 
-export type apiMoviesSummaryResponse = apiMoviesSummaryResponseSuccess;
-
 const getApiMoviesSummaryUrl = (id: string, params?: ApiMoviesSummaryParams) => {
   const normalizedParams = new URLSearchParams();
 
@@ -1528,8 +1526,8 @@ const getApiMoviesSummaryUrl = (id: string, params?: ApiMoviesSummaryParams) => 
 
 const apiMoviesSummary =
   (send: Send) =>
-  async (id: string, params?: ApiMoviesSummaryParams, options?: RequestInit): Promise<apiMoviesSummaryResponse> => {
-    return send<apiMoviesSummaryResponse>(getApiMoviesSummaryUrl(id, params), {
+  async (id: string, params?: ApiMoviesSummaryParams, options?: RequestInit): Promise<apiMoviesSummaryResponseSuccess> => {
+    return send<apiMoviesSummaryResponseSuccess>(getApiMoviesSummaryUrl(id, params), {
       ...options,
       method: 'GET',
     });
@@ -1543,8 +1541,6 @@ export type apiMoviesTrendingResponse200 = {
 export type apiMoviesTrendingResponseSuccess = apiMoviesTrendingResponse200 & {
   headers: Headers;
 };
-
-export type apiMoviesTrendingResponse = apiMoviesTrendingResponseSuccess;
 
 const getApiMoviesTrendingUrl = (params?: ApiMoviesTrendingParams) => {
   const normalizedParams = new URLSearchParams();
@@ -1562,8 +1558,8 @@ const getApiMoviesTrendingUrl = (params?: ApiMoviesTrendingParams) => {
 
 const apiMoviesTrending =
   (send: Send) =>
-  async (params?: ApiMoviesTrendingParams, options?: RequestInit): Promise<apiMoviesTrendingResponse> => {
-    return send<apiMoviesTrendingResponse>(getApiMoviesTrendingUrl(params), {
+  async (params?: ApiMoviesTrendingParams, options?: RequestInit): Promise<apiMoviesTrendingResponseSuccess> => {
+    return send<apiMoviesTrendingResponseSuccess>(getApiMoviesTrendingUrl(params), {
       ...options,
       method: 'GET',
     });
@@ -1577,8 +1573,6 @@ export type apiOauthAuthorizeResponse200 = {
 export type apiOauthAuthorizeResponseSuccess = apiOauthAuthorizeResponse200 & {
   headers: Headers;
 };
-
-export type apiOauthAuthorizeResponse = apiOauthAuthorizeResponseSuccess;
 
 const getApiOauthAuthorizeUrl = (params?: ApiOauthAuthorizeParams) => {
   const normalizedParams = new URLSearchParams();
@@ -1596,8 +1590,8 @@ const getApiOauthAuthorizeUrl = (params?: ApiOauthAuthorizeParams) => {
 
 const apiOauthAuthorize =
   (send: Send) =>
-  async (params?: ApiOauthAuthorizeParams, options?: RequestInit): Promise<apiOauthAuthorizeResponse> => {
-    return send<apiOauthAuthorizeResponse>(getApiOauthAuthorizeUrl(params), {
+  async (params?: ApiOauthAuthorizeParams, options?: RequestInit): Promise<apiOauthAuthorizeResponseSuccess> => {
+    return send<apiOauthAuthorizeResponseSuccess>(getApiOauthAuthorizeUrl(params), {
       ...options,
       method: 'GET',
     });
@@ -1612,16 +1606,14 @@ export type apiOauthDeviceCodeResponseSuccess = apiOauthDeviceCodeResponse200 & 
   headers: Headers;
 };
 
-export type apiOauthDeviceCodeResponse = apiOauthDeviceCodeResponseSuccess;
-
 const getApiOauthDeviceCodeUrl = () => {
   return `/oauth/device/code`;
 };
 
 const apiOauthDeviceCode =
   (send: Send) =>
-  async (apiOauthDeviceCodeBody?: ApiOauthDeviceCodeBody, options?: RequestInit): Promise<apiOauthDeviceCodeResponse> => {
-    return send<apiOauthDeviceCodeResponse>(getApiOauthDeviceCodeUrl(), {
+  async (apiOauthDeviceCodeBody?: ApiOauthDeviceCodeBody, options?: RequestInit): Promise<apiOauthDeviceCodeResponseSuccess> => {
+    return send<apiOauthDeviceCodeResponseSuccess>(getApiOauthDeviceCodeUrl(), {
       ...options,
       method: 'POST',
       headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
@@ -1646,16 +1638,14 @@ export type apiOauthDeviceTokenResponseError = apiOauthDeviceTokenResponse400 & 
   headers: Headers;
 };
 
-export type apiOauthDeviceTokenResponse = apiOauthDeviceTokenResponseSuccess | apiOauthDeviceTokenResponseError;
-
 const getApiOauthDeviceTokenUrl = () => {
   return `/oauth/device/token`;
 };
 
 const apiOauthDeviceToken =
   (send: Send) =>
-  async (apiOauthDeviceTokenBody?: ApiOauthDeviceTokenBody, options?: RequestInit): Promise<apiOauthDeviceTokenResponse> => {
-    return send<apiOauthDeviceTokenResponse>(getApiOauthDeviceTokenUrl(), {
+  async (apiOauthDeviceTokenBody?: ApiOauthDeviceTokenBody, options?: RequestInit): Promise<apiOauthDeviceTokenResponseSuccess> => {
+    return send<apiOauthDeviceTokenResponseSuccess>(getApiOauthDeviceTokenUrl(), {
       ...options,
       method: 'POST',
       headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
@@ -1672,16 +1662,14 @@ export type apiOauthRevokeResponseSuccess = apiOauthRevokeResponse200 & {
   headers: Headers;
 };
 
-export type apiOauthRevokeResponse = apiOauthRevokeResponseSuccess;
-
 const getApiOauthRevokeUrl = () => {
   return `/oauth/revoke`;
 };
 
 const apiOauthRevoke =
   (send: Send) =>
-  async (apiOauthRevokeBody?: ApiOauthRevokeBody, options?: RequestInit): Promise<apiOauthRevokeResponse> => {
-    return send<apiOauthRevokeResponse>(getApiOauthRevokeUrl(), {
+  async (apiOauthRevokeBody?: ApiOauthRevokeBody, options?: RequestInit): Promise<apiOauthRevokeResponseSuccess> => {
+    return send<apiOauthRevokeResponseSuccess>(getApiOauthRevokeUrl(), {
       ...options,
       method: 'POST',
       headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
@@ -1706,16 +1694,14 @@ export type apiOauthTokenResponseError = apiOauthTokenResponse400 & {
   headers: Headers;
 };
 
-export type apiOauthTokenResponse = apiOauthTokenResponseSuccess | apiOauthTokenResponseError;
-
 const getApiOauthTokenUrl = () => {
   return `/oauth/token`;
 };
 
 const apiOauthToken =
   (send: Send) =>
-  async (apiOauthTokenBody?: ApiOauthTokenBody, options?: RequestInit): Promise<apiOauthTokenResponse> => {
-    return send<apiOauthTokenResponse>(getApiOauthTokenUrl(), {
+  async (apiOauthTokenBody?: ApiOauthTokenBody, options?: RequestInit): Promise<apiOauthTokenResponseSuccess> => {
+    return send<apiOauthTokenResponseSuccess>(getApiOauthTokenUrl(), {
       ...options,
       method: 'POST',
       headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
@@ -1732,16 +1718,14 @@ export type apiHistoryAddResponseSuccess = apiHistoryAddResponse200 & {
   headers: Headers;
 };
 
-export type apiHistoryAddResponse = apiHistoryAddResponseSuccess;
-
 const getApiHistoryAddUrl = () => {
   return `/sync/history`;
 };
 
 const apiHistoryAdd =
   (send: Send) =>
-  async (apiHistoryAddBody?: ApiHistoryAddBody, options?: RequestInit): Promise<apiHistoryAddResponse> => {
-    return send<apiHistoryAddResponse>(getApiHistoryAddUrl(), {
+  async (apiHistoryAddBody?: ApiHistoryAddBody, options?: RequestInit): Promise<apiHistoryAddResponseSuccess> => {
+    return send<apiHistoryAddResponseSuccess>(getApiHistoryAddUrl(), {
       ...options,
       method: 'POST',
       headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
@@ -1757,8 +1741,6 @@ export type apiHistoryListResponse200 = {
 export type apiHistoryListResponseSuccess = apiHistoryListResponse200 & {
   headers: Headers;
 };
-
-export type apiHistoryListResponse = apiHistoryListResponseSuccess;
 
 const getApiHistoryListUrl = (type: string, id: string, params?: ApiHistoryListParams) => {
   const normalizedParams = new URLSearchParams();
@@ -1778,8 +1760,8 @@ const getApiHistoryListUrl = (type: string, id: string, params?: ApiHistoryListP
 
 const apiHistoryList =
   (send: Send) =>
-  async (type: string, id: string, params?: ApiHistoryListParams, options?: RequestInit): Promise<apiHistoryListResponse> => {
-    return send<apiHistoryListResponse>(getApiHistoryListUrl(type, id, params), {
+  async (type: string, id: string, params?: ApiHistoryListParams, options?: RequestInit): Promise<apiHistoryListResponseSuccess> => {
+    return send<apiHistoryListResponseSuccess>(getApiHistoryListUrl(type, id, params), {
       ...options,
       method: 'GET',
     });
@@ -1794,16 +1776,14 @@ export type apiHistoryRemoveResponseSuccess = apiHistoryRemoveResponse200 & {
   headers: Headers;
 };
 
-export type apiHistoryRemoveResponse = apiHistoryRemoveResponseSuccess;
-
 const getApiHistoryRemoveUrl = () => {
   return `/sync/history/remove`;
 };
 
 const apiHistoryRemove =
   (send: Send) =>
-  async (apiHistoryRemoveBody?: ApiHistoryRemoveBody, options?: RequestInit): Promise<apiHistoryRemoveResponse> => {
-    return send<apiHistoryRemoveResponse>(getApiHistoryRemoveUrl(), {
+  async (apiHistoryRemoveBody?: ApiHistoryRemoveBody, options?: RequestInit): Promise<apiHistoryRemoveResponseSuccess> => {
+    return send<apiHistoryRemoveResponseSuccess>(getApiHistoryRemoveUrl(), {
       ...options,
       method: 'POST',
       headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),

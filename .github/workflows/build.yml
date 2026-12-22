@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: dvcol/open-api-fetch-client
-          ref: 4de69a5eb21998a644f4520f4f2b3df252c2ede5
+          ref: 1ec5f7d889016182b1bb772b829e97dca134d140
           path: .local/open-api-fetch-client
           persist-credentials: false
 

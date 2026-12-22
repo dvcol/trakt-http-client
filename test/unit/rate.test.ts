@@ -74,3 +74,53 @@ describe('credential errors', () => {
     await expect(client.oauth.refresh()).rejects.toMatchObject({ name: 'OAuthError', message: 'invalid_response' });
   });
 });
+
+const DEVICE = {
+  device_code: 'device',
+  user_code: 'display',
+  verification_url: 'https://test.invalid/device',
+  interval: 1,
+  expires_in: 60,
+};
+
+/** Simulate a provider that specifies a longer wait than the ordinary polling interval. */
+function throttled(seconds: string): Response {
+  return new Response(undefined, { status: 429, headers: { 'Retry-After': seconds } });
+}
+
+describe('device polling', () => {
+  it('respects Retry-After before sending another device token request', async () => {
+    expect.assertions(3);
+    const { client, request, save } = fixture();
+    request.mockResolvedValueOnce(throttled('10')).mockResolvedValueOnce(Response.json(GRANT));
+    const poll = client.oauth.poll({ ...DEVICE, expiresAt: Date.now() + 60_000 });
+    await vi.advanceTimersByTimeAsync(10_999);
+    expect(request).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(1);
+    await poll;
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(save).toHaveBeenCalledExactlyOnceWith(GRANT);
+  });
+
+  it('stops without retrying when the throttle would outlive the device code', async () => {
+    expect.assertions(2);
+    const { client, request } = fixture();
+    request.mockResolvedValueOnce(throttled('90')).mockResolvedValueOnce(Response.json(GRANT));
+    const poll = client.oauth.poll({ ...DEVICE, expiresAt: Date.now() + 60_000 });
+    await Promise.all([expect(poll).rejects.toThrow('expired_token'), vi.advanceTimersByTimeAsync(4000)]);
+    expect(request).toHaveBeenCalledOnce();
+  });
+
+  it('drops a device token arriving after sign-out', async () => {
+    expect.assertions(2);
+    const { client, request, save } = fixture();
+    const response = Promise.withResolvers<Response>();
+    request.mockReturnValueOnce(response.promise);
+    const poll = client.oauth.poll({ ...DEVICE, expiresAt: Date.now() + 60_000 });
+    await vi.advanceTimersByTimeAsync(1000);
+    await client.oauth.revoke();
+    response.resolve(Response.json(GRANT));
+    await expect(poll).rejects.toThrow('session_changed');
+    expect(save).not.toHaveBeenCalled();
+  });
+});
