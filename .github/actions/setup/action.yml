@@ -1,0 +1,22 @@
+name: 🧱 Set up the Trakt client
+description: Install the pinned tools and compile the unpublished Fetch generator for each check
+runs:
+  using: composite
+  steps:
+    # ================= 📦 Unpublished dependencies =================
+    - name: ⛙ Checkout the verified Fetch client
+      uses: actions/checkout@v7.0.1
+      with:
+        repository: dvcol/open-api-fetch-client
+        ref: 0927c8b26aac8023562a9e605a5ab0efbf734b29
+        path: .local/open-api-fetch-client
+        persist-credentials: false
+
+    - name: 🧱 Install the pinned tools, lint preset and client
+      uses: dvcol/ci-tools/actions/setup@v1.0.0
+      with:
+        lint-config-ref: 04911e558d64c0223c54bb819580d7d36c19f935
+
+    - name: 🧱 Compile the linked generator
+      shell: bash
+      run: pnpm exec tsc -p .local/open-api-fetch-client/tsconfig.build.json

@@ -17,14 +17,49 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  HUSKY: '0'
+  TSRS_FAST: '0'
+  TURBO_TELEMETRY_DISABLED: '1'
+
 jobs:
+  checks:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # Keep the protected branch's three check names. Each job runs its own Turbo dependency graph.
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 🚧 Build
+            task: test:package
+          - name: 🧪 Unit Test
+            task: ci:test
+          - name: 🧹 Lint
+            task: ci:lint
+    steps:
+      - name: ⛙ Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 🧱 Set up the client and linked dependencies
+        uses: ./.github/actions/setup
+
+      - name: 📝 Validate the squash commit title
+        if: matrix.task == 'ci:lint' && github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$TITLE" | pnpm run lint:commitlint
+
+      - name: ${{ matrix.name }}
+        run: pnpm exec turbo run "${{ matrix.task }}"
+
   verify:
     name: 🧪 Generate and verify
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    env:
-      HUSKY: '0'
-      TSRS_FAST: '0'
-      TURBO_TELEMETRY_DISABLED: '1'
     outputs:
       candidate: ${{ steps.candidate.outputs.artifact-id }}
     steps:
@@ -33,33 +68,12 @@ jobs:
         with:
           persist-credentials: false
 
-      # ================= 📦 Unpublished dependencies =================
-      - name: ⛙ Checkout the verified Fetch client
-        uses: actions/checkout@v7.0.1
-        with:
-          repository: dvcol/open-api-fetch-client
-          ref: 0927c8b26aac8023562a9e605a5ab0efbf734b29
-          path: .local/open-api-fetch-client
-          persist-credentials: false
-
-      - name: 🧱 Install the pinned tools, lint preset and client
-        uses: dvcol/ci-tools/actions/setup@v1.0.0
-        with:
-          lint-config-ref: 04911e558d64c0223c54bb819580d7d36c19f935
-
-      - name: 🧱 Compile the linked generator
-        run: pnpm exec tsc -p .local/open-api-fetch-client/tsconfig.build.json
-
-      - name: 📝 Validate the squash commit title
-        if: github.event_name == 'pull_request'
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$TITLE" | pnpm run lint:commitlint
+      - name: 🧱 Set up the client and linked dependencies
+        uses: ./.github/actions/setup
 
       # ================= 🔎 Upstream contract =================
       - name: 🔎 Check the official contract
         id: update
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: pnpm run update:contract
 
       - name: 🧬 Regenerate the client for the updated contract
@@ -89,7 +103,7 @@ jobs:
 
       # ================= 🧪 Consumer verification =================
       - name: 🧪 Check generated source, lint, test and install the tarball
-        if: ${{ !cancelled() && (steps.regenerate.outcome == 'success' || steps.update.outcome == 'skipped') }}
+        if: ${{ !cancelled() && steps.regenerate.outcome == 'success' }}
         run: pnpm exec turbo run ci:lint ci:test test:package
 
   review:
