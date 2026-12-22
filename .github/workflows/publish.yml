@@ -27,13 +27,10 @@ jobs:
       - name: 🧱 Install
         uses: ./.github/actions/setup
 
-      # The linked generator lets tests run before the runtime is available to consumers.
-      - name: 🔎 Check the pinned Fetch runtime is published
-        run: npm view @dvcol/open-api-fetch-client@1.0.0 version --registry=https://registry.npmjs.org/
-
       - name: 📦 Check the tarball against the checkout and release tag
         env:
           RELEASE_REF: ${{ github.ref }}
+          REGISTRY_CONSUMER: 'true'
         run: pnpm exec turbo run ci:lint ci:test test:package
 
       - name: 📦 Save verified package

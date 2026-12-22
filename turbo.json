@@ -17,7 +17,7 @@
       "dependsOn": ["pack:tarball"]
     },
     "test:package": {
-      "env": ["RELEASE_REF"],
+      "env": ["REGISTRY_CONSUMER", "RELEASE_REF"],
       "dependsOn": ["lint:publint"],
       "cache": false
     },
