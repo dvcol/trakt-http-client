@@ -1,9 +1,10 @@
 registry: https://registry.npmjs.org/
 strictPeerDependencies: true
 minimumReleaseAgeStrict: true
+# We publish @dvcol packages ourselves. Keep the 24-hour wait for third-party releases.
+minimumReleaseAgeExclude:
+  - '@dvcol/*'
 overrides:
-  # Load the reviewed preset locally until its initial npm release.
-  '@dvcol/lint-config': link:./.local/lint-config
   # Exercise the packed Fetch runtime and generator while their first release is under review.
   '@dvcol/open-api-fetch-client': link:./.local/open-api-fetch-client
 allowBuilds:

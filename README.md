@@ -28,11 +28,9 @@ const plays = await client.history.list({ type: 'movies', id: '17' }, { page: 1 
 
 ## Development
 
-Use Node from `.node-version` and pnpm from `package.json`. While the shared dependencies are unpublished, put the two source checkouts in `.local/lint-config` and `.local/open-api-fetch-client` or link built sibling checkouts there. The [build workflow](.github/workflows/build.yml) pins the tested revisions. For fresh source checkouts, run these commands from the repository root.
+Use Node from `.node-version` and pnpm from `package.json`. Until the first Fetch release, put the [pinned Fetch checkout](.github/actions/setup/action.yml) in `.local/open-api-fetch-client`.
 
 ```sh
-pnpm --dir .local/lint-config install --ignore-workspace --ignore-scripts --frozen-lockfile
-pnpm --dir .local/lint-config --ignore-workspace run build
 pnpm install --frozen-lockfile
 pnpm exec tsc -p .local/open-api-fetch-client/tsconfig.build.json
 pnpm run verify
@@ -52,7 +50,7 @@ Run **Release** manually from `main`. Leave **Skip npm publish** checked for a G
 
 The breaking rewrite after `v1.7.0` selects `2.0.0` even though the manifest already has that version. Run `pnpm run verify` and preview the changelog with `pnpm run release --release-as 2.0.0 --dry-run`. The shared workflow calls this repository's `release` script with the calculated version and reads the notes from `release:changelog`. The package tests check the packed name and version against the checkout and the exact tag in `RELEASE_REF` before the release is pushed and again before npm publication.
 
-Before going live, replace the local overrides with tested registry dependencies. Remove the temporary source checkouts, linked generator compilation, consumer test override and `local-setup` input. Regenerate the lockfile and verify the tarball from a clean checkout.
+Before going live, switch the Fetch dependency to its published version. Remove the temporary checkout, linked generator compilation, consumer test override and `local-setup` input. Regenerate the lockfile and verify the tarball from a clean checkout.
 
 Keep the `github` environment restricted to `main` and `npm` to `v*.*.*` tags. Manual dispatch is the only approval. Verify [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `dvcol/trakt-http-client`, workflow `publish.yml` and environment `npm`.
 
