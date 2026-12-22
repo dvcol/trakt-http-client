@@ -17,6 +17,7 @@
       "dependsOn": ["pack:tarball"]
     },
     "test:package": {
+      "env": ["RELEASE_REF"],
       "dependsOn": ["lint:publint"],
       "cache": false
     },

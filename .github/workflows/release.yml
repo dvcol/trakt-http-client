@@ -1,14 +1,9 @@
 name: 📦 Release
-run-name: 📦 Release - ${{ inputs.version }}
+run-name: 📦 Release - ${{ github.ref_name }}
 
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: Use first to retain 2.0.0 for the major rewrite, then choose the increment
-        required: true
-        type: choice
-        options: [first, patch, minor, major]
       skip-npm:
         description: Skip npm publish
         type: boolean
@@ -26,14 +21,14 @@ jobs:
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
-    uses: dvcol/ci-tools/.github/workflows/release.yml@v1.0.0
+    uses: dvcol/ci-tools/.github/workflows/release.yml@v2.0.0
     with:
-      version: ${{ inputs.version }}
+      local-setup: true
 
   # Start at the tag so npm provenance refers to the versioned commit.
   publish:
     needs: release
-    if: ${{ !inputs.skip-npm }}
+    if: ${{ !inputs.skip-npm && needs.release.outputs.tag != '' }}
     runs-on: ubuntu-latest
     permissions:
       actions: write

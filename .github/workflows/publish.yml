@@ -25,9 +25,11 @@ jobs:
           persist-credentials: false
 
       - name: 🧱 Install
-        uses: dvcol/ci-tools/actions/setup@v1.0.0
+        uses: ./.github/actions/setup
 
-      - name: 📦 Verify the release tarball
+      - name: 📦 Check the tarball against the checkout and release tag
+        env:
+          RELEASE_REF: ${{ github.ref }}
         run: pnpm exec turbo run ci:lint ci:test test:package
 
       - name: 📦 Save verified package

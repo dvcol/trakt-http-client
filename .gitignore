@@ -110,3 +110,6 @@ dist
 .local/
 .turbo/
 *.tsbuildinfo
+
+# The release workflow checks out a separate, independently tested repository here.
+/.ci-tools/
