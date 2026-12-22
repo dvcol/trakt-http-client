@@ -1,92 +1,53 @@
-<h1 align="center">@dvcol/trakt-http-client</h1>
-<p>
-  <img src="https://img.shields.io/badge/pnpm-%3E%3D9.0.0-blue.svg" />
-  <img src="https://img.shields.io/badge/node-%3E%3D20.0.0-blue.svg" />
-  <a href="https://paypal.me/dvcol/5" target="_blank">
-    <img alt="donate" src="https://img.shields.io/badge/Donate%20€-PayPal-brightgreen.svg" />
-  </a>
-</p>
+# Trakt HTTP client
 
-> Simple fetch based http client for trakt.tv API with full typescript support (request and response).
+Version 2 is a breaking rewrite for Node 26 and ESM. It exports `createTrakt` from `@dvcol/trakt-http-client` and covers ten operations from the [Trakt OpenAPI contract](https://developer.trakt.tv/openapi.json) through [open-api-fetch-client](https://github.com/dvcol/open-api-fetch-client).
 
-## Prerequisites
+## Migrating from 1.x
 
-- pnpm >=9.0.0
-- node >=20.0.0
+The old client classes, CommonJS build and deep imports are gone. Use the root import and the account callbacks below. History IDs are decimal strings so adjacent 64-bit values stay distinct. Consumers that need the former endpoint catalog can stay on the [1.7.0 release](https://github.com/dvcol/trakt-http-client/tree/v1.7.0).
 
-## Install
+## Try the client
 
-```sh
-pnpm install
-```
-
-## Usage
-
-```sh
-pnpm add @dvcol/trakt-http-client
-```
-
-### Modular endpoint bundling
-
-Trakt-http-client is designed to be modular and flexible. Although it uses static classes, endpoints are instantiated at runtime and can be easily omitted, extended or overridden.
-If your bundler does not support tree-shaking, you can omit unused endpoints by only importing the ones you need.
-
-By default we provide a [full api](https://github.com/dvcol/trakt-http-client/blob/main/lib/api/trakt-api.endpoints.ts#L25) object with all supported endpoints, as well as a [minimal api](https://github.com/dvcol/trakt-http-client/blob/main/lib/api/trakt-api-minimal.endpoints.ts) object with only the essential authentication endpoints.
-You can also import any [endpoint by common scope](https://github.com/dvcol/trakt-http-client/tree/main/lib/api/endpoints).
+Call `createTrakt` once per account. Provide the public `clientId`, exact registered HTTPS `redirectUri`, and three credential callbacks. `current()` reads the latest grant synchronously. `save(grant)` and `clear()` persist changes before resolving. Never log the callback URI, credentials or provider response bodies.
 
 ```ts
+import { createTrakt } from '@dvcol/trakt-http-client';
 
-import { TraktClient } from '@dvcol/trakt-http-client';
-import { calendars } from '@dvcol/trakt-http-client/api/calendar';
-import { episodes } from '@dvcol/trakt-http-client/api/episodes';
-import { minimalTraktApi } from '@dvcol/trakt-http-client/api/minimal';
- 
-import { Config } from '@dvcol/trakt-http-client/config';
-
-import type { TraktClientSettings } from '@dvcol/trakt-http-client/models';
-
-
-const traktUsedApi = {
-  ...minimalTraktApi,
-  calendars,
-  episodes,
-};
-
-const traktClientSettings: TraktClientSettings = {
-  client_id: '<Your trakt ID>',
-  client_secret: '<Your trakt secret>',
-  redirect_uri: '<Your trakt redirect uri>',
-  endpoint: Config.endpoint.Production,
-
-  useragent: '<Your user Agent>',
-  corsProxy: '<Optional cors Proxy>',
-  corsPrefix: '<Optional cors Proxy prefix>',
-};
-
-const initAuthentication = {}
-
-
-const traktClient = new TraktClient(traktClientSettings, initAuthentication, traktUsedApi);
+const client = createTrakt({ clientId, redirectUri, current, save, clear });
+const signInUrl = client.oauth.authorize();
+// Redirect the browser, then handle the callback in this same session.
+await client.oauth.exchange(code, state);
+const page = await client.movies.trending({ page: 1, limit: 20 }, { signal });
+const plays = await client.history.list({ type: 'movies', id: '17' }, { page: 1 }, signal);
 ```
 
-### Features
+- [PKCE](https://developer.trakt.tv/docs/pkce) uses a fresh verifier and state. Starting either sign-in flow cancels any earlier attempt, including an exchange in flight. A completed login or sign-out cancels outstanding API requests so reads cannot retry under another account. For device sign-in, show the user the verification URL and user code from `startDevice()`, then call `poll(device, signal)` once with the exact returned object. Use `refresh()` or `revoke()` on the same OAuth client. Explicit refreshes and expired reads share one rotation. Cancelling one caller stops its wait. Signing out cancels pending sign-ins and waits for any credential write already in progress. Device polling honors `Retry-After` and stops if the next attempt would reach the expiry time.
+- API methods return data, headers and status. Rejected authenticated reads share an in-flight refresh. Writes are never replayed. Each viewing has an exact decimal string ID. Pass only selected viewing IDs to `history.remove(ids)`.
+- There is no response cache. Supply a common `RateLimit` for separate clients that share a [rate limit](https://developer.trakt.tv/docs/rate-limiting). Keep title freshness, account activity and artwork caches in the consuming application.
+- This slice supports movie summaries, trending pages, targeted history reads, history writes and the five OAuth operations. Live account verification, additional endpoints and UI belong to later work.
 
-* [Built-in cache support](https://github.com/dvcol/trakt-http-client/blob/8d9e2fc00154eb50428393cea06b6b69c45282c3/lib/clients/trakt-client.test.ts#L69-L145) (per client, endpoint, or query)
-* [Extensible cache store](https://github.com/dvcol/trakt-http-client/blob/8d9e2fc00154eb50428393cea06b6b69c45282c3/lib/clients/trakt-client.test.ts#L125-L144) (in-memory, local storage, etc.)
-* [Event observer](https://github.com/dvcol/base-http-client/blob/ed17c369f3cdf93656568373fc2dba841050e427/lib/client/base-client.test.ts#L486-L575) (request, query, auth)
-* [Built-in cancellation support](https://github.com/dvcol/base-http-client/blob/ed17c369f3cdf93656568373fc2dba841050e427/lib/client/base-client.test.ts#L691-L758)
-* [Code polling authentication](https://github.com/dvcol/trakt-http-client/blob/8d9e2fc00154eb50428393cea06b6b69c45282c3/lib/clients/trakt-client.test.ts#L147-L237)
-* [Code redirect authentication](https://github.com/dvcol/trakt-http-client/blob/8d9e2fc00154eb50428393cea06b6b69c45282c3/lib/clients/trakt-client.test.ts#L239-L285)
-* [Token refresh](https://github.com/dvcol/trakt-http-client/blob/8d9e2fc00154eb50428393cea06b6b69c45282c3/lib/clients/trakt-client.test.ts#L306-L361)
+## Development
 
-### Documentation
+Use Node from `.node-version` and pnpm from `package.json`. While the shared dependencies are unpublished, put the two source checkouts in `.local/lint-config` and `.local/open-api-fetch-client` or link built sibling checkouts there. The [build workflow](.github/workflows/build.yml) pins the tested revisions. For fresh source checkouts, run these commands from the repository root.
 
-See [Trakt API documentation](https://trakt.docs.apiary.io/) for more information.
+```sh
+pnpm --dir .local/lint-config install --ignore-workspace --ignore-scripts --frozen-lockfile
+pnpm --dir .local/lint-config --ignore-workspace run build
+pnpm install --frozen-lockfile
+pnpm exec tsc -p .local/open-api-fetch-client/tsconfig.build.json
+pnpm run verify
+```
 
-## Author
+Git tracks the [selected contract](contracts/trakt.json) and the [generated client](src/generated/api.ts) together. `pnpm run build` compiles the checked-in source directly. The npm tarball includes JavaScript and declarations under `dist/`. Consumers import `createTrakt` from the package root and need no generator. The [consumer fixture](fixtures/consumer.ts) verifies this in a clean project without Orval or local type aliases.
 
-* Github: [@dvcol](https://github.com/dvcol)
+## Contract review
 
-## 📝 License
+Run `pnpm run update:contract` to refresh the selected operations, security schemes and hosts. A missing or duplicate operation ID requires manual review. Run `pnpm run generate` after a contract, alias or generator change. Review both diffs and commit them together. `pnpm run check:generated` regenerates twice in temporary storage and fails on inconsistent or stale output. It leaves the working tree unchanged.
 
-This project is [MIT](https://github.com/dvcol/trakt-http-client/blob/master/LICENSE) licensed.
+The weekly and manual workflows [check for breaking changes](https://github.com/oasdiff/oasdiff-action), regenerate the client and test intercepted HTTP. The draft PR job receives only the contract and generated TypeScript. Enable GitHub Actions pull request creation in repository settings for that job. Nothing merges or publishes automatically.
+
+## Release
+
+Keep publication manual. First replace both local overrides with tested registry dependencies. Remove the temporary source checkouts, the linked generator compilation and the consumer test's local override. Regenerate the lockfile and verify the tarball from a clean checkout. The release and publish workflows require those registry dependencies.
+
+Use the protected `github` environment on main and the `npm` environment on release tags. Configure npm trusted publishing for `publish.yml`. The first v2 release uses the manifest version `2.0.0`. Keep **Skip npm publish** selected until publication is approved.

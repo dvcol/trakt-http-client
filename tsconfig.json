@@ -1,23 +1,21 @@
 {
   "compilerOptions": {
-    "target": "esNext",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "module": "esnext",
-    "moduleResolution": "bundler",
+    "target": "ES2025",
+    "module": "NodeNext",
     "resolveJsonModule": true,
-    "sourceMap": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "allowSyntheticDefaultImports": true,
-    "rootDir": "lib",
-    "outDir": "dist",
-    "baseUrl": "lib",
-    "declaration": true,
-    "noEmit": true,
-    "paths": {
-      "~/*": ["./*"]
-    }
+    "types": ["node"],
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
+    "forceConsistentCasingInFileNames": true
   },
-  "include": ["lib", ".eslintrc.cjs"],
-  "exclude": ["**/*.spec.ts", "**/*.spec.tsx", "**/*.test.ts", "**/*.test.tsx", "dist", "node_modules"]
+  "include": ["src", "test", "*.config.ts", "scripts"]
 }
