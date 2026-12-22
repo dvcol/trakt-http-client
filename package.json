@@ -51,7 +51,9 @@
     "test:unit": "vitest run --dir test/unit",
     "test:package": "vitest run --dir test/package",
     "verify": "pnpm run check:generated && pnpm run lint && pnpm run test:unit && pnpm run verify:package",
-    "verify:package": "pnpm run build && pnpm run pack:tarball && pnpm run lint:publint && pnpm run test:package"
+    "verify:package": "pnpm run build && pnpm run pack:tarball && pnpm run lint:publint && pnpm run test:package",
+    "release": "commit-and-tag-version",
+    "release:changelog": "extract-changelog-release"
   },
   "dependencies": {
     "@dvcol/open-api-fetch-client": "1.0.0",
@@ -66,7 +68,9 @@
     "@modelcontextprotocol/server": "2.4.0",
     "@types/node": "26.6.12",
     "@types/picomatch": "4.0.2",
+    "commit-and-tag-version": "13.6.1",
     "execa": "9.6.1",
+    "extract-changelog-release": "1.0.2",
     "husky": "9.1.7",
     "orval": "8.54.0",
     "oxfmt": "0.83.0",

@@ -31,13 +31,10 @@ jobs:
       - name: 🔎 Check the pinned Fetch runtime is published
         run: npm view @dvcol/open-api-fetch-client@1.0.0 version --registry=https://registry.npmjs.org/
 
-      - name: 📦 Verify the release tarball
+      - name: 📦 Check the tarball against the checkout and release tag
+        env:
+          RELEASE_REF: ${{ github.ref }}
         run: pnpm exec turbo run ci:lint ci:test test:package
-
-      - name: 🔎 Check the packed version against the exact release tag
-        uses: dvcol/ci-tools/actions/verify-package@v2.0.0
-        with:
-          archive: trakt-http-client.tgz
 
       - name: 📦 Save verified package
         uses: actions/upload-artifact@v7.0.2

@@ -1,3 +1,4 @@
 {
+  "preset": "conventionalcommits",
   "releaseCommitMessageFormat": "chore(release): release for version - {{currentTag}}"
 }
