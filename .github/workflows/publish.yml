@@ -30,7 +30,6 @@ jobs:
       - name: 📦 Check the tarball against the checkout and release tag
         env:
           RELEASE_REF: ${{ github.ref }}
-          REGISTRY_CONSUMER: 'true'
         run: pnpm exec turbo run ci:lint ci:test test:package
 
       - name: 📦 Save verified package

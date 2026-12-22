@@ -12,7 +12,7 @@ import config from '../../tsconfig.json' with { type: 'json' };
 const TIMEOUT = 90_000;
 const ARCHIVE = path.resolve('trakt-http-client.tgz');
 
-/** Test the published dependency tree before upload. Development builds can use the linked runtime. */
+/** Install outside the source tree. Only the unpublished runtime uses a local override. */
 async function install(cwd: string): Promise<void> {
   const versions = manifest.devDependencies;
   const dependencies = { [manifest.name]: `file:${ARCHIVE}`, typescript: versions.typescript, '@types/node': versions['@types/node'] };
@@ -21,7 +21,7 @@ async function install(cwd: string): Promise<void> {
   const workspace = {
     autoInstallPeers: false,
     registry: 'https://registry.npmjs.org/',
-    overrides: env.REGISTRY_CONSUMER === 'true' ? undefined : { '@dvcol/open-api-fetch-client': `file:${runtime}` },
+    overrides: { '@dvcol/open-api-fetch-client': `file:${runtime}` },
   };
   await writeFile(path.join(cwd, 'package.json'), JSON.stringify(consumer));
   await writeFile(path.join(cwd, 'pnpm-workspace.yaml'), JSON.stringify(workspace));

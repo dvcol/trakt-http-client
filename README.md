@@ -52,7 +52,7 @@ Run **Release** manually from `main`. Leave **Skip npm publish** checked for a G
 
 The breaking rewrite after `v1.7.0` selects `2.0.0` even though the manifest already has that version. Run `pnpm run verify` and preview the changelog with `pnpm run release --release-as 2.0.0 --dry-run`. The shared workflow calls this repository's `release` script with the calculated version and reads the notes from `release:changelog`. The package tests check the packed name and version against the checkout and the exact tag in `RELEASE_REF` before the release is pushed and again before npm publication.
 
-Before going live, replace the local overrides with tested registry dependencies. Remove the temporary source checkouts, linked generator compilation, consumer test override and `local-setup` input. Regenerate the lockfile and verify the tarball from a clean checkout. The publish workflow sets `REGISTRY_CONSUMER=true` so the isolated consumer installs the Trakt tarball without local dependency overrides.
+Before going live, replace the local overrides with tested registry dependencies. Remove the temporary source checkouts, linked generator compilation, consumer test override and `local-setup` input. Regenerate the lockfile and verify the tarball from a clean checkout.
 
 Keep the `github` environment restricted to `main` and `npm` to `v*.*.*` tags. Manual dispatch is the only approval. Verify [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `dvcol/trakt-http-client`, workflow `publish.yml` and environment `npm`.
 
