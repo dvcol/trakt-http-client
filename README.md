@@ -4,7 +4,7 @@ Version 2 is a breaking rewrite for Node 26 and ESM. It exports `createTrakt` fr
 
 ## Migrating from 1.x
 
-The old client classes, CommonJS build and deep imports are gone. Use the root import and the account callbacks below. Numeric response fields named `id` are decimal strings so adjacent 64-bit values stay distinct. Media keys such as `ids.trakt` remain numbers.
+The old client classes, CommonJS build and deep imports are gone. Use the root import and the account callbacks below. Numeric response fields named `id` are decimal strings so adjacent 64-bit values stay distinct. Pass playback and sync IDs straight from the response to the corresponding path methods, including `sync.progressDropMovie` and `users.syncsUndo`. Converting them to numbers can target a different record. Media keys such as `ids.trakt` remain numbers.
 
 ## Try the client
 

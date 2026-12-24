@@ -61,6 +61,37 @@ describe('history', () => {
 
 const MOVIES = Array.from({ length: 20 }, (_unused, index) => ({ watchers: 2, movie: { title: `Movie ${index}` } }));
 
+describe('exact path IDs', () => {
+  it('removes the chosen playback entry without rounding its ID', async () => {
+    expect.assertions(2);
+    const { client, request } = fixture();
+    request.mockResolvedValueOnce(new Response(`[{"id":${FIRST}},{"id":${SECOND}}]`)).mockResolvedValueOnce(new Response(undefined, { status: 204 }));
+    const { data } = await client.sync.progressMovies();
+    const entry = data.at(1);
+    expect.assert(entry);
+    await client.sync.progressDropMovie(entry.id);
+    expect(captured(request, 1).url).toBe(`https://api.trakt.tv/sync/playback/${SECOND}`);
+    expect(request.mock.calls[1]?.[1]?.method).toBe('DELETE');
+  });
+
+  it.each([
+    ['syncsDetails', 'GET', ''],
+    ['syncsPaused', 'GET', '/paused'],
+    ['syncsSkipped', 'GET', '/skipped'],
+    ['syncsUndo', 'DELETE', ''],
+  ] as const)('uses the exact sync ID in %s', async (method, verb, suffix) => {
+    expect.assertions(2);
+    const { client, request } = fixture();
+    request.mockResolvedValueOnce(new Response(`[{"id":${SECOND}}]`)).mockResolvedValueOnce(Response.json({}));
+    const { data } = await client.users.syncsList();
+    const [sync] = data;
+    expect.assert(sync);
+    await client.users[method](sync.id);
+    expect(captured(request, 1).url).toBe(`https://api.trakt.tv/users/syncs/${SECOND}${suffix}`);
+    expect(request.mock.calls[1]?.[1]?.method).toBe(verb);
+  });
+});
+
 describe('movie lists', () => {
   it('renders twenty rows with missing artwork in one call and leaves repeat reads uncached', async () => {
     expect.assertions(6);

@@ -1,6 +1,6 @@
 import type { Fixture } from './fixture.ts';
 import { setImmediate } from 'node:timers/promises';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { captured, fixture, GRANT } from './fixture.ts';
 
 const EXPIRED = { ...GRANT, access_token: 'expired', refresh_token: 'old' };
@@ -9,6 +9,9 @@ const SIGNED_OUT = { message: 'session_changed' };
 /** Let the caller choose when the provider completes the next OAuth request. */
 function hold(request: Fixture['request']): PromiseWithResolvers<Response> {
   const pending = Promise.withResolvers<Response>();
+  onTestFinished(() => {
+    pending.resolve(new Response(undefined, { status: 204 }));
+  });
   request.mockReturnValueOnce(pending.promise);
   return pending;
 }
@@ -27,28 +30,23 @@ async function exchange(client: Fixture['client']): Promise<void> {
   await client.oauth.exchange('code', state);
 }
 
-it('discards late search results after sign-out', async () => {
-  expect.assertions(2);
-  const { client, request, pending } = await signedIn();
-  request.mockResolvedValueOnce(new Response(undefined, { status: 204 }));
-  const search = client.search.query('movie', { query: 'Tide' });
+/** Let the provider start, then sign out while its response is still pending. */
+async function signOut(client: Fixture['client']): Promise<void> {
   await setImmediate();
   await client.oauth.revoke();
-  pending.resolve(Response.json([]));
-  await expect(search).rejects.toThrow('session_changed');
-  expect(request).toHaveBeenCalledTimes(2);
-});
+}
 
-it('cancels a generated write on sign-out without replaying it under the next session', async () => {
+it.each(['search', 'delete'])('cancels a pending %s on sign-out without replaying it', async (action) => {
   expect.assertions(3);
   const { client, request, pending } = await signedIn();
   request.mockResolvedValueOnce(new Response(undefined, { status: 204 }));
-  const removal = client.notes.delete('17', { signal: new AbortController().signal });
-  await setImmediate();
-  await client.oauth.revoke();
+  const call =
+    action === 'search' ? client.search.query('movie', { query: 'Tide' }) : client.notes.delete('17', { signal: new AbortController().signal });
+  await signOut(client);
+  await expect(Promise.race([call, setImmediate()])).rejects.toThrow('session_changed');
   expect(request.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
-  pending.resolve(new Response(undefined, { status: 401 }));
-  await expect(removal).rejects.toThrow('session_changed');
+  pending.resolve(action === 'search' ? Response.json([]) : new Response(undefined, { status: 401 }));
+  await setImmediate();
   expect(request).toHaveBeenCalledTimes(2);
 });
 
@@ -84,6 +82,9 @@ describe('single-use refresh tokens', () => {
 function delayedStore(): Fixture & { started: Promise<boolean>; finish: () => void } {
   const started = Promise.withResolvers<boolean>();
   const writing = Promise.withResolvers<boolean>();
+  onTestFinished(() => {
+    writing.resolve(true);
+  });
   const account = fixture(async (): Promise<void> => {
     started.resolve(true);
     await writing.promise;

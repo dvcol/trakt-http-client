@@ -6,6 +6,6 @@ minimumReleaseAgeExclude:
   - '@dvcol/*'
 allowBuilds:
   # Build only the reviewed Fetch revision while its generator and runtime changes await release.
-  '@dvcol/open-api-fetch-client@https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/4ded667c4694d26e7b7f9c053c5bf9a85e4792a1': true
+  '@dvcol/open-api-fetch-client@https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/7e4911899613fe647de3a986d7470a62a35cd249': true
   # Tests use the platform binary installed by pnpm without running a download script.
   esbuild: false

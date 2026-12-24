@@ -18,12 +18,14 @@ interface Target {
   id: string;
 }
 
+interface History extends Omit<Endpoints['history'], 'list' | 'remove'> {
+  list: (target: Target, params?: ApiHistoryListParams, signal?: AbortSignal) => Promise<apiHistoryListResponseSuccess>;
+  remove: (ids: readonly string[], signal?: AbortSignal) => Promise<apiHistoryRemoveResponseSuccess>;
+}
+
 interface Trakt extends Omit<Endpoints, 'oauth' | 'history'> {
   oauth: OAuth;
-  history: Omit<Endpoints['history'], 'list' | 'remove'> & {
-    list: (target: Target, params?: ApiHistoryListParams, signal?: AbortSignal) => Promise<apiHistoryListResponseSuccess>;
-    remove: (ids: readonly string[], signal?: AbortSignal) => Promise<apiHistoryRemoveResponseSuccess>;
-  };
+  history: History;
 }
 
 /** Use one account-scoped instance across callers to share rate control and credential rotation. */

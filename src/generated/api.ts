@@ -71780,13 +71780,13 @@ export type apiSyncProgressDropMovieResponseSuccess = apiSyncProgressDropMovieRe
   headers: Headers;
 };
 
-const getApiSyncProgressDropMovieUrl = (id: number) => {
+const getApiSyncProgressDropMovieUrl = (id: string) => {
   return `/sync/playback/${encodeURIComponent(String(id))}`;
 };
 
 const apiSyncProgressDropMovie =
   (send: $Send) =>
-  async (id: number, options?: RequestInit): Promise<apiSyncProgressDropMovieResponseSuccess> => {
+  async (id: string, options?: RequestInit): Promise<apiSyncProgressDropMovieResponseSuccess> => {
     return send<apiSyncProgressDropMovieResponseSuccess>(getApiSyncProgressDropMovieUrl(id), {
       ...options,
       method: 'DELETE',
@@ -75715,13 +75715,13 @@ export type apiUsersSyncsUndoResponseError = apiUsersSyncsUndoResponse404 & {
   headers: Headers;
 };
 
-const getApiUsersSyncsUndoUrl = (id: number) => {
+const getApiUsersSyncsUndoUrl = (id: string) => {
   return `/users/syncs/${encodeURIComponent(String(id))}`;
 };
 
 const apiUsersSyncsUndo =
   (send: $Send) =>
-  async (id: number, options?: RequestInit): Promise<apiUsersSyncsUndoResponseSuccess> => {
+  async (id: string, options?: RequestInit): Promise<apiUsersSyncsUndoResponseSuccess> => {
     return send<apiUsersSyncsUndoResponseSuccess>(getApiUsersSyncsUndoUrl(id), {
       ...options,
       method: 'DELETE',
@@ -75745,13 +75745,13 @@ export type apiUsersSyncsDetailsResponseError = apiUsersSyncsDetailsResponse404 
   headers: Headers;
 };
 
-const getApiUsersSyncsDetailsUrl = (id: number) => {
+const getApiUsersSyncsDetailsUrl = (id: string) => {
   return `/users/syncs/${encodeURIComponent(String(id))}`;
 };
 
 const apiUsersSyncsDetails =
   (send: $Send) =>
-  async (id: number, options?: RequestInit): Promise<apiUsersSyncsDetailsResponseSuccess> => {
+  async (id: string, options?: RequestInit): Promise<apiUsersSyncsDetailsResponseSuccess> => {
     return send<apiUsersSyncsDetailsResponseSuccess>(getApiUsersSyncsDetailsUrl(id), {
       ...options,
       method: 'GET',
@@ -75775,7 +75775,7 @@ export type apiUsersSyncsPausedResponseError = apiUsersSyncsPausedResponse404 & 
   headers: Headers;
 };
 
-const getApiUsersSyncsPausedUrl = (id: number, params?: ApiUsersSyncsPausedParams) => {
+const getApiUsersSyncsPausedUrl = (id: string, params?: ApiUsersSyncsPausedParams) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -75793,7 +75793,7 @@ const getApiUsersSyncsPausedUrl = (id: number, params?: ApiUsersSyncsPausedParam
 
 const apiUsersSyncsPaused =
   (send: $Send) =>
-  async (id: number, params?: ApiUsersSyncsPausedParams, options?: RequestInit): Promise<apiUsersSyncsPausedResponseSuccess> => {
+  async (id: string, params?: ApiUsersSyncsPausedParams, options?: RequestInit): Promise<apiUsersSyncsPausedResponseSuccess> => {
     return send<apiUsersSyncsPausedResponseSuccess>(getApiUsersSyncsPausedUrl(id, params), {
       ...options,
       method: 'GET',
@@ -75817,7 +75817,7 @@ export type apiUsersSyncsSkippedResponseError = apiUsersSyncsSkippedResponse404 
   headers: Headers;
 };
 
-const getApiUsersSyncsSkippedUrl = (id: number, params?: ApiUsersSyncsSkippedParams) => {
+const getApiUsersSyncsSkippedUrl = (id: string, params?: ApiUsersSyncsSkippedParams) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -75835,7 +75835,7 @@ const getApiUsersSyncsSkippedUrl = (id: number, params?: ApiUsersSyncsSkippedPar
 
 const apiUsersSyncsSkipped =
   (send: $Send) =>
-  async (id: number, params?: ApiUsersSyncsSkippedParams, options?: RequestInit): Promise<apiUsersSyncsSkippedResponseSuccess> => {
+  async (id: string, params?: ApiUsersSyncsSkippedParams, options?: RequestInit): Promise<apiUsersSyncsSkippedResponseSuccess> => {
     return send<apiUsersSyncsSkippedResponseSuccess>(getApiUsersSyncsSkippedUrl(id, params), {
       ...options,
       method: 'GET',

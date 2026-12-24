@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { createTrakt } from '@dvcol/trakt-http-client';
 
+const NO_CONTENT = 204;
 const SHOW_ID = 42;
+const PLAYBACK_ID = '9007199254740993';
 const movies = Promise.resolve(Response.json([{ watchers: 1, movie: { title: 'Preview' } }]));
 const search = Promise.resolve(Response.json([{ type: 'show', show: { title: 'Preview', ids: { trakt: SHOW_ID } } }]));
 const episode = Promise.resolve(Response.json({ images: { screenshot: ['images.invalid/preview.webp'] } }));
@@ -11,8 +13,13 @@ const client = createTrakt({
   current: (): undefined => undefined,
   save: () => assert.fail('Unexpected credential rotation'),
   clear: () => assert.fail('Unexpected sign-out'),
-  fetch: async (target) => {
+  fetch: async (target, init) => {
     const url = target instanceof Request ? target.url : target.toString();
+    if (url === 'https://api.trakt.tv/sync/playback/movies') return new Response(`[{"id":${PLAYBACK_ID}}]`);
+    if (init?.method === 'DELETE') {
+      assert.equal(url, `https://api.trakt.tv/sync/playback/${PLAYBACK_ID}`);
+      return new Response(undefined, { status: NO_CONTENT });
+    }
     if (url === 'https://api.trakt.tv/movies/trending?page=1&limit=20') return movies;
     if (url === 'https://api.trakt.tv/search/show?query=Preview') return search;
     assert.equal(url, 'https://api.trakt.tv/shows/42/seasons/0/episodes/1?extended=full%2Cimages');
@@ -28,3 +35,8 @@ const id = page.data[0]?.show?.ids.trakt;
 assert.equal(id, SHOW_ID);
 const special = await client.shows.episodeSummary(String(id), 0, 1, { extended: 'full,images' });
 assert.equal(special.data.images?.screenshot[0], 'images.invalid/preview.webp');
+const progress = await client.sync.progressMovies();
+const [playback] = progress.data;
+assert.ok(playback);
+const removed = await client.sync.progressDropMovie(playback.id);
+assert.equal(removed.status, NO_CONTENT);
