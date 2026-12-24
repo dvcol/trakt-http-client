@@ -39,6 +39,19 @@ it('discards late search results after sign-out', async () => {
   expect(request).toHaveBeenCalledTimes(2);
 });
 
+it('cancels a generated write on sign-out without replaying it under the next session', async () => {
+  expect.assertions(3);
+  const { client, request, pending } = await signedIn();
+  request.mockResolvedValueOnce(new Response(undefined, { status: 204 }));
+  const removal = client.notes.delete('17', { signal: new AbortController().signal });
+  await setImmediate();
+  await client.oauth.revoke();
+  expect(request.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
+  pending.resolve(new Response(undefined, { status: 401 }));
+  await expect(removal).rejects.toThrow('session_changed');
+  expect(request).toHaveBeenCalledTimes(2);
+});
+
 describe('single-use refresh tokens', () => {
   it('joins a pending manual rotation when an API read receives 401', async () => {
     expect.assertions(3);

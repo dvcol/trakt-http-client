@@ -26,5 +26,5 @@ assert.equal(trending.data[0]?.movie?.title, 'Preview');
 const page = await client.search.query('show', { query: 'Preview' });
 const id = page.data[0]?.show?.ids.trakt;
 assert.equal(id, SHOW_ID);
-const special = await client.episodes.summary({ showId: String(id), season: 0, episode: 1 }, { extended: 'full,images' });
+const special = await client.shows.episodeSummary(String(id), 0, 1, { extended: 'full,images' });
 assert.equal(special.data.images?.screenshot[0], 'images.invalid/preview.webp');

@@ -8,33 +8,49 @@ import { generateClient } from '@dvcol/open-api-fetch-client/generate';
 import { format } from 'oxfmt';
 
 import { ALIASES } from './operations.ts';
-import contract from '../contracts/trakt.json' with { type: 'json' };
+import { parseContract } from './normalize.ts';
 
-const SUCCESS = 200;
 const OUTPUT = 'src/generated/api.ts';
 const HEADER = '// Generated from contracts/trakt.json by pnpm run generate. Do not edit by hand.';
 
-// Resolve the two wire models by operation ID so moving a path preserves the client surface.
-const operations = Object.values(contract.paths);
-const history = operations.find((route) => 'get' in route && route.get.operationId === 'getSyncHistoryGet');
-const remove = operations.find((route) => 'post' in route && route.post.operationId === 'postSyncHistoryRemove');
-assert.ok(history && 'get' in history && remove && 'post' in remove);
-const { schema: request } = remove.post.requestBody.content['application/json'];
-assert.ok('properties' in request);
-const { properties: selection } = request;
-const { schema } = history.get.responses[SUCCESS].content['application/json'];
-assert.ok('ids' in selection && 'items' in schema && 'id' in schema.items.properties);
-const { id: viewing } = schema.items.properties;
-if (selection.ids.items.format !== 'int64' || viewing.type !== 'integer') throw new Error('Review changed viewing IDs');
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
 
-// The wire codec reads numeric source text and writes exact decimal tokens.
-viewing.type = 'string';
-selection.ids.items.type = 'string';
-selection.ids.items.format = 'decimal-id';
+/** Mirror the response decoder for standalone IDs, including nested plays. Media keys such as ids.trakt stay numeric. */
+function responseIds(schema: unknown): void {
+  if (typeof schema !== 'object' || schema === null) return;
+  if (isObject(schema) && isObject(schema.properties)) {
+    const { id } = schema.properties;
+    if (isObject(id) && (id.type === 'integer' || id.type === 'number')) {
+      id.type = 'string';
+      id.format = 'decimal-id';
+    }
+  }
+  for (const field of Object.values(schema)) responseIds(field);
+}
+
+/** The history adapter accepts exact decimal strings and serializes only the selected IDs as integer tokens. */
+function removalIds(body: unknown): void {
+  const fields = ['content', 'application/json', 'schema', 'properties', 'ids', 'items'];
+  let items = body;
+  for (const field of fields) {
+    assert.ok(isObject(items), 'Review changed history removal request');
+    items = items[field];
+  }
+  assert.ok(isObject(items) && items.format === 'int64', 'Review changed history removal IDs');
+  items.type = 'string';
+  items.format = 'decimal-id';
+}
+
+const contract = parseContract(JSON.parse(await readFile('contracts/trakt.json', 'utf8')));
+const operations = Object.values(contract.paths).flatMap((route) => Object.values(route));
+for (const operation of operations) responseIds(operation.responses);
+removalIds(operations.find(({ operationId }) => operationId === 'postSyncHistoryRemove')?.requestBody);
 
 /** Render into a temporary directory so verification never overwrites the source being checked. */
 async function render(input: string, output: string): Promise<string> {
-  await generateClient({ input, output, aliases: ALIASES });
+  await generateClient({ input, output, aliases: ALIASES, naming: 'resource' });
   const source = await readFile(output, 'utf8');
   const { code, errors } = await format(OUTPUT, `${HEADER}\n${source}`, defineOxfmtConfig());
   if (errors.length > 0) throw new AggregateError(errors, 'Invalid generated Trakt client');

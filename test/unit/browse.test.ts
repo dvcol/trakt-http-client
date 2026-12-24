@@ -46,7 +46,7 @@ describe('title search', () => {
   });
 });
 
-const TARGET = { showId: '13', season: 0 };
+const SPECIALS = 0;
 const SEASON = { ids: { trakt: 21 }, number: 0 };
 const EPISODE = { ids: { trakt: 55 }, number: 3, season: 0, images: { screenshot: ['images.invalid/special.webp'] } };
 
@@ -72,9 +72,9 @@ describe('series navigation', () => {
       .mockResolvedValueOnce(Response.json(SEASON))
       .mockResolvedValueOnce(Response.json([EPISODE]))
       .mockResolvedValueOnce(Response.json(EPISODE));
-    const special = await client.seasons.summary(TARGET, FULL);
-    const list = await client.seasons.episodes(TARGET, FULL);
-    const detail = await client.episodes.summary({ ...TARGET, episode: 3 }, FULL);
+    const special = await client.shows.seasonInfo('13', SPECIALS, FULL);
+    const list = await client.shows.seasonEpisodes('13', SPECIALS, FULL);
+    const detail = await client.shows.episodeSummary('13', SPECIALS, 3, FULL);
     expect(special.data.ids.trakt).toBe(21);
     expect(list.data[0]?.ids.trakt).toBe(55);
     expect(detail.data.images?.screenshot).toStrictEqual(['images.invalid/special.webp']);
@@ -89,7 +89,7 @@ describe('series navigation', () => {
     expect.assertions(2);
     const { client, request } = fixture();
     const signal = AbortSignal.abort();
-    await expect(client.episodes.summary({ ...TARGET, episode: 3 }, FULL, { signal })).rejects.toMatchObject({ name: 'AbortError' });
+    await expect(client.shows.episodeSummary('13', SPECIALS, 3, FULL, { signal })).rejects.toMatchObject({ name: 'AbortError' });
     expect(request).not.toHaveBeenCalled();
   });
 });

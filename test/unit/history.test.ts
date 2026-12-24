@@ -33,6 +33,16 @@ describe('history', () => {
     },
   );
 
+  it('preserves adjacent history IDs and numeric title keys on generated user routes', async () => {
+    expect.assertions(2);
+    const { client, request } = fixture();
+    request.mockResolvedValueOnce(new Response(`[${play(FIRST, '11')},${play(SECOND, '12')}]`));
+    const page = await client.users.historyMovies('me');
+    const ids: string[] = page.data.map((entry) => entry.id);
+    expect(ids).toStrictEqual([FIRST, SECOND]);
+    expect(page.data[0]?.movie.ids.trakt).toBe(17);
+  });
+
   it('refuses different titles claiming the same viewing', async () => {
     expect.assertions(1);
     const { client, request } = fixture();

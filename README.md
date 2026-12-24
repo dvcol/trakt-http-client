@@ -1,10 +1,10 @@
 # Trakt HTTP client
 
-Version 2 is a breaking rewrite for Node 26 and ESM. It exports `createTrakt` from `@dvcol/trakt-http-client` and covers sixteen operations from the [Trakt OpenAPI contract](https://developer.trakt.tv/openapi.json) through [open-api-fetch-client](https://github.com/dvcol/open-api-fetch-client).
+Version 2 is a breaking rewrite for Node 26 and ESM. It exports `createTrakt` from `@dvcol/trakt-http-client` and generates every operation in the [Trakt OpenAPI contract](https://developer.trakt.tv/openapi.json) through [open-api-fetch-client](https://github.com/dvcol/open-api-fetch-client).
 
 ## Migrating from 1.x
 
-The old client classes, CommonJS build and deep imports are gone. Use the root import and the account callbacks below. History IDs are decimal strings so adjacent 64-bit values stay distinct. Consumers that need the former endpoint catalog can stay on the [1.7.0 release](https://github.com/dvcol/trakt-http-client/tree/v1.7.0).
+The old client classes, CommonJS build and deep imports are gone. Use the root import and the account callbacks below. Numeric response fields named `id` are decimal strings so adjacent 64-bit values stay distinct. Media keys such as `ids.trakt` remain numbers.
 
 ## Try the client
 
@@ -43,10 +43,9 @@ For a selected show, use its ID throughout. Season and episode paths take **numb
 const details = { extended: 'full,images' };
 const show = await client.shows.summary(showId, details, { signal });
 const seasons = await client.shows.seasons(showId, details, { signal });
-const target = { showId, season: seasonNumber };
-const season = await client.seasons.summary(target, details, { signal });
-const episodes = await client.seasons.episodes(target, details, { signal });
-const episode = await client.episodes.summary({ ...target, episode: episodeNumber }, details, { signal });
+const season = await client.shows.seasonInfo(showId, seasonNumber, details, { signal });
+const episodes = await client.shows.seasonEpisodes(showId, seasonNumber, details, { signal });
+const episode = await client.shows.episodeSummary(showId, seasonNumber, episodeNumber, details, { signal });
 ```
 
 Movie search uses `client.search.query('movie', params)` and `client.movies.summary(movieId, details)`. Treat missing years, artwork and descriptions as normal. Consumers choose which images to retrieve and cache.
@@ -60,11 +59,11 @@ pnpm install --frozen-lockfile
 pnpm run verify
 ```
 
-Git tracks the [selected contract](contracts/trakt.json) and the [generated client](src/generated/api.ts) together. `pnpm run build` compiles the checked-in source directly. The npm tarball includes JavaScript and declarations under `dist/`. Consumers import `createTrakt` from the package root and need no generator. The [consumer fixture](fixtures/consumer.ts) verifies this in a clean project without Orval or local type aliases.
+Git tracks the [normalized contract](contracts/trakt.json) and the [generated client](src/generated/api.ts) together. `pnpm run build` compiles the checked-in source directly. The npm tarball includes JavaScript and declarations under `dist/`. Consumers import `createTrakt` from the package root and need no generator. The [consumer fixture](fixtures/consumer.ts) verifies this in a clean project without Orval or local type aliases.
 
 ## Contract review
 
-Run `pnpm run update:contract` to refresh the selected operations, security schemes and hosts. A missing or duplicate operation ID requires manual review. Run `pnpm run generate` after a contract, alias or generator change. Review both diffs and commit them together. `pnpm run check:generated` regenerates twice in temporary storage and fails on inconsistent or stale output. It leaves the working tree unchanged.
+Run `pnpm run update:contract` to refresh all paths, security schemes and hosts. The generator groups operations by their first tag and shortens repeated prefixes. For example, `getShowsSeasonInfo` becomes `shows.seasonInfo`. Only the existing `history.list`, `history.add` and `history.remove` names need aliases. The OAuth facade owns the separate authentication host. The Fetch transport combines account and caller cancellation for every data method. A missing or duplicate operation ID requires manual review. Run `pnpm run generate` after a contract, alias or generator change. Review both diffs and commit them together. `pnpm run check:generated` regenerates twice in temporary storage and fails on inconsistent or stale output. It leaves the working tree unchanged.
 
 The weekly and manual workflows [check for breaking changes](https://github.com/oasdiff/oasdiff-action), regenerate the client and test intercepted HTTP. The draft PR job receives only the contract and generated TypeScript. Enable GitHub Actions pull request creation in repository settings for that job. Nothing merges or publishes automatically.
 

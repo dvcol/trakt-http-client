@@ -16,9 +16,10 @@ function viewingId(value: unknown): string {
 }
 
 /** Read the original numeric lexeme while the reviver still has access to it. */
-function revive(this: unknown, ...[key, value, context]: [string, unknown, SourceContext?]): unknown {
-  if (key !== 'id' || typeof this !== 'object' || this === null || !('watched_at' in this)) return value;
-  return viewingId(typeof value === 'number' ? context?.source : value);
+function revive(...[key, value, context]: [string, unknown, SourceContext?]): unknown {
+  if (key !== 'id' || typeof value !== 'number') return value;
+  if (context?.source === undefined) throw new TypeError('Expected the original ID token');
+  return context.source;
 }
 
 /** Preserve IDs before generated types are applied, including a revoke response with no body. */
