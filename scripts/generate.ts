@@ -8,11 +8,12 @@ import { generateClient } from '@dvcol/open-api-fetch-client/generate';
 import { format } from 'oxfmt';
 
 import { ALIASES } from './operations.ts';
-import { parseContract } from './normalize.ts';
+import { loadContract } from './normalize.ts';
 
 const OUTPUT = 'src/generated/api.ts';
 const HEADER = '// Generated from contracts/trakt.json by pnpm run generate. Do not edit by hand.';
 
+/** Narrow schema objects without treating OpenAPI arrays as dictionaries. */
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -32,22 +33,30 @@ function responseIds(schema: unknown): void {
   for (const field of Object.values(schema)) responseIds(field);
 }
 
-/** The history adapter accepts exact decimal strings and serializes only the selected IDs as integer tokens. */
-function removalIds(body: unknown): void {
-  const fields = ['content', 'application/json', 'schema', 'properties', 'ids', 'items'];
-  let items = body;
-  for (const field of fields) {
-    assert.ok(isObject(items), 'Review changed history removal request');
-    items = items[field];
+/** Only item ranks use standalone IDs. Reordering the lists themselves uses numeric media keys. */
+const REQUEST_IDS = new Map([
+  ['postSyncHistoryRemove', ['ids', 'items']],
+  ['postNotesCreate', ['attached_to', 'properties', 'id']],
+  ['postSyncFavoritesReorder', ['rank', 'items']],
+  ['postSyncWatchlistReorder', ['rank', 'items']],
+  ['postUsersListsListReorder', ['rank', 'items']],
+  ['postUsersListsListReorderItems', ['rank', 'items']],
+]);
+
+/** Require review if an endpoint using unquoted ID tokens changes its payload shape. */
+function requestId(body: unknown, fields: string[], operationId: string): void {
+  let schema = body;
+  const message = `Review changed IDs in ${operationId}`;
+  for (const field of ['content', 'application/json', 'schema', 'properties', ...fields]) {
+    assert.ok(isObject(schema), message);
+    schema = schema[field];
   }
-  assert.ok(
-    isObject(items) && items.format === 'int64' && (items.type === 'number' || items.type === 'integer'),
-    'Review changed history removal IDs',
-  );
-  decimalId(items);
+  assert.ok(isObject(schema) && (schema.type === 'number' || schema.type === 'integer'), message);
+  if (operationId === 'postSyncHistoryRemove') assert.equal(schema.format, 'int64', message);
+  decimalId(schema);
 }
 
-const contract = parseContract(JSON.parse(await readFile('contracts/trakt.json', 'utf8')));
+const contract = await loadContract();
 const operations = Object.values(contract.paths).flatMap((route) => Object.values(route));
 for (const { responses, parameters } of operations) {
   responseIds(responses);
@@ -55,7 +64,10 @@ for (const { responses, parameters } of operations) {
     if (isObject(parameter) && parameter.in === 'path' && parameter.name === 'id') decimalId(parameter.schema);
   }
 }
-removalIds(operations.find(({ operationId }) => operationId === 'postSyncHistoryRemove')?.requestBody);
+for (const [operationId, fields] of REQUEST_IDS) {
+  const operation = operations.find((candidate) => candidate.operationId === operationId);
+  requestId(operation?.requestBody, fields, operationId);
+}
 
 /** Render into a temporary directory so verification never overwrites the source being checked. */
 async function render(input: string, output: string): Promise<string> {

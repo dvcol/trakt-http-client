@@ -5,7 +5,8 @@ import { createClient } from './generated/api.ts';
 import { OAuth } from './oauth.ts';
 import { limitRequests, RateLimit } from './rate.ts';
 import { GrantSession } from './session.ts';
-import { decode, removalBody, uniquePlays } from './viewings.ts';
+import { decode, exactRequests } from './identifiers.ts';
+import { uniquePlays } from './viewings.ts';
 
 interface TraktOptions extends OAuthOptions {
   limits?: RateLimit;
@@ -33,7 +34,8 @@ function createTrakt(options: TraktOptions): Trakt {
   const session = new GrantSession(options);
   const oauth = new OAuth(options, session);
   const request = limitRequests(options.limits ?? new RateLimit(), options.fetch ?? globalThis.fetch);
-  const transport = {
+  const api = createClient({
+    fetch: exactRequests(request),
     baseUrl: 'https://api.trakt.tv',
     headers: { 'trakt-api-key': options.clientId, 'trakt-api-version': '2', 'Content-Type': 'application/json' },
     session: {
@@ -42,16 +44,14 @@ function createTrakt(options: TraktOptions): Trakt {
       refresh: async (): Promise<void> => oauth.refresh(),
     },
     decode,
-  };
-  const api = createClient({ ...transport, fetch: request });
+  });
 
-  /** Only the typed history removal body needs unquoted int64 tokens. */
+  /** Restrict removal to explicit viewing IDs so a title cannot accidentally remove every rewatch. */
   async function remove(ids: readonly string[], signal?: AbortSignal): Promise<apiHistoryRemoveResponseSuccess> {
-    const body = removalBody(ids);
-    const exact = createClient({ ...transport, fetch: async (input, init): Promise<Response> => request(input, { ...init, body }) });
-    return exact.history.remove({ ids: [...ids] }, signal ? { signal } : undefined);
+    return api.history.remove({ ids: [...ids] }, signal ? { signal } : undefined);
   }
 
+  /** Collapse repeated rows while keeping distinct viewings of the same title. */
   async function list({ type, id }: Target, params?: ApiHistoryListParams, signal?: AbortSignal): Promise<apiHistoryListResponseSuccess> {
     const page = await api.history.list(type, id, params, signal ? { signal } : undefined);
     return { ...page, data: uniquePlays(page.data) };

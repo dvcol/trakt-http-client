@@ -9,7 +9,7 @@ import { z } from 'zod';
 
 import { OAuthError, authorizedFetch } from './error.ts';
 import { createClient } from './generated/api.ts';
-import { decode } from './viewings.ts';
+import { decode } from './identifiers.ts';
 
 const ORIGIN = 'https://auth.trakt.tv';
 const ENTROPY = 32;

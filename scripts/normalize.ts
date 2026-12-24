@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
 
 const OPERATION = z.looseObject({
@@ -65,4 +66,10 @@ function normalize(value: unknown, dictionary = false): unknown {
   return Object.fromEntries(result);
 }
 
-export { normalize, parseContract };
+/** Validate the snapshot before inspecting or generating any operation. */
+async function loadContract(): Promise<z.infer<typeof DOCUMENT>> {
+  const snapshot = await readFile('contracts/trakt.json', 'utf8');
+  return parseContract(JSON.parse(snapshot));
+}
+
+export { loadContract, normalize, parseContract };

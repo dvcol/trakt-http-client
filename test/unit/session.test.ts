@@ -36,17 +36,30 @@ async function signOut(client: Fixture['client']): Promise<void> {
   await client.oauth.revoke();
 }
 
+/** Exercise one read and one write through the same sign-out path. */
+async function start(client: Fixture['client'], action: string): Promise<unknown> {
+  if (action === 'search') return client.search.query('movie', { query: 'Tide' });
+  return client.notes.delete('17', { signal: new AbortController().signal });
+}
+
+/** Supply a response after sign-out and observe the stream once Fetch has handled it. */
+async function lateResponse(pending: PromiseWithResolvers<Response>, action: string): Promise<Response> {
+  const late = new Response('[]', { status: action === 'search' ? 429 : 401 });
+  pending.resolve(late);
+  await setImmediate();
+  return late;
+}
+
 it.each(['search', 'delete'])('cancels a pending %s on sign-out without replaying it', async (action) => {
-  expect.assertions(3);
+  expect.assertions(4);
   const { client, request, pending } = await signedIn();
   request.mockResolvedValueOnce(new Response(undefined, { status: 204 }));
-  const call =
-    action === 'search' ? client.search.query('movie', { query: 'Tide' }) : client.notes.delete('17', { signal: new AbortController().signal });
+  const call = start(client, action);
   await signOut(client);
   await expect(Promise.race([call, setImmediate()])).rejects.toThrow('session_changed');
   expect(request.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
-  pending.resolve(action === 'search' ? Response.json([]) : new Response(undefined, { status: 401 }));
-  await setImmediate();
+  const late = await lateResponse(pending, action);
+  expect(late.bodyUsed).toBe(true);
   expect(request).toHaveBeenCalledTimes(2);
 });
 

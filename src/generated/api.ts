@@ -15448,7 +15448,7 @@ export const ApiNotesCreateBodyAttachedToType = {
  */
 export type ApiNotesCreateBodyAttachedTo = {
   /** @nullable */
-  id?: number | null;
+  id?: string | null;
   type: ApiNotesCreateBodyAttachedToType;
 } | null;
 
@@ -32119,7 +32119,7 @@ export type ApiSyncFavoritesRemove200 = {
 };
 
 export type ApiSyncFavoritesReorderBody = {
-  rank: number[];
+  rank: string[];
 };
 
 export type ApiSyncFavoritesReorder200List = {
@@ -37500,7 +37500,7 @@ export type ApiSyncWatchlistRemove200 = {
 };
 
 export type ApiSyncWatchlistReorderBody = {
-  rank: number[];
+  rank: string[];
 };
 
 export type ApiSyncWatchlistReorder200List = {
@@ -46057,7 +46057,7 @@ export type ApiUsersListsListRemove200 = {
 };
 
 export type ApiUsersListsListReorderItemsBody = {
-  rank: number[];
+  rank: string[];
 };
 
 export type ApiUsersListsListReorderItems200List = {
@@ -46382,7 +46382,7 @@ export type ApiUsersListsListLikes200Item = {
 };
 
 export type ApiUsersListsListReorderBody = {
-  rank: number[];
+  rank: string[];
 };
 
 export type ApiUsersListsListReorder200List = {

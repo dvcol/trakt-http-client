@@ -1,8 +1,7 @@
-import { readFile } from 'node:fs/promises';
 import { expect, it } from 'vitest';
 import { createClient } from '../../src/generated/api.ts';
 import { fixture } from './fixture.ts';
-import { normalize, parseContract } from '../../scripts/normalize.ts';
+import { loadContract, normalize, parseContract } from '../../scripts/normalize.ts';
 
 it('keeps named fields in nested schemas while stripping OpenAPI prose', () => {
   expect.assertions(1);
@@ -34,13 +33,14 @@ it.each([{ get: FUTURE, put: FUTURE }, { get: { responses: {} } }])('rejects dup
   expect(() => parseContract({ ...DOCUMENT, paths: { '/future': methods } })).toThrow();
 });
 
+/** Compare the public method surface independently of each method's implementation. */
 function names(api: Record<string, object>): string[] {
   return Object.entries(api).flatMap(([group, methods]) => Object.keys(methods).map((method) => `${group}.${method}`));
 }
 
 it('generates every operation and exposes each data method through the account client', async () => {
   expect.assertions(2);
-  const contract = parseContract(JSON.parse(await readFile('contracts/trakt.json', 'utf8')));
+  const contract = await loadContract();
   const operations = Object.values(contract.paths).flatMap((route) => Object.keys(route));
   const generated = createClient({ baseUrl: 'https://api.invalid' });
   const { client } = fixture();
