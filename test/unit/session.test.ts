@@ -27,6 +27,18 @@ async function exchange(client: Fixture['client']): Promise<void> {
   await client.oauth.exchange('code', state);
 }
 
+it('discards late search results after sign-out', async () => {
+  expect.assertions(2);
+  const { client, request, pending } = await signedIn();
+  request.mockResolvedValueOnce(new Response(undefined, { status: 204 }));
+  const search = client.search.query('movie', { query: 'Tide' });
+  await setImmediate();
+  await client.oauth.revoke();
+  pending.resolve(Response.json([]));
+  await expect(search).rejects.toThrow('session_changed');
+  expect(request).toHaveBeenCalledTimes(2);
+});
+
 describe('single-use refresh tokens', () => {
   it('joins a pending manual rotation when an API read receives 401', async () => {
     expect.assertions(3);

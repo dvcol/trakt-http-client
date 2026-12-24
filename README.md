@@ -1,6 +1,6 @@
 # Trakt HTTP client
 
-Version 2 is a breaking rewrite for Node 26 and ESM. It exports `createTrakt` from `@dvcol/trakt-http-client` and covers ten operations from the [Trakt OpenAPI contract](https://developer.trakt.tv/openapi.json) through [open-api-fetch-client](https://github.com/dvcol/open-api-fetch-client).
+Version 2 is a breaking rewrite for Node 26 and ESM. It exports `createTrakt` from `@dvcol/trakt-http-client` and covers sixteen operations from the [Trakt OpenAPI contract](https://developer.trakt.tv/openapi.json) through [open-api-fetch-client](https://github.com/dvcol/open-api-fetch-client).
 
 ## Migrating from 1.x
 
@@ -24,7 +24,32 @@ const plays = await client.history.list({ type: 'movies', id: '17' }, { page: 1 
 - [PKCE](https://developer.trakt.tv/docs/pkce) uses a fresh verifier and state. Starting either sign-in flow cancels any earlier attempt, including an exchange in flight. A completed login or sign-out cancels outstanding API requests so reads cannot retry under another account. For device sign-in, show the user the verification URL and user code from `startDevice()`, then call `poll(device, signal)` once with the exact returned object. Use `refresh()` or `revoke()` on the same OAuth client. Explicit refreshes and expired reads share one rotation. Cancelling one caller stops its wait. Signing out cancels pending sign-ins and waits for any credential write already in progress. Device polling honors `Retry-After` and stops if the next attempt would reach the expiry time.
 - API methods return data, headers and status. Rejected authenticated reads share an in-flight refresh. Writes are never replayed. Each viewing has an exact decimal string ID. Pass only selected viewing IDs to `history.remove(ids)`.
 - There is no response cache. Supply a common `RateLimit` for separate clients that share a [rate limit](https://developer.trakt.tv/docs/rate-limiting). Keep title freshness, account activity and artwork caches in the consuming application.
-- This slice supports movie summaries, trending pages, targeted history reads, history writes and the five OAuth operations. Live account verification, additional endpoints and UI belong to later work.
+- For API failures, catch `HttpError` from the package root and inspect `error.response.status`. Rate-limited reads retry within the client's existing limits. OAuth errors remain separate.
+
+## Search and browse
+
+Search one type per request. Keep the type and `ids.trakt` together when selecting a result. A title, date or result position alone cannot distinguish remakes. Read pagination from the response headers. A person result has a name and a separate Trakt ID.
+
+```ts
+const params = { query: 'Preview', page: 1, limit: 10, extended: 'images' };
+const page = await client.search.query('show', params, { signal });
+const pages = page.headers.get('X-Pagination-Page-Count');
+const people = await client.search.query('person', { query: 'Alex' }, { signal });
+```
+
+For a selected show, use its ID throughout. Season and episode paths take **numbers within the show**, including season zero for specials. Keep each returned Trakt ID for actions on that specific record. List calls include the requested extended data without a second call per row.
+
+```ts
+const details = { extended: 'full,images' };
+const show = await client.shows.summary(showId, details, { signal });
+const seasons = await client.shows.seasons(showId, details, { signal });
+const target = { showId, season: seasonNumber };
+const season = await client.seasons.summary(target, details, { signal });
+const episodes = await client.seasons.episodes(target, details, { signal });
+const episode = await client.episodes.summary({ ...target, episode: episodeNumber }, details, { signal });
+```
+
+Movie search uses `client.search.query('movie', params)` and `client.movies.summary(movieId, details)`. Treat missing years, artwork and descriptions as normal. Consumers choose which images to retrieve and cache.
 
 ## Development
 

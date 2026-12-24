@@ -1,5 +1,15 @@
 import type { OAuthOptions } from './oauth.ts';
-import type { ApiHistoryListParams, apiHistoryListResponseSuccess, apiHistoryRemoveResponseSuccess } from './generated/api.ts';
+import type {
+  ApiEpisodesSummaryParams,
+  apiEpisodesSummaryResponseSuccess,
+  ApiSeasonsSummaryParams,
+  apiSeasonsSummaryResponseSuccess,
+  ApiSeasonsEpisodesParams,
+  apiSeasonsEpisodesResponseSuccess,
+  ApiHistoryListParams,
+  apiHistoryListResponseSuccess,
+  apiHistoryRemoveResponseSuccess,
+} from './generated/api.ts';
 
 import { createClient } from './generated/api.ts';
 import { OAuth } from './oauth.ts';
@@ -18,9 +28,25 @@ interface Target {
   id: string;
 }
 
-interface Trakt {
+/** The API routes by the parent show and the season number, including zero for specials. */
+interface SeasonTarget {
+  showId: string;
+  season: number;
+}
+
+interface EpisodeTarget extends SeasonTarget {
+  episode: number;
+}
+
+interface Trakt extends Pick<Endpoints, 'movies' | 'search' | 'shows'> {
+  seasons: {
+    summary: (target: SeasonTarget, params?: ApiSeasonsSummaryParams, init?: RequestInit) => Promise<apiSeasonsSummaryResponseSuccess>;
+    episodes: (target: SeasonTarget, params?: ApiSeasonsEpisodesParams, init?: RequestInit) => Promise<apiSeasonsEpisodesResponseSuccess>;
+  };
+  episodes: {
+    summary: (target: EpisodeTarget, params?: ApiEpisodesSummaryParams, init?: RequestInit) => Promise<apiEpisodesSummaryResponseSuccess>;
+  };
   oauth: OAuth;
-  movies: Endpoints['movies'];
   history: {
     list: (target: Target, params?: ApiHistoryListParams, signal?: AbortSignal) => Promise<apiHistoryListResponseSuccess>;
     add: Endpoints['history']['add'];
@@ -39,7 +65,7 @@ function createTrakt(options: TraktOptions): Trakt {
     session: { getToken: (): string | undefined => options.current()?.access_token, refresh: async (): Promise<void> => oauth.refresh() },
     decode,
   };
-  const { movies, history } = createClient({ ...transport, fetch: request });
+  const { movies, history, search, shows, seasons, episodes } = createClient({ ...transport, fetch: request });
 
   /** Keep the original account signal through rate waits, credential refresh and any read replay. */
   function scoped(init?: RequestInit): RequestInit {
@@ -63,13 +89,24 @@ function createTrakt(options: TraktOptions): Trakt {
       summary: async (id, params, init) => movies.summary(id, params, scoped(init)),
       trending: async (params, init) => movies.trending(params, scoped(init)),
     },
+    search: { query: async (type, params, init) => search.query(type, params, scoped(init)) },
+    shows: {
+      summary: async (id, params, init) => shows.summary(id, params, scoped(init)),
+      seasons: async (id, params, init) => shows.seasons(id, params, scoped(init)),
+    },
+    seasons: {
+      summary: async ({ showId, season }, params, init) => seasons.summary(showId, season, params, scoped(init)),
+      episodes: async ({ showId, season }, params, init) => seasons.episodes(showId, season, params, scoped(init)),
+    },
+    episodes: { summary: async ({ showId, season, episode }, params, init) => episodes.summary(showId, season, episode, params, scoped(init)) },
     oauth,
     history: { add: async (body, init) => history.add(body, scoped(init)), list, remove },
   };
 }
 
 export { createTrakt };
+export { HttpError } from '@dvcol/open-api-fetch-client';
 export { OAuthError } from './error.ts';
 export { RateLimit } from './rate.ts';
-export type { Trakt, TraktOptions };
+export type { EpisodeTarget, SeasonTarget, Trakt, TraktOptions };
 export type { ApiOauthToken200 as TraktGrant } from './generated/api.ts';
