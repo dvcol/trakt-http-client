@@ -56,7 +56,7 @@
     "release:changelog": "extract-changelog-release"
   },
   "dependencies": {
-    "@dvcol/open-api-fetch-client": "git+https://github.com/dvcol/open-api-fetch-client.git#4e9eb2859b451ffcfa0f348f4032c1beb99b0f54",
+    "@dvcol/open-api-fetch-client": "git+https://github.com/dvcol/open-api-fetch-client.git#d8db333e04c9aaf901b2f4ed790ed7d1770fbb93",
     "zod": "4.6.7"
   },
   "devDependencies": {

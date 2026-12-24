@@ -9,6 +9,17 @@ function play(id: string, day: string): string {
   return `{"id":${id},"type":"movie","action":"watch","watched_at":"2020-06-${day}T08:00:00Z","movie":{"ids":{"trakt":17}}}`;
 }
 
+it.each([{ ids: '42' }, { ids: [42] }, { ids: [{ toJSON: (): string => '42' }] }])(
+  'rejects invalid history selections before serialization: %j',
+  async ({ ids }) => {
+    expect.assertions(2);
+    const { client, request } = fixture();
+    // @ts-expect-error Verify the public type and the runtime guard for untyped JavaScript callers.
+    await expect(client.history.remove(ids)).rejects.toThrow(TypeError);
+    expect(request).not.toHaveBeenCalled();
+  },
+);
+
 describe('history', () => {
   it('keeps distinct plays past the safe integer range and removes only selected IDs', async () => {
     expect.assertions(4);

@@ -37,10 +37,10 @@ function rankToken(value: unknown): number | ReturnType<typeof JSON.rawJSON> {
   return integerToken(value);
 }
 
-/** Reject repeated IDs or an empty removal before a write reaches the limiter. */
-function historyTokens(ids: readonly unknown[]): ReturnType<typeof JSON.rawJSON>[] {
+/** Check the original input before copying it. A single ID is iterable but must never become a list of digits. */
+function validateSelection(ids: unknown): void {
+  if (!Array.isArray(ids) || ids.some((id: unknown) => typeof id !== 'string')) throw new TypeError('Expected an array of history IDs');
   if (ids.length === 0 || new Set(ids).size !== ids.length) throw new TypeError('Choose distinct history IDs');
-  return ids.map((id) => integerToken(id));
 }
 
 /** Only history notes need an ID. Other note targets may legitimately omit it. */
@@ -56,7 +56,7 @@ function encode(body: string): string {
   const payload: unknown = JSON.parse(body);
   if (typeof payload !== 'object' || payload === null) return body;
   if ('ids' in payload && Array.isArray(payload.ids)) {
-    return JSON.stringify({ ...payload, ids: historyTokens(payload.ids) });
+    return JSON.stringify({ ...payload, ids: payload.ids.map((id: unknown) => integerToken(id)) });
   }
   if ('rank' in payload && Array.isArray(payload.rank)) {
     const rank = payload.rank.map((id: unknown) => rankToken(id));
@@ -75,4 +75,4 @@ function exactRequests(request: typeof fetch): typeof fetch {
   };
 }
 
-export { decimalId, decode, exactRequests };
+export { decimalId, decode, exactRequests, validateSelection };

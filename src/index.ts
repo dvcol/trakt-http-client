@@ -5,7 +5,7 @@ import { createClient } from './generated/api.ts';
 import { OAuth } from './oauth.ts';
 import { limitRequests, RateLimit } from './rate.ts';
 import { GrantSession } from './session.ts';
-import { decode, exactRequests } from './identifiers.ts';
+import { decode, exactRequests, validateSelection } from './identifiers.ts';
 import { uniquePlays } from './viewings.ts';
 
 interface TraktOptions extends OAuthOptions {
@@ -48,6 +48,7 @@ function createTrakt(options: TraktOptions): Trakt {
 
   /** Restrict removal to explicit viewing IDs so a title cannot accidentally remove every rewatch. */
   async function remove(ids: readonly string[], signal?: AbortSignal): Promise<apiHistoryRemoveResponseSuccess> {
+    validateSelection(ids);
     return api.history.remove({ ids: [...ids] }, signal ? { signal } : undefined);
   }
 

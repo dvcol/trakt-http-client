@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@dvcol/open-api-fetch-client':
-        specifier: git+https://github.com/dvcol/open-api-fetch-client.git#4e9eb2859b451ffcfa0f348f4032c1beb99b0f54
-        version: https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/4e9eb2859b451ffcfa0f348f4032c1beb99b0f54(orval@8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7))
+        specifier: git+https://github.com/dvcol/open-api-fetch-client.git#d8db333e04c9aaf901b2f4ed790ed7d1770fbb93
+        version: https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/d8db333e04c9aaf901b2f4ed790ed7d1770fbb93(orval@8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7))
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -411,8 +411,8 @@ packages:
       tsrs:
         optional: true
 
-  '@dvcol/open-api-fetch-client@https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/4e9eb2859b451ffcfa0f348f4032c1beb99b0f54':
-    resolution: {gitHosted: true, integrity: sha512-RuOCql6ryYJyZAbltUEHVbAa2oLfyv6eolRY5lnhIhAbxhQ3hrj3GwYfti23BDuXbeDLvB6ce4urk8RIPxNcNA==, tarball: https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/4e9eb2859b451ffcfa0f348f4032c1beb99b0f54}
+  '@dvcol/open-api-fetch-client@https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/d8db333e04c9aaf901b2f4ed790ed7d1770fbb93':
+    resolution: {gitHosted: true, integrity: sha512-WLsZ/xo1rLEahWszrQXyTzxeK4Q2KHYwQNQZUuIe25Qx8LpNXVoW17Qh41tNCrQAW1Z/hdXijabf/QG2tFT99g==, tarball: https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/d8db333e04c9aaf901b2f4ed790ed7d1770fbb93}
     version: 1.0.0
     engines: {node: '>=26.0.0'}
     peerDependencies:
@@ -2496,7 +2496,7 @@ snapshots:
       oxlint: 1.98.0
       tsrs: 7.1.0
 
-  '@dvcol/open-api-fetch-client@https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/4e9eb2859b451ffcfa0f348f4032c1beb99b0f54(orval@8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7))':
+  '@dvcol/open-api-fetch-client@https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/d8db333e04c9aaf901b2f4ed790ed7d1770fbb93(orval@8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7))':
     optionalDependencies:
       orval: 8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
 
