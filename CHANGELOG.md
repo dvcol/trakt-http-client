@@ -1,6 +1,12 @@
 # Changelog
 
-All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
+
+## [2.1.0](https://github.com/dvcol/trakt-http-client/compare/v2.0.0...v2.1.0) (2026-12-26)
+
+### Features
+
+* **api:** generate the full Trakt client from OpenAPI ([#9](https://github.com/dvcol/trakt-http-client/issues/9)) ([23b1132](https://github.com/dvcol/trakt-http-client/commit/23b1132ebaa8033ffb7b5837b0984b711096af6e))
 
 ## [1.7.0](https://github.com/dvcol/trakt-http-client/compare/v1.6.0...v1.7.0) (2025-03-25)
 
