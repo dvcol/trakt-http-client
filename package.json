@@ -56,7 +56,7 @@
     "release:changelog": "extract-changelog-release"
   },
   "dependencies": {
-    "@dvcol/open-api-fetch-client": "git+https://github.com/dvcol/open-api-fetch-client.git#e62882521f2d9af03587a52a0ac38c7af6bdda5b",
+    "@dvcol/open-api-fetch-client": "1.1.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -81,9 +81,6 @@
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
-  "bundleDependencies": [
-    "@dvcol/open-api-fetch-client"
-  ],
   "engines": {
     "node": ">=26.0.0"
   },
