@@ -1,3 +1,36 @@
+import { readFile } from 'node:fs/promises';
+import { z } from 'zod';
+
+const OPERATION = z.looseObject({
+  operationId: z.string().min(1),
+  responses: z.record(z.string(), z.looseObject({})),
+});
+const SERVER = z.looseObject({ url: z.url() });
+const SCHEMES = z.record(z.string(), z.unknown());
+const METHODS = z.record(z.string(), OPERATION);
+const DOCUMENT = z.object({
+  openapi: z.literal('3.0.2'),
+  info: z.object({ title: z.string(), version: z.string() }),
+  paths: z.record(z.string(), METHODS),
+  servers: z.array(SERVER),
+  components: z.looseObject({ securitySchemes: SCHEMES }),
+});
+
+/** Include every operation. Reject changes to the document shape instead of silently dropping a route. */
+function parseContract(input: unknown): z.infer<typeof DOCUMENT> {
+  const document = DOCUMENT.parse(input);
+  const found = new Set<string>();
+  for (const methods of Object.values(document.paths)) {
+    for (const { operationId, responses } of Object.values(methods)) {
+      if (found.has(operationId)) throw new Error(`Duplicate operation ${operationId}`);
+      found.add(operationId);
+      for (const item of Object.values(responses)) item.description = 'Response';
+    }
+  }
+  if (found.size === 0) throw new Error('Empty Trakt contract');
+  return document;
+}
+
 const PROSE = new Set(['description', 'example', 'examples', 'externalDocs', 'summary']);
 const DICTIONARIES = new Set([
   'properties',
@@ -33,4 +66,10 @@ function normalize(value: unknown, dictionary = false): unknown {
   return Object.fromEntries(result);
 }
 
-export { normalize };
+/** Validate the snapshot before inspecting or generating any operation. */
+async function loadContract(): Promise<z.infer<typeof DOCUMENT>> {
+  const snapshot = await readFile('contracts/trakt.json', 'utf8');
+  return parseContract(JSON.parse(snapshot));
+}
+
+export { loadContract, normalize, parseContract };

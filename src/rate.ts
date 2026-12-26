@@ -65,7 +65,8 @@ function limitRequests(limit: RateLimit, request: typeof fetch): typeof fetch {
     await limit.reserve(read, init.signal);
     init.signal?.throwIfAborted();
     const response = await request(input, { ...init, redirect: 'error' });
-    init.signal?.throwIfAborted();
+    // Let Fetch dispose of late bodies, including 429s, without scheduling another retry.
+    if (init.signal?.aborted === true) return response;
     limit.observe(response, attempt);
     if (!read || response.status !== LIMITED || attempt >= MAX_RETRIES) return response;
     await response.body?.cancel();

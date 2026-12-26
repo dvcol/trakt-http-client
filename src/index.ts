@@ -5,7 +5,8 @@ import { createClient } from './generated/api.ts';
 import { OAuth } from './oauth.ts';
 import { limitRequests, RateLimit } from './rate.ts';
 import { GrantSession } from './session.ts';
-import { decode, removalBody, uniquePlays } from './viewings.ts';
+import { decode, exactRequests, validateSelection } from './identifiers.ts';
+import { uniquePlays } from './viewings.ts';
 
 interface TraktOptions extends OAuthOptions {
   limits?: RateLimit;
@@ -18,14 +19,14 @@ interface Target {
   id: string;
 }
 
-interface Trakt {
+interface History extends Omit<Endpoints['history'], 'list' | 'remove'> {
+  list: (target: Target, params?: ApiHistoryListParams, signal?: AbortSignal) => Promise<apiHistoryListResponseSuccess>;
+  remove: (ids: readonly string[], signal?: AbortSignal) => Promise<apiHistoryRemoveResponseSuccess>;
+}
+
+interface Trakt extends Omit<Endpoints, 'oauth' | 'history'> {
   oauth: OAuth;
-  movies: Endpoints['movies'];
-  history: {
-    list: (target: Target, params?: ApiHistoryListParams, signal?: AbortSignal) => Promise<apiHistoryListResponseSuccess>;
-    add: Endpoints['history']['add'];
-    remove: (ids: readonly string[], signal?: AbortSignal) => Promise<apiHistoryRemoveResponseSuccess>;
-  };
+  history: History;
 }
 
 /** Use one account-scoped instance across callers to share rate control and credential rotation. */
@@ -33,42 +34,35 @@ function createTrakt(options: TraktOptions): Trakt {
   const session = new GrantSession(options);
   const oauth = new OAuth(options, session);
   const request = limitRequests(options.limits ?? new RateLimit(), options.fetch ?? globalThis.fetch);
-  const transport = {
+  const api = createClient({
+    fetch: exactRequests(request),
     baseUrl: 'https://api.trakt.tv',
     headers: { 'trakt-api-key': options.clientId, 'trakt-api-version': '2', 'Content-Type': 'application/json' },
-    session: { getToken: (): string | undefined => options.current()?.access_token, refresh: async (): Promise<void> => oauth.refresh() },
+    session: {
+      getSignal: (): AbortSignal => session.signal(),
+      getToken: (): string | undefined => options.current()?.access_token,
+      refresh: async (): Promise<void> => oauth.refresh(),
+    },
     decode,
-  };
-  const { movies, history } = createClient({ ...transport, fetch: request });
+  });
 
-  /** Keep the original account signal through rate waits, credential refresh and any read replay. */
-  function scoped(init?: RequestInit): RequestInit {
-    return { ...init, signal: session.signal(init?.signal ?? undefined) };
-  }
-
-  /** Only the typed history removal body needs unquoted int64 tokens. */
+  /** Restrict removal to explicit viewing IDs so a title cannot accidentally remove every rewatch. */
   async function remove(ids: readonly string[], signal?: AbortSignal): Promise<apiHistoryRemoveResponseSuccess> {
-    const body = removalBody(ids);
-    const exact = createClient({ ...transport, fetch: async (input, init): Promise<Response> => request(input, { ...init, body }) });
-    return exact.history.remove({ ids: [...ids] }, { signal: session.signal(signal) });
+    validateSelection(ids);
+    return api.history.remove({ ids: [...ids] }, signal ? { signal } : undefined);
   }
 
+  /** Collapse repeated rows while keeping distinct viewings of the same title. */
   async function list({ type, id }: Target, params?: ApiHistoryListParams, signal?: AbortSignal): Promise<apiHistoryListResponseSuccess> {
-    const page = await history.list(type, id, params, { signal: session.signal(signal) });
+    const page = await api.history.list(type, id, params, signal ? { signal } : undefined);
     return { ...page, data: uniquePlays(page.data) };
   }
 
-  return {
-    movies: {
-      summary: async (id, params, init) => movies.summary(id, params, scoped(init)),
-      trending: async (params, init) => movies.trending(params, scoped(init)),
-    },
-    oauth,
-    history: { add: async (body, init) => history.add(body, scoped(init)), list, remove },
-  };
+  return { ...api, oauth, history: { ...api.history, list, remove } };
 }
 
 export { createTrakt };
+export { HttpError } from '@dvcol/open-api-fetch-client';
 export { OAuthError } from './error.ts';
 export { RateLimit } from './rate.ts';
 export type { Trakt, TraktOptions };

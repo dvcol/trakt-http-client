@@ -8,33 +8,70 @@ import { generateClient } from '@dvcol/open-api-fetch-client/generate';
 import { format } from 'oxfmt';
 
 import { ALIASES } from './operations.ts';
-import contract from '../contracts/trakt.json' with { type: 'json' };
+import { loadContract } from './normalize.ts';
 
-const SUCCESS = 200;
 const OUTPUT = 'src/generated/api.ts';
 const HEADER = '// Generated from contracts/trakt.json by pnpm run generate. Do not edit by hand.';
 
-// Resolve the two wire models by operation ID so moving a path preserves the client surface.
-const operations = Object.values(contract.paths);
-const history = operations.find((route) => 'get' in route && route.get.operationId === 'getSyncHistoryGet');
-const remove = operations.find((route) => 'post' in route && route.post.operationId === 'postSyncHistoryRemove');
-assert.ok(history && 'get' in history && remove && 'post' in remove);
-const { schema: request } = remove.post.requestBody.content['application/json'];
-assert.ok('properties' in request);
-const { properties: selection } = request;
-const { schema } = history.get.responses[SUCCESS].content['application/json'];
-assert.ok('ids' in selection && 'items' in schema && 'id' in schema.items.properties);
-const { id: viewing } = schema.items.properties;
-if (selection.ids.items.format !== 'int64' || viewing.type !== 'integer') throw new Error('Review changed viewing IDs');
+/** Narrow schema objects without treating OpenAPI arrays as dictionaries. */
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
 
-// The wire codec reads numeric source text and writes exact decimal tokens.
-viewing.type = 'string';
-selection.ids.items.type = 'string';
-selection.ids.items.format = 'decimal-id';
+/** Use the original decimal digits for both ends of a read followed by a write. */
+function decimalId(schema: unknown): void {
+  if (isObject(schema) && (schema.type === 'integer' || schema.type === 'number')) {
+    schema.type = 'string';
+    schema.format = 'decimal-id';
+  }
+}
+
+/** Mirror the response decoder for standalone IDs, including nested plays. Media keys such as ids.trakt stay numeric. */
+function responseIds(schema: unknown): void {
+  if (typeof schema !== 'object' || schema === null) return;
+  if (isObject(schema) && isObject(schema.properties)) decimalId(schema.properties.id);
+  for (const field of Object.values(schema)) responseIds(field);
+}
+
+/** Only item ranks use standalone IDs. Reordering the lists themselves uses numeric media keys. */
+const REQUEST_IDS = new Map([
+  ['postSyncHistoryRemove', ['ids', 'items']],
+  ['postNotesCreate', ['attached_to', 'properties', 'id']],
+  ['postSyncFavoritesReorder', ['rank', 'items']],
+  ['postSyncWatchlistReorder', ['rank', 'items']],
+  ['postUsersListsListReorder', ['rank', 'items']],
+  ['postUsersListsListReorderItems', ['rank', 'items']],
+]);
+
+/** Require review if an endpoint using unquoted ID tokens changes its payload shape. */
+function requestId(body: unknown, fields: string[], operationId: string): void {
+  let schema = body;
+  const message = `Review changed IDs in ${operationId}`;
+  for (const field of ['content', 'application/json', 'schema', 'properties', ...fields]) {
+    assert.ok(isObject(schema), message);
+    schema = schema[field];
+  }
+  assert.ok(isObject(schema) && (schema.type === 'number' || schema.type === 'integer'), message);
+  if (operationId === 'postSyncHistoryRemove') assert.equal(schema.format, 'int64', message);
+  decimalId(schema);
+}
+
+const contract = await loadContract();
+const operations = Object.values(contract.paths).flatMap((route) => Object.values(route));
+for (const { responses, parameters } of operations) {
+  responseIds(responses);
+  for (const parameter of Array.isArray(parameters) ? parameters : []) {
+    if (isObject(parameter) && parameter.in === 'path' && parameter.name === 'id') decimalId(parameter.schema);
+  }
+}
+for (const [operationId, fields] of REQUEST_IDS) {
+  const operation = operations.find((candidate) => candidate.operationId === operationId);
+  requestId(operation?.requestBody, fields, operationId);
+}
 
 /** Render into a temporary directory so verification never overwrites the source being checked. */
 async function render(input: string, output: string): Promise<string> {
-  await generateClient({ input, output, aliases: ALIASES });
+  await generateClient({ input, output, aliases: ALIASES, naming: 'resource' });
   const source = await readFile(output, 'utf8');
   const { code, errors } = await format(OUTPUT, `${HEADER}\n${source}`, defineOxfmtConfig());
   if (errors.length > 0) throw new AggregateError(errors, 'Invalid generated Trakt client');

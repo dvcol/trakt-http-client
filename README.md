@@ -1,10 +1,10 @@
 # Trakt HTTP client
 
-Version 2 is a breaking rewrite for Node 26 and ESM. It exports `createTrakt` from `@dvcol/trakt-http-client` and covers ten operations from the [Trakt OpenAPI contract](https://developer.trakt.tv/openapi.json) through [open-api-fetch-client](https://github.com/dvcol/open-api-fetch-client).
+Version 2 is a breaking rewrite for Node 26 and ESM. It exports `createTrakt` from `@dvcol/trakt-http-client` and generates every operation in the [Trakt OpenAPI contract](https://developer.trakt.tv/openapi.json) through [open-api-fetch-client](https://github.com/dvcol/open-api-fetch-client).
 
 ## Migrating from 1.x
 
-The old client classes, CommonJS build and deep imports are gone. Use the root import and the account callbacks below. History IDs are decimal strings so adjacent 64-bit values stay distinct. Consumers that need the former endpoint catalog can stay on the [1.7.0 release](https://github.com/dvcol/trakt-http-client/tree/v1.7.0).
+The old client classes, CommonJS build and deep imports are gone. Use the root import and the account callbacks below. Numeric response fields named `id` are decimal strings so adjacent 64-bit values stay distinct. Pass playback and sync IDs straight from the response to the corresponding path methods, including `sync.progressDropMovie` and `users.syncsUndo`. Use these same strings for history notes (`attached_to.id`) and item reordering (`rank`) in personal lists, favorites and the watchlist. The client sends exact integer tokens. Converting them to numbers can target a different record. Media keys such as `ids.trakt` remain numbers.
 
 ## Try the client
 
@@ -24,7 +24,31 @@ const plays = await client.history.list({ type: 'movies', id: '17' }, { page: 1 
 - [PKCE](https://developer.trakt.tv/docs/pkce) uses a fresh verifier and state. Starting either sign-in flow cancels any earlier attempt, including an exchange in flight. A completed login or sign-out cancels outstanding API requests so reads cannot retry under another account. For device sign-in, show the user the verification URL and user code from `startDevice()`, then call `poll(device, signal)` once with the exact returned object. Use `refresh()` or `revoke()` on the same OAuth client. Explicit refreshes and expired reads share one rotation. Cancelling one caller stops its wait. Signing out cancels pending sign-ins and waits for any credential write already in progress. Device polling honors `Retry-After` and stops if the next attempt would reach the expiry time.
 - API methods return data, headers and status. Rejected authenticated reads share an in-flight refresh. Writes are never replayed. Each viewing has an exact decimal string ID. Pass only selected viewing IDs to `history.remove(ids)`.
 - There is no response cache. Supply a common `RateLimit` for separate clients that share a [rate limit](https://developer.trakt.tv/docs/rate-limiting). Keep title freshness, account activity and artwork caches in the consuming application.
-- This slice supports movie summaries, trending pages, targeted history reads, history writes and the five OAuth operations. Live account verification, additional endpoints and UI belong to later work.
+- For API failures, catch `HttpError` from the package root and inspect `error.response.status`. Rate-limited reads retry within the client's existing limits. OAuth errors remain separate.
+
+## Search and browse
+
+Search one type per request. Keep the type and `ids.trakt` together when selecting a result. A title, date or result position alone cannot distinguish remakes. Read pagination from the response headers. A person result has a name and a separate Trakt ID.
+
+```ts
+const params = { query: 'Preview', page: 1, limit: 10, extended: 'images' };
+const page = await client.search.query('show', params, { signal });
+const pages = page.headers.get('X-Pagination-Page-Count');
+const people = await client.search.query('person', { query: 'Alex' }, { signal });
+```
+
+For a selected show, use its ID throughout. Season and episode paths take **numbers within the show**, including season zero for specials. Keep each returned Trakt ID for actions on that specific record. List calls include the requested extended data without a second call per row.
+
+```ts
+const details = { extended: 'full,images' };
+const show = await client.shows.summary(showId, details, { signal });
+const seasons = await client.shows.seasons(showId, details, { signal });
+const season = await client.shows.seasonInfo(showId, seasonNumber, details, { signal });
+const episodes = await client.shows.seasonEpisodes(showId, seasonNumber, details, { signal });
+const episode = await client.shows.episodeSummary(showId, seasonNumber, episodeNumber, details, { signal });
+```
+
+Movie search uses `client.search.query('movie', params)` and `client.movies.summary(movieId, details)`. Treat missing years, artwork and descriptions as normal. Consumers choose which images to retrieve and cache.
 
 ## Development
 
@@ -35,11 +59,11 @@ pnpm install --frozen-lockfile
 pnpm run verify
 ```
 
-Git tracks the [selected contract](contracts/trakt.json) and the [generated client](src/generated/api.ts) together. `pnpm run build` compiles the checked-in source directly. The npm tarball includes JavaScript and declarations under `dist/`. Consumers import `createTrakt` from the package root and need no generator. The [consumer fixture](fixtures/consumer.ts) verifies this in a clean project without Orval or local type aliases.
+Git tracks the [normalized contract](contracts/trakt.json) and the [generated client](src/generated/api.ts) together. `pnpm run build` compiles the checked-in source directly. The npm tarball includes JavaScript and declarations under `dist/`. Consumers import `createTrakt` from the package root and need no generator. The [consumer fixture](fixtures/consumer.ts) verifies this in a clean project without Orval or local type aliases.
 
 ## Contract review
 
-Run `pnpm run update:contract` to refresh the selected operations, security schemes and hosts. A missing or duplicate operation ID requires manual review. Run `pnpm run generate` after a contract, alias or generator change. Review both diffs and commit them together. `pnpm run check:generated` regenerates twice in temporary storage and fails on inconsistent or stale output. It leaves the working tree unchanged.
+Run `pnpm run update:contract` to refresh all paths, security schemes and hosts. The generator groups operations by their first tag and shortens repeated prefixes. For example, `getShowsSeasonInfo` becomes `shows.seasonInfo`. Only the existing `history.list`, `history.add` and `history.remove` names need aliases. The OAuth facade owns the separate authentication host. The Fetch transport combines account and caller cancellation for every data method. A missing or duplicate operation ID requires manual review. Run `pnpm run generate` after a contract, alias or generator change. Review both diffs and commit them together. `pnpm run check:generated` regenerates twice in temporary storage and fails on inconsistent or stale output. It leaves the working tree unchanged.
 
 The weekly and manual workflows [check for breaking changes](https://github.com/oasdiff/oasdiff-action), regenerate the client and test intercepted HTTP. The draft PR job receives only the contract and generated TypeScript. Enable GitHub Actions pull request creation in repository settings for that job. Nothing merges or publishes automatically.
 

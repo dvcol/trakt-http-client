@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2025",
+    "target": "ES2026",
     "module": "NodeNext",
     "resolveJsonModule": true,
     "types": ["node"],

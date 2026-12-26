@@ -1,6 +1,6 @@
 import type { Fixture } from './fixture.ts';
 import { setImmediate } from 'node:timers/promises';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { captured, fixture, GRANT } from './fixture.ts';
 
 const EXPIRED = { ...GRANT, access_token: 'expired', refresh_token: 'old' };
@@ -9,6 +9,9 @@ const SIGNED_OUT = { message: 'session_changed' };
 /** Let the caller choose when the provider completes the next OAuth request. */
 function hold(request: Fixture['request']): PromiseWithResolvers<Response> {
   const pending = Promise.withResolvers<Response>();
+  onTestFinished(() => {
+    pending.resolve(new Response(undefined, { status: 204 }));
+  });
   request.mockReturnValueOnce(pending.promise);
   return pending;
 }
@@ -26,6 +29,39 @@ async function exchange(client: Fixture['client']): Promise<void> {
   if (state === null) throw new Error('Expected authorization state');
   await client.oauth.exchange('code', state);
 }
+
+/** Let the provider start, then sign out while its response is still pending. */
+async function signOut(client: Fixture['client']): Promise<void> {
+  await setImmediate();
+  await client.oauth.revoke();
+}
+
+/** Exercise one read and one write through the same sign-out path. */
+async function start(client: Fixture['client'], action: string): Promise<unknown> {
+  if (action === 'search') return client.search.query('movie', { query: 'Tide' });
+  return client.notes.delete('17', { signal: new AbortController().signal });
+}
+
+/** Supply a response after sign-out and observe the stream once Fetch has handled it. */
+async function lateResponse(pending: PromiseWithResolvers<Response>, action: string): Promise<Response> {
+  const late = new Response('[]', { status: action === 'search' ? 429 : 401 });
+  pending.resolve(late);
+  await setImmediate();
+  return late;
+}
+
+it.each(['search', 'delete'])('cancels a pending %s on sign-out without replaying it', async (action) => {
+  expect.assertions(4);
+  const { client, request, pending } = await signedIn();
+  request.mockResolvedValueOnce(new Response(undefined, { status: 204 }));
+  const call = start(client, action);
+  await signOut(client);
+  await expect(Promise.race([call, setImmediate()])).rejects.toThrow('session_changed');
+  expect(request.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
+  const late = await lateResponse(pending, action);
+  expect(late.bodyUsed).toBe(true);
+  expect(request).toHaveBeenCalledTimes(2);
+});
 
 describe('single-use refresh tokens', () => {
   it('joins a pending manual rotation when an API read receives 401', async () => {
@@ -59,6 +95,9 @@ describe('single-use refresh tokens', () => {
 function delayedStore(): Fixture & { started: Promise<boolean>; finish: () => void } {
   const started = Promise.withResolvers<boolean>();
   const writing = Promise.withResolvers<boolean>();
+  onTestFinished(() => {
+    writing.resolve(true);
+  });
   const account = fixture(async (): Promise<void> => {
     started.resolve(true);
     await writing.promise;
