@@ -6134,7 +6134,15 @@ export type ApiCommentsReactionsAll200Item = {
   user: ApiCommentsReactionsAll200ItemUser;
 };
 
-export type ApiCommentsReactionsSummary200Distribution = { [key: string]: number };
+export type ApiCommentsReactionsSummary200Distribution = {
+  like?: number;
+  dislike?: number;
+  love?: number;
+  laugh?: number;
+  shocked?: number;
+  bravo?: number;
+  spoiler?: number;
+};
 
 export type ApiCommentsReactionsSummary200 = {
   distribution: ApiCommentsReactionsSummary200Distribution;
@@ -23133,141 +23141,135 @@ export type ApiShowsProgressCollection200HiddenSeasonsItem = {
   number: number;
 };
 
-export type ApiShowsProgressCollection200LastEpisode =
-  | {
+export type ApiShowsProgressCollection200LastEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?:
+    | 'standard'
+    | 'series_premiere'
+    | 'season_premiere'
+    | 'mid_season_finale'
+    | 'mid_season_premiere'
+    | 'season_finale'
+    | 'series_finale'
+    | null;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: {
+    /** @nullable */
+    imdb?: string | null;
+    /** @nullable */
+    plex?: {
       /** @nullable */
-      after_credits?: boolean | null;
+      guid?: string | null;
       /** @nullable */
-      available_translations?: string[] | null;
-      /** @nullable */
-      comment_count?: number | null;
-      /** @nullable */
-      during_credits?: boolean | null;
-      /** @nullable */
-      effective_release_date?: string | null;
-      /** @nullable */
-      episode_type?:
-        | 'standard'
-        | 'series_premiere'
-        | 'season_premiere'
-        | 'mid_season_finale'
-        | 'mid_season_premiere'
-        | 'season_finale'
-        | 'series_finale'
-        | null;
-      /** @nullable */
-      first_aired?: string | null;
-      ids: {
-        /** @nullable */
-        imdb?: string | null;
-        /** @nullable */
-        plex?: {
-          /** @nullable */
-          guid?: string | null;
-          /** @nullable */
-          slug?: string | null;
-        } | null;
-        /** @nullable */
-        tmdb?: number | null;
-        trakt: number;
-        /** @nullable */
-        tvdb?: number | null;
-      };
-      /** @nullable */
-      images?: {
-        screenshot: string[];
-      } | null;
-      number: number;
-      /** @nullable */
-      number_abs?: number | null;
-      /** @nullable */
-      original_title?: string | null;
-      /** @nullable */
-      overview?: string | null;
-      /** @nullable */
-      rating?: number | null;
-      /** @nullable */
-      released?: string | null;
-      /** @nullable */
-      runtime?: number | null;
-      season: number;
-      /** @nullable */
-      title?: string | null;
-      /** @nullable */
-      updated_at?: string | null;
-      /** @nullable */
-      votes?: number | null;
-    }
-  | string
-  | null;
+      slug?: string | null;
+    } | null;
+    /** @nullable */
+    tmdb?: number | null;
+    trakt: number;
+    /** @nullable */
+    tvdb?: number | null;
+  };
+  /** @nullable */
+  images?: {
+    screenshot: string[];
+  } | null;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
 
-export type ApiShowsProgressCollection200NextEpisode =
-  | {
+export type ApiShowsProgressCollection200NextEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?:
+    | 'standard'
+    | 'series_premiere'
+    | 'season_premiere'
+    | 'mid_season_finale'
+    | 'mid_season_premiere'
+    | 'season_finale'
+    | 'series_finale'
+    | null;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: {
+    /** @nullable */
+    imdb?: string | null;
+    /** @nullable */
+    plex?: {
       /** @nullable */
-      after_credits?: boolean | null;
+      guid?: string | null;
       /** @nullable */
-      available_translations?: string[] | null;
-      /** @nullable */
-      comment_count?: number | null;
-      /** @nullable */
-      during_credits?: boolean | null;
-      /** @nullable */
-      effective_release_date?: string | null;
-      /** @nullable */
-      episode_type?:
-        | 'standard'
-        | 'series_premiere'
-        | 'season_premiere'
-        | 'mid_season_finale'
-        | 'mid_season_premiere'
-        | 'season_finale'
-        | 'series_finale'
-        | null;
-      /** @nullable */
-      first_aired?: string | null;
-      ids: {
-        /** @nullable */
-        imdb?: string | null;
-        /** @nullable */
-        plex?: {
-          /** @nullable */
-          guid?: string | null;
-          /** @nullable */
-          slug?: string | null;
-        } | null;
-        /** @nullable */
-        tmdb?: number | null;
-        trakt: number;
-        /** @nullable */
-        tvdb?: number | null;
-      };
-      /** @nullable */
-      images?: {
-        screenshot: string[];
-      } | null;
-      number: number;
-      /** @nullable */
-      number_abs?: number | null;
-      /** @nullable */
-      original_title?: string | null;
-      /** @nullable */
-      overview?: string | null;
-      /** @nullable */
-      rating?: number | null;
-      /** @nullable */
-      released?: string | null;
-      /** @nullable */
-      runtime?: number | null;
-      season: number;
-      /** @nullable */
-      title?: string | null;
-      /** @nullable */
-      updated_at?: string | null;
-      /** @nullable */
-      votes?: number | null;
-    }
-  | string
-  | null;
+      slug?: string | null;
+    } | null;
+    /** @nullable */
+    tmdb?: number | null;
+    trakt: number;
+    /** @nullable */
+    tvdb?: number | null;
+  };
+  /** @nullable */
+  images?: {
+    screenshot: string[];
+  } | null;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
 
 export type ApiShowsProgressCollection200SeasonsItemEpisodesItem = {
   /** @nullable */
@@ -23342,141 +23344,135 @@ export type ApiShowsProgressWatched200HiddenSeasonsItem = {
   number: number;
 };
 
-export type ApiShowsProgressWatched200LastEpisode =
-  | {
+export type ApiShowsProgressWatched200LastEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?:
+    | 'standard'
+    | 'series_premiere'
+    | 'season_premiere'
+    | 'mid_season_finale'
+    | 'mid_season_premiere'
+    | 'season_finale'
+    | 'series_finale'
+    | null;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: {
+    /** @nullable */
+    imdb?: string | null;
+    /** @nullable */
+    plex?: {
       /** @nullable */
-      after_credits?: boolean | null;
+      guid?: string | null;
       /** @nullable */
-      available_translations?: string[] | null;
-      /** @nullable */
-      comment_count?: number | null;
-      /** @nullable */
-      during_credits?: boolean | null;
-      /** @nullable */
-      effective_release_date?: string | null;
-      /** @nullable */
-      episode_type?:
-        | 'standard'
-        | 'series_premiere'
-        | 'season_premiere'
-        | 'mid_season_finale'
-        | 'mid_season_premiere'
-        | 'season_finale'
-        | 'series_finale'
-        | null;
-      /** @nullable */
-      first_aired?: string | null;
-      ids: {
-        /** @nullable */
-        imdb?: string | null;
-        /** @nullable */
-        plex?: {
-          /** @nullable */
-          guid?: string | null;
-          /** @nullable */
-          slug?: string | null;
-        } | null;
-        /** @nullable */
-        tmdb?: number | null;
-        trakt: number;
-        /** @nullable */
-        tvdb?: number | null;
-      };
-      /** @nullable */
-      images?: {
-        screenshot: string[];
-      } | null;
-      number: number;
-      /** @nullable */
-      number_abs?: number | null;
-      /** @nullable */
-      original_title?: string | null;
-      /** @nullable */
-      overview?: string | null;
-      /** @nullable */
-      rating?: number | null;
-      /** @nullable */
-      released?: string | null;
-      /** @nullable */
-      runtime?: number | null;
-      season: number;
-      /** @nullable */
-      title?: string | null;
-      /** @nullable */
-      updated_at?: string | null;
-      /** @nullable */
-      votes?: number | null;
-    }
-  | string
-  | null;
+      slug?: string | null;
+    } | null;
+    /** @nullable */
+    tmdb?: number | null;
+    trakt: number;
+    /** @nullable */
+    tvdb?: number | null;
+  };
+  /** @nullable */
+  images?: {
+    screenshot: string[];
+  } | null;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
 
-export type ApiShowsProgressWatched200NextEpisode =
-  | {
+export type ApiShowsProgressWatched200NextEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?:
+    | 'standard'
+    | 'series_premiere'
+    | 'season_premiere'
+    | 'mid_season_finale'
+    | 'mid_season_premiere'
+    | 'season_finale'
+    | 'series_finale'
+    | null;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: {
+    /** @nullable */
+    imdb?: string | null;
+    /** @nullable */
+    plex?: {
       /** @nullable */
-      after_credits?: boolean | null;
+      guid?: string | null;
       /** @nullable */
-      available_translations?: string[] | null;
-      /** @nullable */
-      comment_count?: number | null;
-      /** @nullable */
-      during_credits?: boolean | null;
-      /** @nullable */
-      effective_release_date?: string | null;
-      /** @nullable */
-      episode_type?:
-        | 'standard'
-        | 'series_premiere'
-        | 'season_premiere'
-        | 'mid_season_finale'
-        | 'mid_season_premiere'
-        | 'season_finale'
-        | 'series_finale'
-        | null;
-      /** @nullable */
-      first_aired?: string | null;
-      ids: {
-        /** @nullable */
-        imdb?: string | null;
-        /** @nullable */
-        plex?: {
-          /** @nullable */
-          guid?: string | null;
-          /** @nullable */
-          slug?: string | null;
-        } | null;
-        /** @nullable */
-        tmdb?: number | null;
-        trakt: number;
-        /** @nullable */
-        tvdb?: number | null;
-      };
-      /** @nullable */
-      images?: {
-        screenshot: string[];
-      } | null;
-      number: number;
-      /** @nullable */
-      number_abs?: number | null;
-      /** @nullable */
-      original_title?: string | null;
-      /** @nullable */
-      overview?: string | null;
-      /** @nullable */
-      rating?: number | null;
-      /** @nullable */
-      released?: string | null;
-      /** @nullable */
-      runtime?: number | null;
-      season: number;
-      /** @nullable */
-      title?: string | null;
-      /** @nullable */
-      updated_at?: string | null;
-      /** @nullable */
-      votes?: number | null;
-    }
-  | string
-  | null;
+      slug?: string | null;
+    } | null;
+    /** @nullable */
+    tmdb?: number | null;
+    trakt: number;
+    /** @nullable */
+    tvdb?: number | null;
+  };
+  /** @nullable */
+  images?: {
+    screenshot: string[];
+  } | null;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
 
 /**
  * @nullable
@@ -23537,7 +23533,7 @@ export type ApiShowsProgressWatched200 = {
   last_watched_at?: string | null;
   next_episode: ApiShowsProgressWatched200NextEpisode;
   /** @nullable */
-  reset_at: string | null;
+  reset_at: null;
   seasons: ApiShowsProgressWatched200SeasonsItem[];
   /** @nullable */
   stats?: ApiShowsProgressWatched200Stats;
@@ -36613,141 +36609,135 @@ export const ApiSyncProgressUpNextStandardSortHow = {
   desc: 'desc',
 } as const;
 
-export type ApiSyncProgressUpNextStandard200ItemProgressLastEpisode =
-  | {
+export type ApiSyncProgressUpNextStandard200ItemProgressLastEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?:
+    | 'standard'
+    | 'series_premiere'
+    | 'season_premiere'
+    | 'mid_season_finale'
+    | 'mid_season_premiere'
+    | 'season_finale'
+    | 'series_finale'
+    | null;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: {
+    /** @nullable */
+    imdb?: string | null;
+    /** @nullable */
+    plex?: {
       /** @nullable */
-      after_credits?: boolean | null;
+      guid?: string | null;
       /** @nullable */
-      available_translations?: string[] | null;
-      /** @nullable */
-      comment_count?: number | null;
-      /** @nullable */
-      during_credits?: boolean | null;
-      /** @nullable */
-      effective_release_date?: string | null;
-      /** @nullable */
-      episode_type?:
-        | 'standard'
-        | 'series_premiere'
-        | 'season_premiere'
-        | 'mid_season_finale'
-        | 'mid_season_premiere'
-        | 'season_finale'
-        | 'series_finale'
-        | null;
-      /** @nullable */
-      first_aired?: string | null;
-      ids: {
-        /** @nullable */
-        imdb?: string | null;
-        /** @nullable */
-        plex?: {
-          /** @nullable */
-          guid?: string | null;
-          /** @nullable */
-          slug?: string | null;
-        } | null;
-        /** @nullable */
-        tmdb?: number | null;
-        trakt: number;
-        /** @nullable */
-        tvdb?: number | null;
-      };
-      /** @nullable */
-      images?: {
-        screenshot: string[];
-      } | null;
-      number: number;
-      /** @nullable */
-      number_abs?: number | null;
-      /** @nullable */
-      original_title?: string | null;
-      /** @nullable */
-      overview?: string | null;
-      /** @nullable */
-      rating?: number | null;
-      /** @nullable */
-      released?: string | null;
-      /** @nullable */
-      runtime?: number | null;
-      season: number;
-      /** @nullable */
-      title?: string | null;
-      /** @nullable */
-      updated_at?: string | null;
-      /** @nullable */
-      votes?: number | null;
-    }
-  | string
-  | null;
+      slug?: string | null;
+    } | null;
+    /** @nullable */
+    tmdb?: number | null;
+    trakt: number;
+    /** @nullable */
+    tvdb?: number | null;
+  };
+  /** @nullable */
+  images?: {
+    screenshot: string[];
+  } | null;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
 
-export type ApiSyncProgressUpNextStandard200ItemProgressNextEpisode =
-  | {
+export type ApiSyncProgressUpNextStandard200ItemProgressNextEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?:
+    | 'standard'
+    | 'series_premiere'
+    | 'season_premiere'
+    | 'mid_season_finale'
+    | 'mid_season_premiere'
+    | 'season_finale'
+    | 'series_finale'
+    | null;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: {
+    /** @nullable */
+    imdb?: string | null;
+    /** @nullable */
+    plex?: {
       /** @nullable */
-      after_credits?: boolean | null;
+      guid?: string | null;
       /** @nullable */
-      available_translations?: string[] | null;
-      /** @nullable */
-      comment_count?: number | null;
-      /** @nullable */
-      during_credits?: boolean | null;
-      /** @nullable */
-      effective_release_date?: string | null;
-      /** @nullable */
-      episode_type?:
-        | 'standard'
-        | 'series_premiere'
-        | 'season_premiere'
-        | 'mid_season_finale'
-        | 'mid_season_premiere'
-        | 'season_finale'
-        | 'series_finale'
-        | null;
-      /** @nullable */
-      first_aired?: string | null;
-      ids: {
-        /** @nullable */
-        imdb?: string | null;
-        /** @nullable */
-        plex?: {
-          /** @nullable */
-          guid?: string | null;
-          /** @nullable */
-          slug?: string | null;
-        } | null;
-        /** @nullable */
-        tmdb?: number | null;
-        trakt: number;
-        /** @nullable */
-        tvdb?: number | null;
-      };
-      /** @nullable */
-      images?: {
-        screenshot: string[];
-      } | null;
-      number: number;
-      /** @nullable */
-      number_abs?: number | null;
-      /** @nullable */
-      original_title?: string | null;
-      /** @nullable */
-      overview?: string | null;
-      /** @nullable */
-      rating?: number | null;
-      /** @nullable */
-      released?: string | null;
-      /** @nullable */
-      runtime?: number | null;
-      season: number;
-      /** @nullable */
-      title?: string | null;
-      /** @nullable */
-      updated_at?: string | null;
-      /** @nullable */
-      votes?: number | null;
-    }
-  | string
-  | null;
+      slug?: string | null;
+    } | null;
+    /** @nullable */
+    tmdb?: number | null;
+    trakt: number;
+    /** @nullable */
+    tvdb?: number | null;
+  };
+  /** @nullable */
+  images?: {
+    screenshot: string[];
+  } | null;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
 
 /**
  * @nullable
@@ -36767,7 +36757,7 @@ export type ApiSyncProgressUpNextStandard200ItemProgress = {
   last_watched_at?: string | null;
   next_episode: ApiSyncProgressUpNextStandard200ItemProgressNextEpisode;
   /** @nullable */
-  reset_at: string | null;
+  reset_at: null;
   /** @nullable */
   stats?: ApiSyncProgressUpNextStandard200ItemProgressStats;
 };
@@ -36983,141 +36973,135 @@ export const ApiSyncProgressUpNextNitroIntent = {
   completed: 'completed',
 } as const;
 
-export type ApiSyncProgressUpNextNitro200ItemProgressLastEpisode =
-  | {
+export type ApiSyncProgressUpNextNitro200ItemProgressLastEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?:
+    | 'standard'
+    | 'series_premiere'
+    | 'season_premiere'
+    | 'mid_season_finale'
+    | 'mid_season_premiere'
+    | 'season_finale'
+    | 'series_finale'
+    | null;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: {
+    /** @nullable */
+    imdb?: string | null;
+    /** @nullable */
+    plex?: {
       /** @nullable */
-      after_credits?: boolean | null;
+      guid?: string | null;
       /** @nullable */
-      available_translations?: string[] | null;
-      /** @nullable */
-      comment_count?: number | null;
-      /** @nullable */
-      during_credits?: boolean | null;
-      /** @nullable */
-      effective_release_date?: string | null;
-      /** @nullable */
-      episode_type?:
-        | 'standard'
-        | 'series_premiere'
-        | 'season_premiere'
-        | 'mid_season_finale'
-        | 'mid_season_premiere'
-        | 'season_finale'
-        | 'series_finale'
-        | null;
-      /** @nullable */
-      first_aired?: string | null;
-      ids: {
-        /** @nullable */
-        imdb?: string | null;
-        /** @nullable */
-        plex?: {
-          /** @nullable */
-          guid?: string | null;
-          /** @nullable */
-          slug?: string | null;
-        } | null;
-        /** @nullable */
-        tmdb?: number | null;
-        trakt: number;
-        /** @nullable */
-        tvdb?: number | null;
-      };
-      /** @nullable */
-      images?: {
-        screenshot: string[];
-      } | null;
-      number: number;
-      /** @nullable */
-      number_abs?: number | null;
-      /** @nullable */
-      original_title?: string | null;
-      /** @nullable */
-      overview?: string | null;
-      /** @nullable */
-      rating?: number | null;
-      /** @nullable */
-      released?: string | null;
-      /** @nullable */
-      runtime?: number | null;
-      season: number;
-      /** @nullable */
-      title?: string | null;
-      /** @nullable */
-      updated_at?: string | null;
-      /** @nullable */
-      votes?: number | null;
-    }
-  | string
-  | null;
+      slug?: string | null;
+    } | null;
+    /** @nullable */
+    tmdb?: number | null;
+    trakt: number;
+    /** @nullable */
+    tvdb?: number | null;
+  };
+  /** @nullable */
+  images?: {
+    screenshot: string[];
+  } | null;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
 
-export type ApiSyncProgressUpNextNitro200ItemProgressNextEpisode =
-  | {
+export type ApiSyncProgressUpNextNitro200ItemProgressNextEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?:
+    | 'standard'
+    | 'series_premiere'
+    | 'season_premiere'
+    | 'mid_season_finale'
+    | 'mid_season_premiere'
+    | 'season_finale'
+    | 'series_finale'
+    | null;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: {
+    /** @nullable */
+    imdb?: string | null;
+    /** @nullable */
+    plex?: {
       /** @nullable */
-      after_credits?: boolean | null;
+      guid?: string | null;
       /** @nullable */
-      available_translations?: string[] | null;
-      /** @nullable */
-      comment_count?: number | null;
-      /** @nullable */
-      during_credits?: boolean | null;
-      /** @nullable */
-      effective_release_date?: string | null;
-      /** @nullable */
-      episode_type?:
-        | 'standard'
-        | 'series_premiere'
-        | 'season_premiere'
-        | 'mid_season_finale'
-        | 'mid_season_premiere'
-        | 'season_finale'
-        | 'series_finale'
-        | null;
-      /** @nullable */
-      first_aired?: string | null;
-      ids: {
-        /** @nullable */
-        imdb?: string | null;
-        /** @nullable */
-        plex?: {
-          /** @nullable */
-          guid?: string | null;
-          /** @nullable */
-          slug?: string | null;
-        } | null;
-        /** @nullable */
-        tmdb?: number | null;
-        trakt: number;
-        /** @nullable */
-        tvdb?: number | null;
-      };
-      /** @nullable */
-      images?: {
-        screenshot: string[];
-      } | null;
-      number: number;
-      /** @nullable */
-      number_abs?: number | null;
-      /** @nullable */
-      original_title?: string | null;
-      /** @nullable */
-      overview?: string | null;
-      /** @nullable */
-      rating?: number | null;
-      /** @nullable */
-      released?: string | null;
-      /** @nullable */
-      runtime?: number | null;
-      season: number;
-      /** @nullable */
-      title?: string | null;
-      /** @nullable */
-      updated_at?: string | null;
-      /** @nullable */
-      votes?: number | null;
-    }
-  | string
-  | null;
+      slug?: string | null;
+    } | null;
+    /** @nullable */
+    tmdb?: number | null;
+    trakt: number;
+    /** @nullable */
+    tvdb?: number | null;
+  };
+  /** @nullable */
+  images?: {
+    screenshot: string[];
+  } | null;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
 
 /**
  * @nullable
@@ -37137,7 +37121,7 @@ export type ApiSyncProgressUpNextNitro200ItemProgress = {
   last_watched_at?: string | null;
   next_episode: ApiSyncProgressUpNextNitro200ItemProgressNextEpisode;
   /** @nullable */
-  reset_at: string | null;
+  reset_at: null;
   /** @nullable */
   stats?: ApiSyncProgressUpNextNitro200ItemProgressStats;
 };
@@ -37311,141 +37295,135 @@ export const ApiSyncProgressWatchedSortHow = {
   desc: 'desc',
 } as const;
 
-export type ApiSyncProgressWatched200ItemProgressLastEpisode =
-  | {
+export type ApiSyncProgressWatched200ItemProgressLastEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?:
+    | 'standard'
+    | 'series_premiere'
+    | 'season_premiere'
+    | 'mid_season_finale'
+    | 'mid_season_premiere'
+    | 'season_finale'
+    | 'series_finale'
+    | null;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: {
+    /** @nullable */
+    imdb?: string | null;
+    /** @nullable */
+    plex?: {
       /** @nullable */
-      after_credits?: boolean | null;
+      guid?: string | null;
       /** @nullable */
-      available_translations?: string[] | null;
-      /** @nullable */
-      comment_count?: number | null;
-      /** @nullable */
-      during_credits?: boolean | null;
-      /** @nullable */
-      effective_release_date?: string | null;
-      /** @nullable */
-      episode_type?:
-        | 'standard'
-        | 'series_premiere'
-        | 'season_premiere'
-        | 'mid_season_finale'
-        | 'mid_season_premiere'
-        | 'season_finale'
-        | 'series_finale'
-        | null;
-      /** @nullable */
-      first_aired?: string | null;
-      ids: {
-        /** @nullable */
-        imdb?: string | null;
-        /** @nullable */
-        plex?: {
-          /** @nullable */
-          guid?: string | null;
-          /** @nullable */
-          slug?: string | null;
-        } | null;
-        /** @nullable */
-        tmdb?: number | null;
-        trakt: number;
-        /** @nullable */
-        tvdb?: number | null;
-      };
-      /** @nullable */
-      images?: {
-        screenshot: string[];
-      } | null;
-      number: number;
-      /** @nullable */
-      number_abs?: number | null;
-      /** @nullable */
-      original_title?: string | null;
-      /** @nullable */
-      overview?: string | null;
-      /** @nullable */
-      rating?: number | null;
-      /** @nullable */
-      released?: string | null;
-      /** @nullable */
-      runtime?: number | null;
-      season: number;
-      /** @nullable */
-      title?: string | null;
-      /** @nullable */
-      updated_at?: string | null;
-      /** @nullable */
-      votes?: number | null;
-    }
-  | string
-  | null;
+      slug?: string | null;
+    } | null;
+    /** @nullable */
+    tmdb?: number | null;
+    trakt: number;
+    /** @nullable */
+    tvdb?: number | null;
+  };
+  /** @nullable */
+  images?: {
+    screenshot: string[];
+  } | null;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
 
-export type ApiSyncProgressWatched200ItemProgressNextEpisode =
-  | {
+export type ApiSyncProgressWatched200ItemProgressNextEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?:
+    | 'standard'
+    | 'series_premiere'
+    | 'season_premiere'
+    | 'mid_season_finale'
+    | 'mid_season_premiere'
+    | 'season_finale'
+    | 'series_finale'
+    | null;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: {
+    /** @nullable */
+    imdb?: string | null;
+    /** @nullable */
+    plex?: {
       /** @nullable */
-      after_credits?: boolean | null;
+      guid?: string | null;
       /** @nullable */
-      available_translations?: string[] | null;
-      /** @nullable */
-      comment_count?: number | null;
-      /** @nullable */
-      during_credits?: boolean | null;
-      /** @nullable */
-      effective_release_date?: string | null;
-      /** @nullable */
-      episode_type?:
-        | 'standard'
-        | 'series_premiere'
-        | 'season_premiere'
-        | 'mid_season_finale'
-        | 'mid_season_premiere'
-        | 'season_finale'
-        | 'series_finale'
-        | null;
-      /** @nullable */
-      first_aired?: string | null;
-      ids: {
-        /** @nullable */
-        imdb?: string | null;
-        /** @nullable */
-        plex?: {
-          /** @nullable */
-          guid?: string | null;
-          /** @nullable */
-          slug?: string | null;
-        } | null;
-        /** @nullable */
-        tmdb?: number | null;
-        trakt: number;
-        /** @nullable */
-        tvdb?: number | null;
-      };
-      /** @nullable */
-      images?: {
-        screenshot: string[];
-      } | null;
-      number: number;
-      /** @nullable */
-      number_abs?: number | null;
-      /** @nullable */
-      original_title?: string | null;
-      /** @nullable */
-      overview?: string | null;
-      /** @nullable */
-      rating?: number | null;
-      /** @nullable */
-      released?: string | null;
-      /** @nullable */
-      runtime?: number | null;
-      season: number;
-      /** @nullable */
-      title?: string | null;
-      /** @nullable */
-      updated_at?: string | null;
-      /** @nullable */
-      votes?: number | null;
-    }
-  | string
-  | null;
+      slug?: string | null;
+    } | null;
+    /** @nullable */
+    tmdb?: number | null;
+    trakt: number;
+    /** @nullable */
+    tvdb?: number | null;
+  };
+  /** @nullable */
+  images?: {
+    screenshot: string[];
+  } | null;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
 
 /**
  * @nullable
@@ -37465,7 +37443,7 @@ export type ApiSyncProgressWatched200ItemProgress = {
   last_watched_at?: string | null;
   next_episode: ApiSyncProgressWatched200ItemProgressNextEpisode;
   /** @nullable */
-  reset_at: string | null;
+  reset_at: null;
   /** @nullable */
   stats?: ApiSyncProgressWatched200ItemProgressStats;
 };
@@ -69018,7 +68996,7 @@ export type ApiUsersSettings200BrowsingWelcome = {
   /** @nullable */
   completed_at?: string | null;
   /** @nullable */
-  exit_step: string | null;
+  exit_step: null;
 };
 
 /**
@@ -78448,7 +78426,7 @@ const apiCertificationsShows =
   };
 
 export type apiCheckinDeleteResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -78548,7 +78526,7 @@ const apiCommentsSummary =
   };
 
 export type apiCommentsDeleteResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -78628,7 +78606,7 @@ const apiCommentsItem =
   };
 
 export type apiCommentsUnlikeResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -78650,7 +78628,7 @@ const apiCommentsUnlike =
   };
 
 export type apiCommentsLikeResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -78742,7 +78720,7 @@ const apiCommentsReactionsAll =
   };
 
 export type apiCommentsReactionsRemoveResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -78768,7 +78746,7 @@ const apiCommentsReactionsRemove =
   };
 
 export type apiCommentsReactionsAddResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -78877,17 +78855,17 @@ const apiCommentsReply =
   };
 
 export type apiCommentsReportResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiCommentsReportResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiCommentsReportResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -79043,17 +79021,17 @@ const apiCountriesList =
   };
 
 export type apiEpisodesReportResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiEpisodesReportResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiEpisodesReportResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -79423,7 +79401,7 @@ const apiListsItemsShow =
   };
 
 export type apiListsUnlikeResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -79445,7 +79423,7 @@ const apiListsUnlike =
   };
 
 export type apiListsLikeResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -79503,17 +79481,17 @@ const apiListsLikes =
   };
 
 export type apiListsReportResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiListsReportResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiListsReportResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -79869,7 +79847,7 @@ export type apiMoviesAwardsResponse200 = {
 };
 
 export type apiMoviesAwardsResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -80050,7 +80028,7 @@ const apiMoviesRatings =
   };
 
 export type apiMoviesJustwatchRefreshResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
@@ -80130,17 +80108,17 @@ const apiMoviesReleases =
   };
 
 export type apiMoviesReportResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiMoviesReportResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiMoviesReportResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -80813,7 +80791,7 @@ const apiNotesCreate =
   };
 
 export type apiNotesDeleteResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -80903,7 +80881,7 @@ const apiNotesItem =
   };
 
 export type apiOauthAuthorizeResponse200 = {
-  data: unknown;
+  data: undefined;
   status: 200;
 };
 
@@ -80964,7 +80942,7 @@ export type apiOauthDeviceTokenResponse200 = {
 };
 
 export type apiOauthDeviceTokenResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
@@ -80991,7 +80969,7 @@ const apiOauthDeviceToken =
   };
 
 export type apiOauthRevokeResponse200 = {
-  data: unknown;
+  data: undefined;
   status: 200;
 };
 
@@ -81052,7 +81030,7 @@ export type apiPeopleSummaryResponse200 = {
 };
 
 export type apiPeopleSummaryResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
@@ -81094,7 +81072,7 @@ export type apiPeopleAwardsResponse200 = {
 };
 
 export type apiPeopleAwardsResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -81119,12 +81097,12 @@ const apiPeopleAwards =
   };
 
 export type apiPeopleUnfollowResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
 export type apiPeopleUnfollowResponse401 = {
-  data: unknown;
+  data: undefined;
   status: 401;
 };
 
@@ -81164,7 +81142,7 @@ export type apiPeopleFollowResponse201 = {
 };
 
 export type apiPeopleFollowResponse401 = {
-  data: unknown;
+  data: undefined;
   status: 401;
 };
 
@@ -81299,17 +81277,17 @@ const apiPeopleMovies =
   };
 
 export type apiPeopleReportResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiPeopleReportResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiPeopleReportResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -81504,7 +81482,7 @@ const apiRecommendationsMoviesRecommend =
   };
 
 export type apiRecommendationsMoviesHideResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -81531,7 +81509,7 @@ export type apiRecommendationsPeopleRecommendResponse200 = {
 };
 
 export type apiRecommendationsPeopleRecommendResponse401 = {
-  data: unknown;
+  data: undefined;
   status: 401;
 };
 
@@ -81564,12 +81542,12 @@ const apiRecommendationsPeopleRecommend =
   };
 
 export type apiRecommendationsPeopleUnhideResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
 export type apiRecommendationsPeopleUnhideResponse401 = {
-  data: unknown;
+  data: undefined;
   status: 401;
 };
 
@@ -81608,12 +81586,12 @@ const apiRecommendationsPeopleUnhide =
   };
 
 export type apiRecommendationsPeopleHideResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
 export type apiRecommendationsPeopleHideResponse401 = {
-  data: unknown;
+  data: undefined;
   status: 401;
 };
 
@@ -81686,7 +81664,7 @@ const apiRecommendationsShowsRecommend =
   };
 
 export type apiRecommendationsShowsHideResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -82614,7 +82592,7 @@ const apiSearchTrending =
   };
 
 export type apiSearchRecentAddResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
@@ -82638,17 +82616,17 @@ const apiSearchRecentAdd =
   };
 
 export type apiSeasonsReportResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiSeasonsReportResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiSeasonsReportResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -82734,7 +82712,7 @@ export type apiShowsAwardsResponse200 = {
 };
 
 export type apiShowsAwardsResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -82829,7 +82807,7 @@ export type apiShowsLastEpisodeResponse200 = {
 };
 
 export type apiShowsLastEpisodeResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -82913,7 +82891,7 @@ export type apiShowsNextEpisodeResponse200 = {
 };
 
 export type apiShowsNextEpisodeResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -83049,7 +83027,7 @@ const apiShowsProgressWatched =
   };
 
 export type apiShowsProgressUndoResetResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -83129,7 +83107,7 @@ const apiShowsRatings =
   };
 
 export type apiShowsJustwatchRefreshResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
@@ -83187,17 +83165,17 @@ const apiShowsRelated =
   };
 
 export type apiShowsReportResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiShowsReportResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiShowsReportResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -83558,17 +83536,17 @@ const apiShowsEpisodeRatings =
   };
 
 export type apiShowsEpisodeReportResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiShowsEpisodeReportResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiShowsEpisodeReportResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -83915,17 +83893,17 @@ const apiShowsSeasonRatings =
   };
 
 export type apiShowsSeasonReportResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiShowsSeasonReportResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiShowsSeasonReportResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -84674,7 +84652,7 @@ export type apiSmartListsSummaryResponse200 = {
 };
 
 export type apiSmartListsSummaryResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -85168,7 +85146,7 @@ const apiSyncFavoritesAll =
   };
 
 export type apiSyncFavoritesUpdateItemResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -85452,7 +85430,7 @@ const apiSyncProgressPlayback =
   };
 
 export type apiSyncProgressDropMovieResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -85876,7 +85854,7 @@ const apiSyncWatchlistAll =
   };
 
 export type apiSyncWatchlistUpdateItemResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -86097,7 +86075,7 @@ const apiUsersActivities =
   };
 
 export type apiUsersUnblockResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -86119,12 +86097,12 @@ const apiUsersUnblock =
   };
 
 export type apiUsersBlockResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiUsersBlockResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -86427,7 +86405,7 @@ const apiUsersFavoritesShows =
   };
 
 export type apiUsersUnfollowResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -86454,7 +86432,7 @@ export type apiUsersFollowResponse201 = {
 };
 
 export type apiUsersFollowResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -86958,12 +86936,12 @@ const apiUsersListsCreate =
   };
 
 export type apiUsersListsListDeleteResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
 export type apiUsersListsListDeleteResponse403 = {
-  data: unknown;
+  data: undefined;
   status: 403;
 };
 
@@ -87106,7 +87084,7 @@ export type apiUsersListsListAddResponse201 = {
 };
 
 export type apiUsersListsListAddResponse420 = {
-  data: unknown;
+  data: undefined;
   status: 420;
 };
 
@@ -87177,7 +87155,7 @@ const apiUsersListsListItems =
   };
 
 export type apiUsersListsListUpdateItemResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -87473,7 +87451,7 @@ const apiUsersListsListItemsShow =
   };
 
 export type apiUsersListsListUnlikeResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -87495,7 +87473,7 @@ const apiUsersListsListUnlike =
   };
 
 export type apiUsersListsListLikeResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -87587,17 +87565,17 @@ const apiUsersListsListReorder =
   };
 
 export type apiUsersListsListReportResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiUsersListsListReportResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiUsersListsListReportResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -87634,12 +87612,12 @@ export type apiUsersListsListSmartListDraftResponse200 = {
 };
 
 export type apiUsersListsListSmartListDraftResponse401 = {
-  data: unknown;
+  data: undefined;
   status: 401;
 };
 
 export type apiUsersListsListSmartListDraftResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -87682,7 +87660,7 @@ export type apiUsersListsListConvertToSmartListResponse400 = {
 };
 
 export type apiUsersListsListConvertToSmartListResponse401 = {
-  data: unknown;
+  data: undefined;
   status: 401;
 };
 
@@ -87692,7 +87670,7 @@ export type apiUsersListsListConvertToSmartListResponse404 = {
 };
 
 export type apiUsersListsListConvertToSmartListResponse420 = {
-  data: unknown;
+  data: undefined;
   status: 420;
 };
 
@@ -88068,17 +88046,17 @@ const apiUsersRatingsShows =
   };
 
 export type apiUsersReportResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
 export type apiUsersReportResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiUsersReportResponse409 = {
-  data: unknown;
+  data: undefined;
   status: 409;
 };
 
@@ -88110,12 +88088,12 @@ export type apiUsersSmartListDraftsSummaryResponse200 = {
 };
 
 export type apiUsersSmartListDraftsSummaryResponse401 = {
-  data: unknown;
+  data: undefined;
   status: 401;
 };
 
 export type apiUsersSmartListDraftsSummaryResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -88190,12 +88168,12 @@ const apiUsersSmartListsCreate =
   };
 
 export type apiUsersSmartListsSmartListDeleteResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
 export type apiUsersSmartListsSmartListDeleteResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -88225,7 +88203,7 @@ export type apiUsersSmartListsSmartListSummaryResponse200 = {
 };
 
 export type apiUsersSmartListsSmartListSummaryResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -88255,7 +88233,7 @@ export type apiUsersSmartListsSmartListUpdateResponse200 = {
 };
 
 export type apiUsersSmartListsSmartListUpdateResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -88292,7 +88270,7 @@ export type apiUsersStatsResponse200 = {
 };
 
 export type apiUsersStatsResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -88421,7 +88399,7 @@ export type apiUsersWatchingResponse200 = {
 };
 
 export type apiUsersWatchingResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -88792,7 +88770,7 @@ export type apiUsersYearInReviewPersonaResponse400 = {
 };
 
 export type apiUsersYearInReviewPersonaResponse401 = {
-  data: unknown;
+  data: undefined;
   status: 401;
 };
 
@@ -88894,7 +88872,7 @@ const apiUsersYearInReviewAll =
   };
 
 export type apiUsersRemoveAvatarResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -88916,12 +88894,12 @@ const apiUsersRemoveAvatar =
   };
 
 export type apiUsersAvatarResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
 export type apiUsersAvatarResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
@@ -89192,7 +89170,7 @@ export type apiUsersFollowedPeopleAllResponse200 = {
 };
 
 export type apiUsersFollowedPeopleAllResponse401 = {
-  data: unknown;
+  data: undefined;
   status: 401;
 };
 
@@ -89227,7 +89205,7 @@ export type apiUsersFollowedPeopleTitlesResponse200 = {
 };
 
 export type apiUsersFollowedPeopleTitlesResponse401 = {
-  data: unknown;
+  data: undefined;
   status: 401;
 };
 
@@ -89331,12 +89309,12 @@ const apiUsersRequestsFollow =
   };
 
 export type apiUsersRequestsDenyResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
 export type apiUsersRequestsDenyResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -89366,7 +89344,7 @@ export type apiUsersRequestsApproveResponse200 = {
 };
 
 export type apiUsersRequestsApproveResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -89442,12 +89420,12 @@ const apiUsersRequestsFollowing =
   };
 
 export type apiUsersCoverResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
 export type apiUsersCoverResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
@@ -89506,7 +89484,7 @@ const apiUsersSettings =
   };
 
 export type apiUsersSaveSettingsResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
@@ -89562,12 +89540,12 @@ const apiUsersSyncsList =
   };
 
 export type apiUsersSyncsUndoResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
 export type apiUsersSyncsUndoResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -89597,7 +89575,7 @@ export type apiUsersSyncsDetailsResponse200 = {
 };
 
 export type apiUsersSyncsDetailsResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -89627,7 +89605,7 @@ export type apiUsersSyncsPausedResponse200 = {
 };
 
 export type apiUsersSyncsPausedResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -89669,7 +89647,7 @@ export type apiUsersSyncsSkippedResponse200 = {
 };
 
 export type apiUsersSyncsSkippedResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -89711,7 +89689,7 @@ export type apiUsersSyncsListByTypeResponse200 = {
 };
 
 export type apiUsersSyncsListByTypeResponse404 = {
-  data: unknown;
+  data: undefined;
   status: 404;
 };
 
@@ -89801,12 +89779,12 @@ export type apiYounifyConnectResponse200 = {
 };
 
 export type apiYounifyConnectResponse400 = {
-  data: unknown;
+  data: undefined;
   status: 400;
 };
 
 export type apiYounifyConnectResponse422 = {
-  data: unknown;
+  data: undefined;
   status: 422;
 };
 
@@ -89855,7 +89833,7 @@ const apiYounifyConnections =
   };
 
 export type apiYounifyRefreshServiceResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
@@ -89879,7 +89857,7 @@ const apiYounifyRefreshService =
   };
 
 export type apiYounifyRefreshResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
@@ -89903,7 +89881,7 @@ const apiYounifyRefresh =
   };
 
 export type apiYounifyRefreshAllResponse201 = {
-  data: unknown;
+  data: undefined;
   status: 201;
 };
 
@@ -89932,7 +89910,7 @@ const apiYounifyRefreshAll =
   };
 
 export type apiYounifyDisconnectResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 
@@ -91155,7 +91133,7 @@ const apiSearchExactDefault =
   };
 
 export type apiCommentsReactionsRemoveDefaultResponse204 = {
-  data: unknown;
+  data: undefined;
   status: 204;
 };
 

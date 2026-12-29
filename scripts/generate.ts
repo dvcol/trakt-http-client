@@ -7,7 +7,7 @@ import { defineOxfmtConfig } from '@dvcol/lint-config/oxfmt';
 import { generateClient } from '@dvcol/open-api-fetch-client/generate';
 import { format } from 'oxfmt';
 
-import { correctRoutes, emptyBodies } from './corrections.ts';
+import { correctRoutes, emptyBodies, emptyResponses } from './corrections.ts';
 import { ALIASES } from './operations.ts';
 import { loadContract } from './normalize.ts';
 
@@ -75,7 +75,7 @@ for (const [operationId, fields] of REQUEST_IDS) {
 async function render(input: string, output: string): Promise<string> {
   await generateClient({ input, output, aliases: ALIASES, naming: 'resource' });
   const source = await readFile(output, 'utf8');
-  const { code, errors } = await format(OUTPUT, `${HEADER}\n${emptyBodies(source)}`, defineOxfmtConfig());
+  const { code, errors } = await format(OUTPUT, `${HEADER}\n${emptyResponses(emptyBodies(source))}`, defineOxfmtConfig());
   if (errors.length > 0) throw new AggregateError(errors, 'Invalid generated Trakt client');
   return code;
 }
