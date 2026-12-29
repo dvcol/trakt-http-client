@@ -32,6 +32,25 @@ Native requests can omit country on releases and four watch-now routes, type on 
 - [Response corrections](../scripts/responses.ts) narrow only the 15 literal null markers to a nullable singleton enum. This removes stray strings from episode unions and leaves real nullable timestamps alone. The [reaction summary](https://github.com/trakt/trakt-api/tree/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts/_internal/response/reactionsResponseSchema.ts) is a partial record keyed by the reaction enum. Recover those keys from the shared path parameter.
 - The exporter encodes undefined responses as empty schemas. Restore `undefined` for the 116 declared statuses and the derived reaction delete. Errors still reject with `HttpError`. Retire these corrections when the generated declarations agree with the native variants, keys, literal nulls and empty payloads without them.
 
+## Checking parity
+
+The [native revision](native-revision) pins a reviewed checkout of [trakt/trakt-api](https://github.com/trakt/trakt-api). From the SDK root, with the pinned SDK tools and Bun 1.4.4 available, create the reference checkout once and repeat the remaining commands for each revision.
+
+```sh
+git clone --no-checkout https://github.com/trakt/trakt-api.git .local/trakt-api
+git -C .local/trakt-api fetch origin master
+git -C .local/trakt-api checkout --detach "$(cat contracts/native-revision)"
+(cd .local/trakt-api && bun install --ignore-scripts --frozen-lockfile --filter @trakt/api --filter @trakt/openapi)
+pnpm run check:generated
+pnpm run check:parity
+```
+
+[The parity check](../scripts/parity.ts) runs the pinned upstream exporter and compares its normalized document with the tracked snapshot. It also walks the original router independently. The current 342 native declarations map to 340 exported operations and 446 native response statuses including errors. It checks request positions, arity, status unions and payloads for all 40 derived routes too. The two full watched reads are checked through the public SDK.
+
+The generated `.local/parity.ts` pairs native Zod output types with SDK parameters and responses. A failing assertion names the method and zero-based argument or HTTP status. Check nested objects, unions, arrays, records, optional fields and literal nulls in the indicated types. [Type comparisons](../scripts/parity-types.ts) account for exact decimal IDs, search ordering and fields, the documented extended values, string page sizes and equivalent certification branches. Wire tests cover serialization separately. The check covers declarations. Live behavior, validation refinements and provider availability still need separate testing.
+
+Pull requests and main use the pinned reference. Weekly and manual builds also compare the reference sources with upstream master without executing unreviewed updates. For drift, review the native diff, update the revision and snapshot together, rerun generation and both checks, then remove superseded exceptions. Review any new duplicate operation explicitly. The checkout and generated assertions stay out of the tarball.
+
 ## Updating
 
 1. Run `pnpm run update:contract` and review snapshot changes. Only add an exception with specific evidence and a regression case in [corrections.test.ts](../test/unit/corrections.test.ts).
