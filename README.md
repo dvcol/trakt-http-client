@@ -28,7 +28,7 @@ const plays = await client.history.list({ type: 'movies', id: '17' }, { page: 1 
 
 ## Search and browse
 
-Search one type per request. Keep the type and `ids.trakt` together when selecting a result. A title, date or result position alone cannot distinguish remakes. Read pagination from the response headers. A person result has a name and a separate Trakt ID.
+Use `client.search.query('show,movie', { query: 'Fargo' })` for one mixed page with server ranking. Use `sync.watchlistAll()`, `sync.ratingsByType('movies')` and `sync.historyAll({ page: 1 })` when filters are absent. The [contract corrections](https://github.com/dvcol/trakt-http-client/blob/main/contracts/README.md) list the supported shorter paths. Keep the type and `ids.trakt` together when selecting a result. A title, date or result position alone cannot distinguish remakes. Read pagination from the response headers. A person result has a name and a separate Trakt ID.
 
 ```ts
 const params = { query: 'Preview', page: 1, limit: 10, extended: 'images' };

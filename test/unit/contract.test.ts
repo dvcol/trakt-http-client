@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { correctRoutes } from '../../scripts/corrections.ts';
 import { createClient } from '../../src/generated/api.ts';
 import { fixture } from './fixture.ts';
 import { loadContract, normalize, parseContract } from '../../scripts/normalize.ts';
@@ -41,6 +42,7 @@ function names(api: Record<string, object>): string[] {
 it('generates every operation and exposes each data method through the account client', async () => {
   expect.assertions(2);
   const contract = await loadContract();
+  correctRoutes(contract.paths);
   const operations = Object.values(contract.paths).flatMap((route) => Object.keys(route));
   const generated = createClient({ baseUrl: 'https://api.invalid' });
   const { client } = fixture();

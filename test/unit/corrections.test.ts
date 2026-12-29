@@ -1,0 +1,83 @@
+import { expect, it } from 'vitest';
+import { correctRoutes } from '../../scripts/corrections.ts';
+import { loadContract } from '../../scripts/normalize.ts';
+import { captured, fixture, GRANT } from './fixture.ts';
+
+it('keeps mixed results in one ranked page with the original field filters', async () => {
+  expect.assertions(3);
+  const { client, request } = fixture();
+  const results = [{ type: 'show' }, { type: 'movie' }];
+  request.mockResolvedValueOnce(Response.json(results));
+  const result = await client.search.query('show,movie', { query: 'Fargo', fields: 'title,overview', page: 2 });
+  expect(captured(request, 0).url).toBe('https://api.trakt.tv/search/show%2Cmovie?query=Fargo&fields=title%2Coverview&page=2');
+  expect(result.data).toStrictEqual(results);
+  expect(request).toHaveBeenCalledOnce();
+});
+
+it('retains the original verbs and rejects a newly documented shorter GET', async () => {
+  expect.assertions(3);
+  const { paths } = await loadContract();
+  const watchlist = paths['/sync/watchlist'];
+  expect(watchlist?.post?.operationId).toBe('postSyncWatchlistAdd');
+  if (!watchlist) throw new Error('Missing watchlist');
+  watchlist.get = { operationId: 'nativeWatchlist', responses: {} };
+  expect(() => {
+    correctRoutes(paths);
+  }).toThrow('Upstream now defines GET /sync/watchlist');
+  expect(watchlist.get.operationId).toBe('nativeWatchlist');
+});
+
+it('preserves paging, authorization and exact play IDs on short sync paths', async () => {
+  expect.assertions(4);
+  const { client, request, save } = fixture();
+  await save(GRANT);
+  request.mockResolvedValueOnce(new Response('[{"id":9007199254740993}]', { headers: { 'X-Pagination-Page-Count': '9' } }));
+  const page = await client.sync.historyAll({ page: 2, limit: 3 });
+  expect(page.data[0]?.id).toBe('9007199254740993');
+  expect(page.headers.get('x-pagination-page-count')).toBe('9');
+  expect(captured(request, 0).url).toBe('https://api.trakt.tv/sync/history?page=2&limit=3');
+  expect(captured(request, 0).headers.get('Authorization')).toBe('Bearer fresh');
+});
+
+it('omits only trailing parameters and preserves the fully specified methods', async () => {
+  expect.assertions(1);
+  const { client, request, save } = fixture();
+  await save(GRANT);
+  request.mockResolvedValue(new Response());
+  await Promise.all([
+    client.sync.watchlistAll({ page: 1 }),
+    client.sync.watchlistByType('shows'),
+    client.sync.watchlistSorted('shows', 'rank'),
+    client.sync.watchlistGet('shows', 'rank', 'asc'),
+    client.sync.ratingsByType('movies'),
+    client.sync.favoritesAll(),
+    client.sync.historyByType('episodes'),
+  ]);
+  expect(request.mock.calls.map(([url]) => (url instanceof Request ? url.url : url.toString()))).toStrictEqual([
+    'https://api.trakt.tv/sync/watchlist?page=1',
+    'https://api.trakt.tv/sync/watchlist/shows',
+    'https://api.trakt.tv/sync/watchlist/shows/rank',
+    'https://api.trakt.tv/sync/watchlist/shows/rank/asc',
+    'https://api.trakt.tv/sync/ratings/movies',
+    'https://api.trakt.tv/sync/favorites',
+    'https://api.trakt.tv/sync/history/episodes',
+  ]);
+});
+
+it('allows native default sort and optional list filters', async () => {
+  expect.assertions(1);
+  const { client, request } = fixture();
+  request.mockResolvedValue(new Response());
+  await client.users.watchlistAllDefault('me');
+  await client.users.favoritesMediaDefault('me');
+  await client.users.listsListItems('me', '2', { type: 'movie', limit: 25 });
+  await client.lists.items('2', { limit: 'all' });
+  await client.shows.episodeCommentsDefault('7', 0, 1);
+  expect(request.mock.calls.map(([url]) => (url instanceof Request ? url.url : url.toString()))).toStrictEqual([
+    'https://api.trakt.tv/users/me/watchlist/movie,show',
+    'https://api.trakt.tv/users/me/favorites/media',
+    'https://api.trakt.tv/users/me/lists/2/items?type=movie&limit=25',
+    'https://api.trakt.tv/lists/2/items?limit=all',
+    'https://api.trakt.tv/shows/7/seasons/0/episodes/1/comments',
+  ]);
+});
