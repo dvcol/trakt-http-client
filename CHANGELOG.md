@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.2.0](https://github.com/dvcol/trakt-http-client/compare/v2.1.0...v2.2.0) (2026-12-29)
+
+### Features
+
+* **browser:** support consumer-owned OAuth attempts across redirects ([#20](https://github.com/dvcol/trakt-http-client/issues/20)) ([5d7d53d](https://github.com/dvcol/trakt-http-client/commit/5d7d53da964107c9cd644755cd48685b49d90a9f)), closes [#16](https://github.com/dvcol/trakt-http-client/issues/16), references [#16](https://github.com/dvcol/trakt-http-client/issues/16) [dvcol/trakt-extension#220](https://github.com/dvcol/trakt-extension/issues/220) [#18](https://github.com/dvcol/trakt-http-client/issues/18)
+* **history:** separate title removal from individual plays ([#18](https://github.com/dvcol/trakt-http-client/issues/18)) ([71c6570](https://github.com/dvcol/trakt-http-client/commit/71c6570f7a6ed9ad8682aba38564e60557585a0f)), closes [#15](https://github.com/dvcol/trakt-http-client/issues/15), references [#15](https://github.com/dvcol/trakt-http-client/issues/15) [dvcol/trakt-extension#220](https://github.com/dvcol/trakt-extension/issues/220) [#17](https://github.com/dvcol/trakt-http-client/issues/17)
+
+### Bug Fixes
+
+* **browser:** preserve timer errors when polling is cancelled ([#34](https://github.com/dvcol/trakt-http-client/issues/34)) ([d273a37](https://github.com/dvcol/trakt-http-client/commit/d273a37e21cdc13334397e6d743eb974c3844356)), references [#16](https://github.com/dvcol/trakt-http-client/issues/16) [dvcol/trakt-extension#210](https://github.com/dvcol/trakt-extension/issues/210) [#20](https://github.com/dvcol/trakt-http-client/issues/20) [#33](https://github.com/dvcol/trakt-http-client/issues/33)
+* **contract:** recover nested responses and full watched lists ([#25](https://github.com/dvcol/trakt-http-client/issues/25)) ([4ed85ce](https://github.com/dvcol/trakt-http-client/commit/4ed85ce325ba396634b051f99ee50aa85945f956)), closes [#22](https://github.com/dvcol/trakt-http-client/issues/22), references [#22](https://github.com/dvcol/trakt-http-client/issues/22) [dvcol/trakt-extension#220](https://github.com/dvcol/trakt-extension/issues/220) [#24](https://github.com/dvcol/trakt-http-client/issues/24) [#23](https://github.com/dvcol/trakt-http-client/issues/23)
+* **contract:** restore combined search and shorter read routes ([#17](https://github.com/dvcol/trakt-http-client/issues/17)) ([7b51eaf](https://github.com/dvcol/trakt-http-client/commit/7b51eafc086364957851ed5b9d689463ceffb642)), closes [#14](https://github.com/dvcol/trakt-http-client/issues/14), references [#14](https://github.com/dvcol/trakt-http-client/issues/14) [dvcol/trakt-extension#220](https://github.com/dvcol/trakt-extension/issues/220)
+* **contract:** restore native request types and optional paths ([#24](https://github.com/dvcol/trakt-http-client/issues/24)) ([55a8967](https://github.com/dvcol/trakt-http-client/commit/55a89672a142e781f74feecd965d37b9cf08eada)), closes [#21](https://github.com/dvcol/trakt-http-client/issues/21), references [#21](https://github.com/dvcol/trakt-http-client/issues/21) [dvcol/trakt-extension#220](https://github.com/dvcol/trakt-extension/issues/220) [#20](https://github.com/dvcol/trakt-http-client/issues/20)
+* **contract:** serialize nulls like the native client ([#27](https://github.com/dvcol/trakt-http-client/issues/27)) ([d441615](https://github.com/dvcol/trakt-http-client/commit/d441615194a2ee0f4c04ec13ed4949a1e9157cf4)), closes [#26](https://github.com/dvcol/trakt-http-client/issues/26), references [#26](https://github.com/dvcol/trakt-http-client/issues/26) [dvcol/trakt-extension#220](https://github.com/dvcol/trakt-extension/issues/220) [#25](https://github.com/dvcol/trakt-http-client/issues/25)
+
 ## [2.1.0](https://github.com/dvcol/trakt-http-client/compare/v2.0.0...v2.1.0) (2026-12-26)
 
 ### Features
