@@ -77897,7 +77897,7 @@ const getApiCalendarsDvdReleasesUrl = (target: 'my' | 'all', startDate: string, 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -77937,7 +77937,7 @@ const getApiCalendarsMediaUrl = (target: 'my' | 'all', startDate: string, days: 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -77977,7 +77977,7 @@ const getApiCalendarsMoviesUrl = (target: 'my' | 'all', startDate: string, days:
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78017,7 +78017,7 @@ const getApiCalendarsShowsUrl = (target: 'my' | 'all', startDate: string, days: 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78057,7 +78057,7 @@ const getApiCalendarsFinalesUrl = (target: 'my' | 'all', startDate: string, days
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78097,7 +78097,7 @@ const getApiCalendarsNewShowsUrl = (target: 'my' | 'all', startDate: string, day
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78137,7 +78137,7 @@ const getApiCalendarsSeasonPremieresUrl = (target: 'my' | 'all', startDate: stri
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78177,7 +78177,7 @@ const getApiCalendarsStreamingUrl = (target: 'my' | 'all', startDate: string, da
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78217,7 +78217,7 @@ const getApiCalendarsReleasesHotUrl = (startDate: string, days: number, params?:
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78256,7 +78256,7 @@ const getApiCalendarsReleasesHotFinalesUrl = (startDate: string, days: number, p
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78295,7 +78295,7 @@ const getApiCalendarsReleasesHotNewUrl = (startDate: string, days: number, param
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78334,7 +78334,7 @@ const getApiCalendarsReleasesHotPremieresUrl = (startDate: string, days: number,
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78585,7 +78585,7 @@ const getApiCommentsItemUrl = (id: string, params?: ApiCommentsItemParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78665,7 +78665,7 @@ const getApiCommentsLikesUrl = (id: string, params?: ApiCommentsLikesParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78699,7 +78699,7 @@ const getApiCommentsReactionsAllUrl = (id: string, params?: ApiCommentsReactions
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78810,7 +78810,7 @@ const getApiCommentsRepliesUrl = (id: string, params?: ApiCommentsRepliesParams)
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78905,7 +78905,7 @@ const getApiCommentsRecentUrl = (commentType: string, type: string, params?: Api
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78939,7 +78939,7 @@ const getApiCommentsTrendingUrl = (commentType: string, type: string, params?: A
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -78978,7 +78978,7 @@ const getApiCommentsUpdatesUrl = (commentType: string, type: string, params?: Ap
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79071,7 +79071,7 @@ const getApiEpisodesWatchnowUrl = (id: string | number, country: string, params?
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79110,7 +79110,7 @@ const getApiGenresListUrl = (type: 'movies' | 'shows', params?: ApiGenresListPar
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79166,7 +79166,7 @@ const getApiListsSummaryUrl = (id: string, params?: ApiListsSummaryParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79198,15 +79198,15 @@ const getApiListsCommentsUrl = (id: string, sort: 'newest' | 'oldest' | 'likes' 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/lists/${encodeURIComponent(String(id))}/comments/${encodeURIComponent(String(sort))}?${stringifiedParams}`
-    : `/lists/${encodeURIComponent(String(id))}/comments/${encodeURIComponent(String(sort))}`;
+    ? `/lists/${encodeURIComponent(String(id))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}?${stringifiedParams}`
+    : `/lists/${encodeURIComponent(String(id))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}`;
 };
 
 const apiListsComments =
@@ -79237,7 +79237,7 @@ const getApiListsItemsTypedSortedUrl = (id: string, type: string, sortBy: string
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79278,7 +79278,7 @@ const getApiListsItemsMovieUrl = (id: string, params?: ApiListsItemsMovieParams)
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79312,7 +79312,7 @@ const getApiListsItemsMediaUrl = (id: string, params?: ApiListsItemsMediaParams)
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79346,7 +79346,7 @@ const getApiListsItemsAllUrl = (id: string, params?: ApiListsItemsAllParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79380,7 +79380,7 @@ const getApiListsItemsShowUrl = (id: string, params?: ApiListsItemsShowParams) =
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79460,7 +79460,7 @@ const getApiListsLikesUrl = (id: string, params?: ApiListsLikesParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79531,7 +79531,7 @@ const getApiListsPopularUrl = (params?: ApiListsPopularParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79563,7 +79563,7 @@ const getApiListsPopularByTypeUrl = (type: string, params?: ApiListsPopularByTyp
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79597,7 +79597,7 @@ const getApiListsTrendingUrl = (params?: ApiListsTrendingParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79629,7 +79629,7 @@ const getApiListsTrendingByTypeUrl = (type: string, params?: ApiListsTrendingByT
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79663,7 +79663,7 @@ const getApiMediaAnticipatedUrl = (params?: ApiMediaAnticipatedParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79695,7 +79695,7 @@ const getApiMediaPopularUrl = (params?: ApiMediaPopularParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79735,7 +79735,7 @@ const getApiMediaAnticipatedRecommendationsUrl = (params?: ApiMediaAnticipatedRe
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79767,7 +79767,7 @@ const getApiMediaTrendingUrl = (params?: ApiMediaTrendingParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79799,7 +79799,7 @@ const getApiMoviesSummaryUrl = (id: string, params?: ApiMoviesSummaryParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79889,15 +79889,15 @@ const getApiMoviesCommentsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/movies/${encodeURIComponent(String(id))}/comments/${encodeURIComponent(String(sort))}?${stringifiedParams}`
-    : `/movies/${encodeURIComponent(String(id))}/comments/${encodeURIComponent(String(sort))}`;
+    ? `/movies/${encodeURIComponent(String(id))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}?${stringifiedParams}`
+    : `/movies/${encodeURIComponent(String(id))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}`;
 };
 
 const apiMoviesComments =
@@ -79933,7 +79933,7 @@ const getApiMoviesListsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -79973,7 +79973,7 @@ const getApiMoviesPeopleUrl = (id: string, params?: ApiMoviesPeopleParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80007,7 +80007,7 @@ const getApiMoviesRatingsUrl = (id: string, params?: ApiMoviesRatingsParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80065,7 +80065,7 @@ const getApiMoviesRelatedUrl = (id: string, params?: ApiMoviesRelatedParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80224,7 +80224,7 @@ const getApiMoviesTranslationsUrl = (id: string, params?: ApiMoviesTranslationsP
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80280,7 +80280,7 @@ const getApiMoviesWatchingUrl = (id: string, params?: ApiMoviesWatchingParams) =
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80314,7 +80314,7 @@ const getApiMoviesWatchnowUrl = (id: string, country: string, params?: ApiMovies
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80370,7 +80370,7 @@ const getApiMoviesAnticipatedUrl = (params?: ApiMoviesAnticipatedParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80402,7 +80402,7 @@ const getApiMoviesBoxofficeUrl = (params?: ApiMoviesBoxofficeParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80434,7 +80434,7 @@ const getApiMoviesCollectedUrl = (period: 'daily' | 'weekly' | 'monthly' | 'year
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80472,7 +80472,7 @@ const getApiMoviesFavoritedUrl = (period: 'daily' | 'weekly' | 'monthly' | 'year
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80510,7 +80510,7 @@ const getApiMoviesPlayedUrl = (period: 'daily' | 'weekly' | 'monthly' | 'yearly'
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80548,7 +80548,7 @@ const getApiMoviesPopularUrl = (params?: ApiMoviesPopularParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80588,7 +80588,7 @@ const getApiMoviesAnticipatedRecommendationsUrl = (params?: ApiMoviesAnticipated
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80620,7 +80620,7 @@ const getApiMoviesTrendingUrl = (params?: ApiMoviesTrendingParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80652,7 +80652,7 @@ const getApiMoviesUpdatesUrl = (startDate: string, params?: ApiMoviesUpdatesPara
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80686,7 +80686,7 @@ const getApiMoviesUpdatedIdsUrl = (startDate: string, params?: ApiMoviesUpdatedI
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80720,7 +80720,7 @@ const getApiMoviesWatchedUrl = (period: 'daily' | 'weekly' | 'monthly' | 'yearly
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -80894,7 +80894,7 @@ const getApiOauthAuthorizeUrl = (params?: ApiOauthAuthorizeParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -81046,7 +81046,7 @@ const getApiPeopleSummaryUrl = (id: string, params?: ApiPeopleSummaryParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -81213,7 +81213,7 @@ const getApiPeopleListsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -81256,7 +81256,7 @@ const getApiPeopleMoviesUrl = (id: string, params?: ApiPeopleMoviesParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -81327,7 +81327,7 @@ const getApiPeopleShowsUrl = (id: string, params?: ApiPeopleShowsParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -81361,7 +81361,7 @@ const getApiPeopleShowEpisodesUrl = (id: string, showId: string, params?: ApiPeo
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -81395,7 +81395,7 @@ const getApiPeopleUpdatesUrl = (startDate: string, params?: ApiPeopleUpdatesPara
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -81429,7 +81429,7 @@ const getApiPeopleUpdatedIdsUrl = (startDate: string, params?: ApiPeopleUpdatedI
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -81463,7 +81463,7 @@ const getApiRecommendationsMoviesRecommendUrl = (params: ApiRecommendationsMovie
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -81645,7 +81645,7 @@ const getApiRecommendationsShowsRecommendUrl = (params: ApiRecommendationsShowsR
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -81771,7 +81771,7 @@ const getApiSearchLookupUrl = (idType: string, id: string, params?: ApiSearchLoo
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -82126,22 +82126,23 @@ const getApiSearchQueryUrl = (
     | 'list,person,episode,movie'
     | 'list,person,episode,movie,show'
     | 'list,person,episode,show'
-    | 'list,person,episode,show,movie',
+    | 'list,person,episode,show,movie'
+    | null,
   params?: ApiSearchQueryParams,
 ) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/search/${encodeURIComponent(String(type))}?${stringifiedParams}`
-    : `/search/${encodeURIComponent(String(type))}`;
+    ? `/search${type === null ? '' : '/' + encodeURIComponent(String(type))}?${stringifiedParams}`
+    : `/search${type === null ? '' : '/' + encodeURIComponent(String(type))}`;
 };
 
 const apiSearchQuery =
@@ -82472,7 +82473,8 @@ const apiSearchQuery =
       | 'list,person,episode,movie'
       | 'list,person,episode,movie,show'
       | 'list,person,episode,show'
-      | 'list,person,episode,show,movie',
+      | 'list,person,episode,show,movie'
+      | null,
     params?: ApiSearchQueryParams,
     options?: RequestInit,
   ): Promise<apiSearchQueryResponseSuccess> => {
@@ -82491,26 +82493,26 @@ export type apiSearchExactResponseSuccess = apiSearchExactResponse200 & {
   headers: Headers;
 };
 
-const getApiSearchExactUrl = (type: 'movie' | 'movie,show' | 'show' | 'show,movie', params?: ApiSearchExactParams) => {
+const getApiSearchExactUrl = (type: 'movie' | 'movie,show' | 'show' | 'show,movie' | null, params?: ApiSearchExactParams) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/search/${encodeURIComponent(String(type))}/exact?${stringifiedParams}`
-    : `/search/${encodeURIComponent(String(type))}/exact`;
+    ? `/search${type === null ? '' : '/' + encodeURIComponent(String(type))}/exact?${stringifiedParams}`
+    : `/search${type === null ? '' : '/' + encodeURIComponent(String(type))}/exact`;
 };
 
 const apiSearchExact =
   (send: $Send) =>
   async (
-    type: 'movie' | 'movie,show' | 'show' | 'show,movie',
+    type: 'movie' | 'movie,show' | 'show' | 'show,movie' | null,
     params?: ApiSearchExactParams,
     options?: RequestInit,
   ): Promise<apiSearchExactResponseSuccess> => {
@@ -82545,22 +82547,23 @@ const getApiSearchTrendingUrl = (
     | 'people,movies'
     | 'people,movies,shows'
     | 'people,shows'
-    | 'people,shows,movies',
+    | 'people,shows,movies'
+    | null,
   params?: ApiSearchTrendingParams,
 ) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/search/recent_by_id/global/${encodeURIComponent(String(type))}?${stringifiedParams}`
-    : `/search/recent_by_id/global/${encodeURIComponent(String(type))}`;
+    ? `/search/recent_by_id/global${type === null ? '' : '/' + encodeURIComponent(String(type))}?${stringifiedParams}`
+    : `/search/recent_by_id/global${type === null ? '' : '/' + encodeURIComponent(String(type))}`;
 };
 
 const apiSearchTrending =
@@ -82581,7 +82584,8 @@ const apiSearchTrending =
       | 'people,movies'
       | 'people,movies,shows'
       | 'people,shows'
-      | 'people,shows,movies',
+      | 'people,shows,movies'
+      | null,
     params?: ApiSearchTrendingParams,
     options?: RequestInit,
   ): Promise<apiSearchTrendingResponseSuccess> => {
@@ -82666,7 +82670,7 @@ const getApiShowsSummaryUrl = (id: string, params?: ApiShowsSummaryParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -82776,15 +82780,15 @@ const getApiShowsCommentsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/shows/${encodeURIComponent(String(id))}/comments/${encodeURIComponent(String(sort))}?${stringifiedParams}`
-    : `/shows/${encodeURIComponent(String(id))}/comments/${encodeURIComponent(String(sort))}`;
+    ? `/shows/${encodeURIComponent(String(id))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}?${stringifiedParams}`
+    : `/shows/${encodeURIComponent(String(id))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}`;
 };
 
 const apiShowsComments =
@@ -82820,7 +82824,7 @@ const getApiShowsLastEpisodeUrl = (id: string, params?: ApiShowsLastEpisodeParam
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -82859,7 +82863,7 @@ const getApiShowsListsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -82904,7 +82908,7 @@ const getApiShowsNextEpisodeUrl = (id: string, params?: ApiShowsNextEpisodeParam
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -82938,7 +82942,7 @@ const getApiShowsPeopleUrl = (id: string, params?: ApiShowsPeopleParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -82972,7 +82976,7 @@ const getApiShowsProgressCollectionUrl = (id: string, params?: ApiShowsProgressC
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83006,7 +83010,7 @@ const getApiShowsProgressWatchedUrl = (id: string, params?: ApiShowsProgressWatc
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83086,7 +83090,7 @@ const getApiShowsRatingsUrl = (id: string, params?: ApiShowsRatingsParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83144,7 +83148,7 @@ const getApiShowsRelatedUrl = (id: string, params?: ApiShowsRelatedParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83215,7 +83219,7 @@ const getApiShowsSeasonsUrl = (id: string, params?: ApiShowsSeasonsParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83249,7 +83253,7 @@ const getApiShowsSeasonEpisodesUrl = (id: string, season: number, params?: ApiSh
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83293,15 +83297,15 @@ const getApiShowsSeasonCommentsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/comments/${encodeURIComponent(String(sort))}?${stringifiedParams}`
-    : `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/comments/${encodeURIComponent(String(sort))}`;
+    ? `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}?${stringifiedParams}`
+    : `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}`;
 };
 
 const apiShowsSeasonComments =
@@ -83333,7 +83337,7 @@ const getApiShowsEpisodeSummaryUrl = (id: string, season: number, episode: numbe
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83379,15 +83383,15 @@ const getApiShowsEpisodeCommentsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/episodes/${encodeURIComponent(String(episode))}/comments/${encodeURIComponent(String(sort))}?${stringifiedParams}`
-    : `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/episodes/${encodeURIComponent(String(episode))}/comments/${encodeURIComponent(String(sort))}`;
+    ? `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/episodes/${encodeURIComponent(String(episode))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}?${stringifiedParams}`
+    : `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/episodes/${encodeURIComponent(String(episode))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}`;
 };
 
 const apiShowsEpisodeComments =
@@ -83427,7 +83431,7 @@ const getApiShowsEpisodeListsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83469,7 +83473,7 @@ const getApiShowsEpisodePeopleUrl = (id: string, season: number, episode: number
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83509,7 +83513,7 @@ const getApiShowsEpisodeRatingsUrl = (id: string, season: number, episode: numbe
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83614,7 +83618,7 @@ const getApiShowsEpisodeTranslationsUrl = (id: string, season: number, episode: 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83676,7 +83680,7 @@ const getApiShowsEpisodeWatchingUrl = (id: string, season: number, episode: numb
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83716,7 +83720,7 @@ const getApiShowsEpisodeWatchnowUrl = (id: string, season: number, episode: numb
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83757,7 +83761,7 @@ const getApiShowsSeasonInfoUrl = (id: string, season: number, params?: ApiShowsS
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83797,7 +83801,7 @@ const getApiShowsSeasonListsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83838,7 +83842,7 @@ const getApiShowsSeasonPeopleUrl = (id: string, season: number, params?: ApiShow
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83872,7 +83876,7 @@ const getApiShowsSeasonRatingsUrl = (id: string, season: number, params?: ApiSho
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -83970,7 +83974,7 @@ const getApiShowsSeasonTranslationsUrl = (id: string, season: number, params?: A
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84031,7 +84035,7 @@ const getApiShowsSeasonWatchingUrl = (id: string, season: number, params?: ApiSh
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84158,7 +84162,7 @@ const getApiShowsTranslationsUrl = (id: string, params?: ApiShowsTranslationsPar
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84214,7 +84218,7 @@ const getApiShowsWatchingUrl = (id: string, params?: ApiShowsWatchingParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84248,7 +84252,7 @@ const getApiShowsWatchnowUrl = (id: string, country: string, params?: ApiShowsWa
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84304,7 +84308,7 @@ const getApiShowsAnticipatedUrl = (params?: ApiShowsAnticipatedParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84336,7 +84340,7 @@ const getApiShowsCollectedUrl = (period: 'daily' | 'weekly' | 'monthly' | 'yearl
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84374,7 +84378,7 @@ const getApiShowsFavoritedUrl = (period: 'daily' | 'weekly' | 'monthly' | 'yearl
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84412,7 +84416,7 @@ const getApiShowsPlayedUrl = (period: 'daily' | 'weekly' | 'monthly' | 'yearly' 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84450,7 +84454,7 @@ const getApiShowsPopularUrl = (params?: ApiShowsPopularParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84490,7 +84494,7 @@ const getApiShowsAnticipatedRecommendationsUrl = (params?: ApiShowsAnticipatedRe
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84522,7 +84526,7 @@ const getApiShowsTrendingUrl = (params?: ApiShowsTrendingParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84554,7 +84558,7 @@ const getApiShowsUpdatesUrl = (startDate: string, params?: ApiShowsUpdatesParams
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84588,7 +84592,7 @@ const getApiShowsUpdatedIdsUrl = (startDate: string, params?: ApiShowsUpdatedIds
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84622,7 +84626,7 @@ const getApiShowsWatchedUrl = (period: 'daily' | 'weekly' | 'monthly' | 'yearly'
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84690,7 +84694,7 @@ const getApiSmartListsItemsUrl = (listId: string, params?: ApiSmartListsItemsPar
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84724,7 +84728,7 @@ const getApiSmartListsTypedSortedUrl = (listId: string, type: string, sortBy: st
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84765,7 +84769,7 @@ const getApiSmartListsTemplatesUrl = (params?: ApiSmartListsTemplatesParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84821,7 +84825,7 @@ const getApiSyncCollectionAllUrl = (type: string, params?: ApiSyncCollectionAllP
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84855,7 +84859,7 @@ const getApiSyncCollectionEpisodesUrl = (params?: ApiSyncCollectionEpisodesParam
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84887,7 +84891,7 @@ const getApiSyncCollectionMediaUrl = (params?: ApiSyncCollectionMediaParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84919,7 +84923,7 @@ const getApiSyncCollectionMinimalEpisodesUrl = (params?: ApiSyncCollectionMinima
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84951,7 +84955,7 @@ const getApiSyncCollectionMinimalMoviesUrl = (params?: ApiSyncCollectionMinimalM
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -84983,7 +84987,7 @@ const getApiSyncCollectionMinimalShowsUrl = (params?: ApiSyncCollectionMinimalSh
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85015,7 +85019,7 @@ const getApiSyncCollectionMoviesUrl = (params?: ApiSyncCollectionMoviesParams) =
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85071,7 +85075,7 @@ const getApiSyncCollectionShowsUrl = (params?: ApiSyncCollectionShowsParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85127,7 +85131,7 @@ const getApiSyncFavoritesAllUrl = (params?: ApiSyncFavoritesAllParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85187,7 +85191,7 @@ const getApiSyncFavoritesGetUrl = (type: string, sortBy: string, sortHow: string
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85299,7 +85303,7 @@ const getApiSyncHistoryAllUrl = (params?: ApiSyncHistoryAllParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85331,7 +85335,7 @@ const getApiHistoryListUrl = (type: string, id: string, params?: ApiHistoryListP
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85411,7 +85415,7 @@ const getApiSyncProgressPlaybackUrl = (params?: ApiSyncProgressPlaybackParams) =
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85465,7 +85469,7 @@ const getApiSyncProgressEpisodesUrl = (params?: ApiSyncProgressEpisodesParams) =
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85497,7 +85501,7 @@ const getApiSyncProgressMoviesUrl = (params?: ApiSyncProgressMoviesParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85529,7 +85533,7 @@ const getApiSyncProgressUpNextStandardUrl = (params?: ApiSyncProgressUpNextStand
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85561,7 +85565,7 @@ const getApiSyncProgressUpNextNitroUrl = (params?: ApiSyncProgressUpNextNitroPar
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85593,7 +85597,7 @@ const getApiSyncProgressWatchedUrl = (params?: ApiSyncProgressWatchedParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85649,7 +85653,7 @@ const getApiSyncRatingsAllUrl = (params?: ApiSyncRatingsAllParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85681,7 +85685,7 @@ const getApiSyncRatingsGetUrl = (type: string, rating: string, params?: ApiSyncR
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85739,7 +85743,7 @@ const getApiSyncWatchedUrl = (type: string, params?: ApiSyncWatchedParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85797,7 +85801,7 @@ const getApiSyncWatchlistUpdateUrl = (params?: ApiSyncWatchlistUpdateParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85835,7 +85839,7 @@ const getApiSyncWatchlistAllUrl = (params?: ApiSyncWatchlistAllParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85895,7 +85899,7 @@ const getApiSyncWatchlistGetUrl = (type: string, sortBy: string, sortHow: string
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -85983,7 +85987,7 @@ const getApiTeamMembersUrl = (params?: ApiTeamMembersParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86015,7 +86019,7 @@ const getApiUsersProfileUrl = (id: string, params?: ApiUsersProfileParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86049,7 +86053,7 @@ const getApiUsersActivitiesUrl = (id: string, type: 'friends' | 'followers' | 'f
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86142,7 +86146,7 @@ const getApiUsersCollectionUrl = (id: string, type: string, params?: ApiUsersCol
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86181,7 +86185,7 @@ const getApiUsersCommentsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86227,7 +86231,7 @@ const getApiUsersFavoritesTypedSortedUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86272,15 +86276,15 @@ const getApiUsersFavoritesCommentsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/users/${encodeURIComponent(String(id))}/favorites/comments/${encodeURIComponent(String(sort))}?${stringifiedParams}`
-    : `/users/${encodeURIComponent(String(id))}/favorites/comments/${encodeURIComponent(String(sort))}`;
+    ? `/users/${encodeURIComponent(String(id))}/favorites/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/favorites/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}`;
 };
 
 const apiUsersFavoritesComments =
@@ -86311,7 +86315,7 @@ const getApiUsersFavoritesMediaUrl = (id: string, sort: string, params?: ApiUser
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86345,7 +86349,7 @@ const getApiUsersFavoritesMoviesUrl = (id: string, sort: string, params?: ApiUse
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86384,7 +86388,7 @@ const getApiUsersFavoritesShowsUrl = (id: string, sort: string, params?: ApiUser
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86472,7 +86476,7 @@ const getApiUsersFollowersUrl = (id: string, params?: ApiUsersFollowersParams) =
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86506,7 +86510,7 @@ const getApiUsersFollowingUrl = (id: string, params?: ApiUsersFollowingParams) =
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86540,7 +86544,7 @@ const getApiUsersFriendsUrl = (id: string, params?: ApiUsersFriendsParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86574,7 +86578,7 @@ const getApiUsersHistoryAllUrl = (id: string, params?: ApiUsersHistoryAllParams)
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86608,7 +86612,7 @@ const getApiUsersHistoryTypedItemUrl = (id: string, type: string, itemId: string
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86648,7 +86652,7 @@ const getApiUsersHistoryEpisodesUrl = (id: string, params?: ApiUsersHistoryEpiso
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86682,7 +86686,7 @@ const getApiUsersHistoryEpisodeUrl = (id: string, itemId: string, params?: ApiUs
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86721,7 +86725,7 @@ const getApiUsersHistoryMoviesUrl = (id: string, params?: ApiUsersHistoryMoviesP
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86755,7 +86759,7 @@ const getApiUsersHistoryMovieUrl = (id: string, itemId: string, params?: ApiUser
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86789,7 +86793,7 @@ const getApiUsersHistoryShowsUrl = (id: string, params?: ApiUsersHistoryShowsPar
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86823,7 +86827,7 @@ const getApiUsersHistoryShowUrl = (id: string, itemId: string, params?: ApiUsers
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86857,7 +86861,7 @@ const getApiUsersLikesUrl = (id: string, type: string, params?: ApiUsersLikesPar
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86891,7 +86895,7 @@ const getApiUsersListsPersonalUrl = (id: string, params?: ApiUsersListsPersonalP
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -86979,7 +86983,7 @@ const getApiUsersListsListSummaryUrl = (id: string, listId: string, params?: Api
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87052,15 +87056,15 @@ const getApiUsersListsListCommentsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/users/${encodeURIComponent(String(id))}/lists/${encodeURIComponent(String(listId))}/comments/${encodeURIComponent(String(sort))}?${stringifiedParams}`
-    : `/users/${encodeURIComponent(String(id))}/lists/${encodeURIComponent(String(listId))}/comments/${encodeURIComponent(String(sort))}`;
+    ? `/users/${encodeURIComponent(String(id))}/lists/${encodeURIComponent(String(listId))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/lists/${encodeURIComponent(String(listId))}/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}`;
 };
 
 const apiUsersListsListComments =
@@ -87129,7 +87133,7 @@ const getApiUsersListsListItemsUrl = (id: string, listId: string, params?: ApiUs
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87205,7 +87209,7 @@ const getApiUsersListsListItemsTypedSortedUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87250,7 +87254,7 @@ const getApiUsersListsListItemsMovieUrl = (id: string, listId: string, params?: 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87289,7 +87293,7 @@ const getApiUsersListsListItemsMediaUrl = (id: string, listId: string, params?: 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87328,7 +87332,7 @@ const getApiUsersListsListItemsAllUrl = (id: string, listId: string, params?: Ap
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87425,7 +87429,7 @@ const getApiUsersListsListItemsShowUrl = (id: string, listId: string, params?: A
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87510,7 +87514,7 @@ const getApiUsersListsListLikesUrl = (id: string, listId: string, params?: ApiUs
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87723,7 +87727,7 @@ const getApiUsersListsCollaborationsUrl = (id: string, params?: ApiUsersListsCol
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87809,7 +87813,7 @@ const getApiUsersMonthInReviewUrl = (id: string, year: number, month: number, pa
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87849,7 +87853,7 @@ const getApiUsersNotesUrl = (id: string, type: string, params?: ApiUsersNotesPar
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87883,7 +87887,7 @@ const getApiUsersRatingsAllUrl = (id: string, params?: ApiUsersRatingsAllParams)
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87917,7 +87921,7 @@ const getApiUsersRatingsTypedRatingUrl = (id: string, type: string, rating: stri
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87957,7 +87961,7 @@ const getApiUsersRatingsEpisodesUrl = (id: string, params?: ApiUsersRatingsEpiso
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -87991,7 +87995,7 @@ const getApiUsersRatingsMoviesUrl = (id: string, params?: ApiUsersRatingsMoviesP
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88025,7 +88029,7 @@ const getApiUsersRatingsShowsUrl = (id: string, params?: ApiUsersRatingsShowsPar
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88305,7 +88309,7 @@ const getApiUsersWatchedTypedUrl = (id: string, type: string, params?: ApiUsersW
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88339,7 +88343,7 @@ const getApiUsersWatchedMinimalMoviesUrl = (id: string, params: ApiUsersWatchedM
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88373,7 +88377,7 @@ const getApiUsersWatchedMinimalShowsUrl = (id: string, params: ApiUsersWatchedMi
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88412,7 +88416,7 @@ const getApiUsersWatchingUrl = (id: string, params?: ApiUsersWatchingParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88452,7 +88456,7 @@ const getApiUsersWatchlistTypedSortedUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88497,15 +88501,15 @@ const getApiUsersWatchlistCommentsUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/users/${encodeURIComponent(String(id))}/watchlist/comments/${encodeURIComponent(String(sort))}?${stringifiedParams}`
-    : `/users/${encodeURIComponent(String(id))}/watchlist/comments/${encodeURIComponent(String(sort))}`;
+    ? `/users/${encodeURIComponent(String(id))}/watchlist/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/watchlist/comments${sort === null ? '' : '/' + encodeURIComponent(String(sort))}`;
 };
 
 const apiUsersWatchlistComments =
@@ -88536,7 +88540,7 @@ const getApiUsersWatchlistAllUrl = (id: string, sort: string, params?: ApiUsersW
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88570,7 +88574,7 @@ const getApiUsersWatchlistMoviesUrl = (id: string, sort: string, params?: ApiUse
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88609,7 +88613,7 @@ const getApiUsersWatchlistShowsUrl = (id: string, sort: string, params?: ApiUser
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88671,7 +88675,7 @@ const getApiUsersYearInReviewUrl = (id: string, year: number, params?: ApiUsersY
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88733,7 +88737,7 @@ const getApiUsersYearInReviewRangeUrl = (id: string, year: number, yearEnd: numb
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88851,7 +88855,7 @@ const getApiUsersYearInReviewAllUrl = (id: string, params?: ApiUsersYearInReview
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -88964,7 +88968,7 @@ const getApiUsersHiddenGetBySectionUrl = (
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89087,7 +89091,7 @@ const getApiUsersHiddenDroppedUrl = (params?: ApiUsersHiddenDroppedParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89119,7 +89123,7 @@ const getApiUsersHiddenGetUrl = (params: ApiUsersHiddenGetParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89226,7 +89230,7 @@ const getApiUsersFollowedPeopleTitlesUrl = (params?: ApiUsersFollowedPeopleTitle
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89258,7 +89262,7 @@ const getApiUsersReactionsCommentsUrl = (params?: ApiUsersReactionsCommentsParam
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89290,7 +89294,7 @@ const getApiUsersRequestsFollowUrl = (params?: ApiUsersRequestsFollowParams) => 
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89360,7 +89364,7 @@ const getApiUsersRequestsApproveUrl = (id: string, params?: ApiUsersRequestsAppr
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89401,7 +89405,7 @@ const getApiUsersRequestsFollowingUrl = (params?: ApiUsersRequestsFollowingParam
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89465,7 +89469,7 @@ const getApiUsersSettingsUrl = (params?: ApiUsersSettingsParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89521,7 +89525,7 @@ const getApiUsersSyncsListUrl = (params?: ApiUsersSyncsListParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89621,7 +89625,7 @@ const getApiUsersSyncsPausedUrl = (id: string, params?: ApiUsersSyncsPausedParam
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89663,7 +89667,7 @@ const getApiUsersSyncsSkippedUrl = (id: string, params?: ApiUsersSyncsSkippedPar
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89705,7 +89709,7 @@ const getApiUsersSyncsListByTypeUrl = (type: 'younify' | 'plex' | 'import', para
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89945,7 +89949,7 @@ const getApiSyncWatchlistSortedUrl = (type: string, sortBy: string, params?: Api
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -89984,7 +89988,7 @@ const getApiSyncWatchlistByTypeUrl = (type: string, params?: ApiSyncWatchlistByT
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90018,7 +90022,7 @@ const getApiSyncFavoritesSortedUrl = (type: string, sortBy: string, params?: Api
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90057,7 +90061,7 @@ const getApiSyncFavoritesByTypeUrl = (type: string, params?: ApiSyncFavoritesByT
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90091,7 +90095,7 @@ const getApiSyncRatingsByTypeUrl = (type: string, params?: ApiSyncRatingsByTypeP
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90125,7 +90129,7 @@ const getApiSyncHistoryByTypeUrl = (type: string, params?: ApiSyncHistoryByTypeP
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90159,7 +90163,7 @@ const getApiListsItemsByTypeUrl = (id: string, type: string, params?: ApiListsIt
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90193,7 +90197,7 @@ const getApiListsItemsUrl = (id: string, params?: ApiListsItemsParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90227,7 +90231,7 @@ const getApiUsersWatchlistSortedUrl = (id: string, type: string, sortBy: string,
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90267,7 +90271,7 @@ const getApiUsersWatchlistByTypeUrl = (id: string, type: string, params?: ApiUse
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90306,7 +90310,7 @@ const getApiUsersWatchlistUnfilteredUrl = (id: string, params?: ApiUsersWatchlis
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90340,7 +90344,7 @@ const getApiUsersRatingsByTypeUrl = (id: string, type: string, params?: ApiUsers
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90374,7 +90378,7 @@ const getApiUsersWatchlistMoviesDefaultUrl = (id: string, params?: ApiUsersWatch
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90412,7 +90416,7 @@ const getApiUsersWatchlistShowsDefaultUrl = (id: string, params?: ApiUsersWatchl
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90446,7 +90450,7 @@ const getApiUsersWatchlistAllDefaultUrl = (id: string, params?: ApiUsersWatchlis
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90480,7 +90484,7 @@ const getApiUsersFavoritesMoviesDefaultUrl = (id: string, params?: ApiUsersFavor
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90518,7 +90522,7 @@ const getApiUsersFavoritesShowsDefaultUrl = (id: string, params?: ApiUsersFavori
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90552,7 +90556,7 @@ const getApiUsersFavoritesMediaDefaultUrl = (id: string, params?: ApiUsersFavori
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90586,7 +90590,7 @@ const getApiUsersWatchlistCommentsDefaultUrl = (id: string, params?: ApiUsersWat
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90624,7 +90628,7 @@ const getApiUsersFavoritesCommentsDefaultUrl = (id: string, params?: ApiUsersFav
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90662,7 +90666,7 @@ const getApiUsersListsListCommentsDefaultUrl = (id: string, listId: string, para
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90701,7 +90705,7 @@ const getApiListsCommentsDefaultUrl = (id: string, params?: ApiListsCommentsDefa
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90735,7 +90739,7 @@ const getApiMoviesCommentsDefaultUrl = (id: string, params?: ApiMoviesCommentsDe
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90769,7 +90773,7 @@ const getApiShowsCommentsDefaultUrl = (id: string, params?: ApiShowsCommentsDefa
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90803,7 +90807,7 @@ const getApiShowsSeasonCommentsDefaultUrl = (id: string, season: number, params?
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90842,7 +90846,7 @@ const getApiShowsEpisodeCommentsDefaultUrl = (id: string, season: number, episod
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90904,7 +90908,7 @@ const getApiMoviesWatchnowDefaultUrl = (id: string, params?: ApiMoviesWatchnowDe
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90938,7 +90942,7 @@ const getApiShowsWatchnowDefaultUrl = (id: string, params?: ApiShowsWatchnowDefa
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -90972,7 +90976,7 @@ const getApiShowsEpisodeWatchnowDefaultUrl = (id: string, season: number, episod
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -91012,7 +91016,7 @@ const getApiEpisodesWatchnowDefaultUrl = (id: string | number, params?: ApiEpiso
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -91050,7 +91054,7 @@ const getApiSearchQueryDefaultUrl = (params?: ApiSearchQueryDefaultParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -91082,7 +91086,7 @@ const getApiSearchTrendingDefaultUrl = (params?: ApiSearchTrendingDefaultParams)
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 
@@ -91114,7 +91118,7 @@ const getApiSearchExactDefaultUrl = (params?: ApiSearchExactDefaultParams) => {
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value));
+      normalizedParams.append(key, value === null ? '' : String(value));
     }
   });
 

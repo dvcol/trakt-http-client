@@ -143,3 +143,21 @@ it('preserves the grouped search flag when combining extended options', async ()
     }),
   );
 });
+
+it('distinguishes native nulls from omitted values and the actual search term null', async () => {
+  expect.assertions(1);
+  const { client, request } = fixture();
+  const absent = new URLSearchParams().get('sort');
+  expect.assert(absent === null);
+  request.mockResolvedValue(new Response());
+  await client.movies.comments('17', absent, { page: 2 });
+  await client.search.query(absent, { query: absent });
+  await client.search.exact(absent, { query: 'null' });
+  await client.search.trending(absent);
+  expect(request.mock.calls.map(([url]) => (url instanceof Request ? url.url : url.toString()))).toStrictEqual([
+    'https://api.trakt.tv/movies/17/comments?page=2',
+    'https://api.trakt.tv/search?query=',
+    'https://api.trakt.tv/search/exact?query=null',
+    'https://api.trakt.tv/search/recent_by_id/global',
+  ]);
+});

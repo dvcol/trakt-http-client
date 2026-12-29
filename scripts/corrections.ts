@@ -78,6 +78,7 @@ function correctSearch(paths: Paths, path: string): void {
   assert.ok(type, `Review search type in ${path}`);
   const types = SEARCH_TYPES.parse(type.schema.enum);
   assert.equal(new Set(types).size, types.length, `Review repeated types in ${path}`);
+  type.schema.type = 'string';
   type.schema.enum = combinations(types);
   if (path === '/search/{type}') addFilter(parameters, 'fields');
   operation.parameters = parameters;
@@ -212,4 +213,5 @@ function correctRoutes(paths: Paths): void {
 
 export { correctRoutes };
 export { emptyResponses } from './responses.ts';
+export { nativeUrls } from './urls.ts';
 export { emptyBodies } from './inputs.ts';
