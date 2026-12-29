@@ -1,3 +1,4 @@
+import type { HistoryTitles } from './viewings.ts';
 import type { OAuthOptions } from './oauth.ts';
 import type { ApiHistoryListParams, apiHistoryListResponseSuccess, apiHistoryRemoveResponseSuccess } from './generated/api.ts';
 
@@ -6,7 +7,7 @@ import { OAuth } from './oauth.ts';
 import { limitRequests, RateLimit } from './rate.ts';
 import { GrantSession } from './session.ts';
 import { decode, exactRequests, validateSelection } from './identifiers.ts';
-import { uniquePlays } from './viewings.ts';
+import { uniquePlays, TITLE_SELECTION } from './viewings.ts';
 
 interface TraktOptions extends OAuthOptions {
   limits?: RateLimit;
@@ -21,7 +22,10 @@ interface Target {
 
 interface History extends Omit<Endpoints['history'], 'list' | 'remove'> {
   list: (target: Target, params?: ApiHistoryListParams, signal?: AbortSignal) => Promise<apiHistoryListResponseSuccess>;
-  remove: (ids: readonly string[], signal?: AbortSignal) => Promise<apiHistoryRemoveResponseSuccess>;
+  /** Remove all plays of each title, including all episodes when selecting a show. */
+  removeTitles: (selection: HistoryTitles, signal?: AbortSignal) => Promise<apiHistoryRemoveResponseSuccess>;
+  remove: History['removePlays'];
+  removePlays: (ids: readonly string[], signal?: AbortSignal) => Promise<apiHistoryRemoveResponseSuccess>;
 }
 
 interface Trakt extends Omit<Endpoints, 'oauth' | 'history'> {
@@ -47,9 +51,13 @@ function createTrakt(options: TraktOptions): Trakt {
   });
 
   /** Restrict removal to explicit viewing IDs so a title cannot accidentally remove every rewatch. */
-  async function remove(ids: readonly string[], signal?: AbortSignal): Promise<apiHistoryRemoveResponseSuccess> {
+  async function removePlays(ids: readonly string[], signal?: AbortSignal): Promise<apiHistoryRemoveResponseSuccess> {
     validateSelection(ids);
     return api.history.remove({ ids: [...ids] }, signal ? { signal } : undefined);
+  }
+
+  async function removeTitles(selection: HistoryTitles, signal?: AbortSignal): Promise<apiHistoryRemoveResponseSuccess> {
+    return api.history.remove(TITLE_SELECTION.parse(selection), signal ? { signal } : undefined);
   }
 
   /** Collapse repeated rows while keeping distinct viewings of the same title. */
@@ -58,7 +66,7 @@ function createTrakt(options: TraktOptions): Trakt {
     return { ...page, data: uniquePlays(page.data) };
   }
 
-  return { ...api, oauth, history: { ...api.history, list, remove } };
+  return { ...api, oauth, history: { ...api.history, list, remove: removePlays, removePlays, removeTitles } };
 }
 
 export { createTrakt };
@@ -66,4 +74,5 @@ export { HttpError } from '@dvcol/open-api-fetch-client';
 export { OAuthError } from './error.ts';
 export { RateLimit } from './rate.ts';
 export type { Trakt, TraktOptions };
+export type { HistoryTitles } from './viewings.ts';
 export type { ApiOauthToken200 as TraktGrant } from './generated/api.ts';
