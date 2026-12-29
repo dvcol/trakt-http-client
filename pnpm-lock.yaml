@@ -205,8 +205,8 @@ importers:
         specifier: 21.3.0
         version: 21.3.0
       '@dvcol/lint-config':
-        specifier: 1.0.0
-        version: 1.0.0(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(typescript@7.1.2))(@commitlint/config-conventional@21.3.0)(@commitlint/types@21.3.0)(oxfmt@0.83.0)(oxlint@1.98.0)(tsrs@7.1.0)
+        specifier: 1.1.0
+        version: 1.1.0(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(typescript@7.1.2))(@commitlint/config-conventional@21.3.0)(@commitlint/types@21.3.0)(oxfmt@0.83.0)(oxlint@1.98.0)(tsrs@7.1.0)
       '@faker-js/faker':
         specifier: 10.3.0
         version: 10.3.0
@@ -375,8 +375,8 @@ packages:
     resolution: {integrity: sha512-yi7WlxTPq/SzXDCAKAo5IaaacwUh7qiWyosGKbnBrSUIs3gh/ygQ4kV1AQ7OoVDQBF9qmwGxpfvyEosws9abKQ==}
     engines: {node: '>=22'}
 
-  '@dvcol/lint-config@1.0.0':
-    resolution: {integrity: sha512-MSrFnoiJ58yGfPkaZMx35vLWsv416wynvNvP0MXucBQF6f/0xcJsP99p9qD1VBZ6StEdUURMkaTYoJxA5Uq8KA==}
+  '@dvcol/lint-config@1.1.0':
+    resolution: {integrity: sha512-02Q7WmnrwoOd7QSFHHj7ExKezYfyZ9IXMnQxr0e/nW1VdkbZij1XoHCSodYXiEmXvEbBC95B0Ub+yEAX+b0p+Q==}
     engines: {node: '>=26.0.0'}
     peerDependencies:
       '@commitlint/cli': ^21.3.0
@@ -2496,7 +2496,7 @@ snapshots:
 
   '@conventional-changelog/template@1.4.2': {}
 
-  '@dvcol/lint-config@1.0.0(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(typescript@7.1.2))(@commitlint/config-conventional@21.3.0)(@commitlint/types@21.3.0)(oxfmt@0.83.0)(oxlint@1.98.0)(tsrs@7.1.0)':
+  '@dvcol/lint-config@1.1.0(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(typescript@7.1.2))(@commitlint/config-conventional@21.3.0)(@commitlint/types@21.3.0)(oxfmt@0.83.0)(oxlint@1.98.0)(tsrs@7.1.0)':
     optionalDependencies:
       '@commitlint/cli': 21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(typescript@7.1.2)
       '@commitlint/config-conventional': 21.3.0
