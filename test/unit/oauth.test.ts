@@ -2,6 +2,7 @@ import type { Fixture } from './fixture.ts';
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
+import { refreshTraktGrant } from '../../src/index.ts';
 import { captured, fixture, GRANT, REDIRECT } from './fixture.ts';
 
 const DEVICE = {
@@ -12,6 +13,7 @@ const DEVICE = {
   expires_in: 60,
 };
 const EXPIRED = { ...GRANT, access_token: 'expired', refresh_token: 'old' };
+const REFRESH = { clientId: 'app', redirectUri: REDIRECT, refreshToken: 'old' };
 const VERIFIER = z.object({ code_verifier: z.string().min(43) });
 
 describe('browser sign-in', () => {
@@ -90,6 +92,74 @@ async function interruptRead({ request, client, save }: Fixture): Promise<void> 
   await expect(second).resolves.toMatchObject({ data: { title: 'Movie' } });
 }
 
+describe('host-managed renewal', () => {
+  it('exchanges once without an account store and returns only the rotated grant', async () => {
+    expect.assertions(6);
+    const { request } = fixture();
+    request.mockResolvedValueOnce(Response.json({ ...GRANT, extra: 'unrelated' }));
+    await expect(refreshTraktGrant({ ...REFRESH, fetch: request })).resolves.toStrictEqual(GRANT);
+    expect(request).toHaveBeenCalledTimes(1);
+    const { url, headers, body } = captured(request, 0);
+    expect(url).toBe('https://auth.trakt.tv/oauth/token');
+    expect(request.mock.calls[0]?.[1]).toMatchObject({ method: 'POST', redirect: 'error' });
+    expect(headers.has('Authorization')).toBe(false);
+    expect(JSON.parse(body)).toStrictEqual({ client_id: 'app', grant_type: 'refresh_token', refresh_token: 'old', redirect_uri: REDIRECT });
+  });
+
+  it('keeps the replacement pair without inventing scope or type while managed refresh requires a complete grant', async () => {
+    expect.assertions(3);
+    const { client, request, save } = fixture();
+    const { access_token, refresh_token, created_at, expires_in } = GRANT;
+    const pair = { access_token, refresh_token, created_at, expires_in };
+    request.mockResolvedValueOnce(Response.json(pair)).mockResolvedValueOnce(Response.json(pair));
+    await expect(refreshTraktGrant({ ...REFRESH, fetch: request })).resolves.toStrictEqual(pair);
+    await save(EXPIRED);
+    await expect(client.oauth.refresh()).rejects.toMatchObject({ message: 'invalid_token_response' });
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('host-managed renewal failures', () => {
+  it.each([{ access_token: ' ' }, { refresh_token: '' }, { created_at: 0 }, { expires_in: 0.5 }])(
+    'rejects malformed replacement data %o',
+    async (changes) => {
+      expect.assertions(2);
+      const { request } = fixture();
+      request.mockResolvedValueOnce(Response.json({ ...GRANT, ...changes }));
+      await expect(refreshTraktGrant({ ...REFRESH, fetch: request })).rejects.toMatchObject({ message: 'invalid_token_response', status: 200 });
+      expect(request).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it.each([204, 205])('preserves the provider status for an empty %i response', async (status) => {
+    expect.assertions(1);
+    const { request } = fixture();
+    request.mockResolvedValueOnce(new Response(undefined, { status }));
+    await expect(refreshTraktGrant({ ...REFRESH, fetch: request })).rejects.toMatchObject({ message: 'invalid_token_response', status });
+  });
+
+  it('reports the provider code without retrying a rejected exchange or exposing its description', async () => {
+    expect.assertions(2);
+    const { request } = fixture();
+    request.mockResolvedValueOnce(Response.json({ error: 'invalid_grant', error_description: 'private' }, { status: 400 }));
+    await expect(refreshTraktGrant({ ...REFRESH, fetch: request })).rejects.toMatchObject({
+      name: 'OAuthError',
+      message: 'invalid_grant',
+      status: 400,
+    });
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it('stops cancelled or invalid exchanges before dispatch', async () => {
+    expect.assertions(3);
+    const { request } = fixture();
+    const application = { ...REFRESH, fetch: request };
+    await expect(refreshTraktGrant({ ...application, signal: AbortSignal.abort() })).rejects.toMatchObject({ name: 'AbortError' });
+    await expect(refreshTraktGrant({ ...application, refreshToken: ' ' })).rejects.toMatchObject({ message: 'invalid_request' });
+    expect(request).not.toHaveBeenCalled();
+  });
+});
+
 describe('account rotation', () => {
   it('shares one rotation across expired reads and lets one waiter leave', async () => {
     expect.assertions(7);
@@ -101,6 +171,15 @@ describe('account rotation', () => {
     expect(headers.has('Authorization')).toBe(false);
     expect(JSON.parse(body)).toStrictEqual({ client_id: 'app', grant_type: 'refresh_token', refresh_token: 'old', redirect_uri: REDIRECT });
     expect(captured(account.request, 3).headers.get('Authorization')).toBe('Bearer fresh');
+  });
+
+  it('rejects a malformed token lifetime before replacing a stored grant', async () => {
+    expect.assertions(2);
+    const { client, request, save } = fixture();
+    await save(EXPIRED);
+    request.mockResolvedValueOnce(Response.json({ ...GRANT, expires_in: 0.5 }));
+    await expect(client.oauth.refresh()).rejects.toMatchObject({ message: 'invalid_token_response' });
+    expect(save).toHaveBeenCalledTimes(1);
   });
 
   it('keeps failure details private and never saves an invalid grant', async () => {

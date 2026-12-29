@@ -1,6 +1,7 @@
 import type { Fixture } from './fixture.ts';
 import { setImmediate } from 'node:timers/promises';
 import { describe, expect, it, onTestFinished } from 'vitest';
+import { refreshTraktGrant } from '../../src/index.ts';
 import { captured, fixture, GRANT } from './fixture.ts';
 
 const EXPIRED = { ...GRANT, access_token: 'expired', refresh_token: 'old' };
@@ -64,6 +65,19 @@ it.each(['search', 'delete'])('cancels a pending %s on sign-out without replayin
 });
 
 describe('single-use refresh tokens', () => {
+  it('lets the host stop an in-flight rotation even when the provider ignores cancellation', async () => {
+    expect.assertions(2);
+    const { request, options } = fixture();
+    const response = hold(request);
+    const controller = new AbortController();
+    const result = refreshTraktGrant({ ...options, refreshToken: 'old', signal: controller.signal });
+    await setImmediate();
+    expect(request).toHaveBeenCalledTimes(1);
+    controller.abort();
+    await expect(Promise.race([result, setImmediate()])).rejects.toMatchObject({ name: 'AbortError' });
+    response.resolve(Response.json(GRANT));
+  });
+
   it('joins a pending manual rotation when an API read receives 401', async () => {
     expect.assertions(3);
     const { client, request, pending } = await signedIn();

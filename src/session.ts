@@ -6,14 +6,18 @@ import { OAuthError } from './error.ts';
 
 const SESSION_ERROR = 400;
 const SUCCESS = 200;
+const TOKEN = z.string().regex(/^\S+$/u);
 const GRANT = z.object({
-  access_token: z.string().min(1),
-  refresh_token: z.string().min(1),
+  access_token: TOKEN,
+  refresh_token: TOKEN,
   token_type: z.string(),
   scope: z.string(),
-  expires_in: z.number().positive(),
-  created_at: z.number(),
+  expires_in: z.int().positive(),
+  created_at: z.int().positive(),
 });
+
+/** A host can retain a rotated pair even when the response omits descriptive metadata. */
+const RENEWAL = GRANT.partial({ scope: true, token_type: true });
 
 interface GrantStore {
   clear: () => Promise<void>;
@@ -139,5 +143,5 @@ class GrantSession {
   }
 }
 
-export { GrantSession };
+export { GrantSession, RENEWAL, TOKEN };
 export type { GrantStore };

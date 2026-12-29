@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { createTrakt } from '@dvcol/trakt-http-client';
+import type { TraktRenewal } from '@dvcol/trakt-http-client';
+import { createTrakt, refreshTraktGrant } from '@dvcol/trakt-http-client';
 
 const NO_CONTENT = 204;
 const SHOW_ID = 42;
@@ -38,6 +39,14 @@ const client = createTrakt({
 });
 
 assert.throws(() => import.meta.resolve('orval'), { code: 'ERR_MODULE_NOT_FOUND' });
+const rotation = Promise.resolve(Response.json({ access_token: 'fresh', refresh_token: 'rotated', created_at: 1_700_000_000, expires_in: 3600 }));
+const renewal: TraktRenewal = await refreshTraktGrant({
+  clientId: 'consumer',
+  redirectUri: 'https://test.invalid/callback',
+  refreshToken: 'old',
+  fetch: async () => rotation,
+});
+assert.equal(renewal.refresh_token, 'rotated');
 await client.users.listsListItems('me', '2', { limit: 25 });
 const trending = await client.movies.trending({ page: 1, limit: 20 });
 assert.equal(trending.data[0]?.movie?.title, 'Preview');
