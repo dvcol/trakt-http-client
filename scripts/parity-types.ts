@@ -33,7 +33,7 @@ type Body<Id, Value> = Id extends 'postSyncHistoryRemove'
       : Value;
 type DecimalList<Value> = Value extends number[] ? string[] : Value;
 
-type Extra<Id> = Id extends `getSearch${'Query' | 'Exact' | 'Lookup' | 'Trending'}${'' | 'Default'}`
+type Extra<Id> = Id extends `getSearch${'Query' | 'Exact' | 'Lookup' | 'Trending'}`
   ? 'full' | 'images'
   : Id extends 'getMoviesPeople' | 'getShowsPeople' | 'getShowsSeasonPeople' | 'getShowsEpisodePeople'
     ? 'full'
@@ -45,7 +45,7 @@ type QueryField<Id, Key, Value> = Key extends 'extended'
       ? Value | string
       : Value
     : Value;
-type Query<Id, Value> = { [Key in keyof Value]: QueryField<Id, Key, Value[Key]> } & (Id extends 'getSearchQuery' | 'getSearchQueryDefault'
+type Query<Id, Value> = { [Key in keyof Value]: QueryField<Id, Key, Value[Key]> } & (Id extends 'getSearchQuery'
   ? { fields?: string }
   : Id extends 'getUsersListsListItems'
     ? { type?: string }

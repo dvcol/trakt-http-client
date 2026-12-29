@@ -22,7 +22,7 @@ function assertion(label: string, expected: string, actual: string): string {
   return `type ${label} = Check<Equal<Shape<${expected}>, Shape<${actual}>>>;`;
 }
 
-/** Narrow omissions separately. A type omitted by ts-rest maps to a separate URL in the generated SDK. */
+/** Match the actual arguments on each route, including the nullable fields that select shorter URLs. */
 function pathField(entry: Endpoint, field: string): string {
   if (!entry.route.pathParams?.shape[field]) return 'string';
   const value = `Exclude<Result<${names(entry).symbol}Route['pathParams']>['${field}'],undefined>`;
