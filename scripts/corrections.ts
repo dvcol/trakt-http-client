@@ -1,6 +1,7 @@
 import type { loadContract } from './normalize.ts';
 import assert from 'node:assert/strict';
 import { z } from 'zod';
+import { correctInput } from './inputs.ts';
 
 type Paths = Awaited<ReturnType<typeof loadContract>>['paths'];
 type Operation = Paths[string][string];
@@ -46,7 +47,12 @@ function variants(paths: Paths, source: string, names: (string | undefined)[]): 
     .parse(operation.parameters)
     .filter((parameter) => parameter.in === 'path')
     .map(({ name }) => name);
-  assert.deepEqual(declared, fields, `Review GET ${source}`);
+  // Episode watch-now declares country before season, but URL order still follows the template.
+  assert.deepEqual(
+    declared.toSorted((left, right) => left.localeCompare(right, 'en')),
+    fields.toSorted((left, right) => String(left).localeCompare(String(right), 'en')),
+    `Review GET ${source}`,
+  );
   let path = source;
   for (const operationId of names) {
     const field = fields.pop();
@@ -151,8 +157,46 @@ function correctLimits(paths: Paths): void {
   assert.equal(remaining.size, 0, `Review missing limits for ${[...remaining].join(', ')}`);
 }
 
-/** Apply only documented GET variants. Fail on collisions rather than replacing native operations. */
+/** The exact search suffix follows the optional type, unlike the other trailing fields. */
+function correctOptionalPaths(paths: Paths): void {
+  for (const path of [
+    '/movies/{id}/releases',
+    '/movies/{id}/watchnow',
+    '/shows/{id}/watchnow',
+    '/shows/{id}/seasons/{season}/episodes/{episode}/watchnow',
+    '/episodes/{id}/watchnow',
+  ]) {
+    const source = `${path}/{country}`;
+    variants(paths, source, [`${read(paths, source).operationId}Default`]);
+  }
+  variants(paths, '/search/{type}', ['getSearchQueryDefault']);
+  variants(paths, '/search/recent_by_id/global/{type}', ['getSearchTrendingDefault']);
+  addRead(paths, '/search/exact', { ...read(paths, '/search/{type}/exact'), operationId: 'getSearchExactDefault' });
+}
+
+/** Keep removal without a reaction a distinct, explicit method. Never fall back on a missing argument. */
+function correctReaction(paths: Paths): void {
+  const path = '/comments/{id}/reactions';
+  const source = paths[`${path}/{reaction_type}`]?.delete;
+  assert.ok(source && !paths[path]?.delete, 'Review comment reaction paths');
+  const parameters = PARAMETER.array().parse(source.parameters);
+  assert.deepEqual(
+    parameters.filter((parameter) => parameter.in === 'path').map(({ name }) => name),
+    ['id', 'reaction_type'],
+  );
+  paths[path] = {
+    ...paths[path],
+    delete: {
+      ...source,
+      operationId: 'deleteCommentsReactionsRemoveDefault',
+      parameters: parameters.filter((parameter) => parameter.name !== 'reaction_type'),
+    },
+  };
+}
+
+/** Correct the original operations first so every variant inherits the same input contract. */
 function correctRoutes(paths: Paths): void {
+  for (const methods of Object.values(paths)) for (const operation of Object.values(methods)) correctInput(operation);
   correctSearch(paths, '/search/{type}');
   correctSearch(paths, '/search/{type}/exact');
   correctSearch(paths, '/search/recent_by_id/global/{type}');
@@ -160,6 +204,9 @@ function correctRoutes(paths: Paths): void {
   correctLimits(paths);
   correctLists(paths);
   correctSort(paths);
+  correctOptionalPaths(paths);
+  correctReaction(paths);
 }
 
 export { correctRoutes };
+export { emptyBodies } from './inputs.ts';
