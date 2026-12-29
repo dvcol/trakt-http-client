@@ -1,3 +1,4 @@
+import type { Session } from '@dvcol/open-api-fetch-client';
 import type { HistoryTitles } from './viewings.ts';
 import type { OAuthOptions } from './oauth.ts';
 import type { ApiHistoryListParams, apiHistoryListResponseSuccess, apiHistoryRemoveResponseSuccess } from './generated/api.ts';
@@ -33,21 +34,20 @@ interface Trakt extends Omit<Endpoints, 'oauth' | 'history'> {
   history: History;
 }
 
-/** Use one account-scoped instance across callers to share rate control and credential rotation. */
-function createTrakt(options: TraktOptions): Trakt {
-  const session = new GrantSession(options);
-  const oauth = new OAuth(options, session);
+interface TraktApiOptions extends Pick<TraktOptions, 'clientId' | 'fetch' | 'limits'> {
+  session: Required<Session>;
+  decode?: (response: Response) => Promise<unknown>;
+}
+
+/** A host that coordinates credentials across windows supplies the session. Keep OAuth off this data-only client. */
+function createTraktApi(options: TraktApiOptions): Omit<Trakt, 'oauth'> {
   const request = limitRequests(options.limits ?? new RateLimit(), options.fetch ?? globalThis.fetch);
-  const api = createClient({
+  const { oauth: _oauth, ...api } = createClient({
     fetch: exactRequests(request),
     baseUrl: 'https://api.trakt.tv',
     headers: { 'trakt-api-key': options.clientId, 'trakt-api-version': '2', 'Content-Type': 'application/json' },
-    session: {
-      getSignal: (): AbortSignal => session.signal(),
-      getToken: (): string | undefined => options.current()?.access_token,
-      refresh: async (): Promise<void> => oauth.refresh(),
-    },
-    decode,
+    session: options.session,
+    decode: options.decode ?? decode,
   });
 
   /** Restrict removal to explicit viewing IDs so a title cannot accidentally remove every rewatch. */
@@ -66,13 +66,31 @@ function createTrakt(options: TraktOptions): Trakt {
     return { ...page, data: uniquePlays(page.data) };
   }
 
-  return { ...api, oauth, history: { ...api.history, list, remove: removePlays, removePlays, removeTitles } };
+  return { ...api, history: { ...api.history, list, remove: removePlays, removePlays, removeTitles } };
 }
 
-export { createTrakt };
+/** Use one account-scoped instance across callers to share rate control and credential rotation. */
+function createTrakt(options: TraktOptions): Trakt {
+  const session = new GrantSession(options);
+  const oauth = new OAuth(options, session);
+  const api = createTraktApi({
+    clientId: options.clientId,
+    fetch: options.fetch ?? globalThis.fetch,
+    limits: options.limits ?? new RateLimit(),
+    session: {
+      getSignal: (): AbortSignal => session.signal(),
+      getToken: (): string | undefined => options.current()?.access_token,
+      refresh: async (): Promise<void> => oauth.refresh(),
+    },
+  });
+  return { ...api, oauth };
+}
+
+export { createTrakt, createTraktApi };
 export { HttpError } from '@dvcol/open-api-fetch-client';
 export { OAuthError } from './error.ts';
 export { RateLimit } from './rate.ts';
-export type { Trakt, TraktOptions };
+export type { Trakt, TraktOptions, TraktApiOptions };
+export type { OAuthAttempt, OAuthAttemptStore } from './authorization.ts';
 export type { HistoryTitles } from './viewings.ts';
 export type { ApiOauthToken200 as TraktGrant } from './generated/api.ts';

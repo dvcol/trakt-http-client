@@ -1,6 +1,6 @@
 # Trakt HTTP client
 
-Version 2 is a breaking rewrite for Node 26 and ESM. It exports `createTrakt` from `@dvcol/trakt-http-client` and generates every operation in the [Trakt OpenAPI contract](https://developer.trakt.tv/openapi.json) through [open-api-fetch-client](https://github.com/dvcol/open-api-fetch-client).
+Version 2 is an ESM client for Node 26 and modern browsers. It exports `createTrakt` from `@dvcol/trakt-http-client` and generates every operation in the [Trakt OpenAPI contract](https://developer.trakt.tv/openapi.json) through [open-api-fetch-client](https://github.com/dvcol/open-api-fetch-client).
 
 ## Migrating from 1.x
 
@@ -49,6 +49,46 @@ const episode = await client.shows.episodeSummary(showId, seasonNumber, episodeN
 ```
 
 Movie search uses `client.search.query('movie', params)` and `client.movies.summary(movieId, details)`. Treat missing years, artwork and descriptions as normal. Consumers choose which images to retrieve and cache.
+
+## Full-page sign-in
+
+By default, the PKCE verifier lives in the client instance. For a browser redirect, pass an `OAuthAttemptStore` as `attempts` on both pages. The application owns the storage. The SDK generates the verifier and state, binds them to the client and redirect URI, and rejects malformed, future or expired attempts after 15 minutes. It uses Web Crypto for randomness and portable SHA-256 to keep `authorize()` synchronous.
+
+For same-tab navigation, a consumer can use a tab-scoped slot. The example uses JavaScript.
+
+```js
+const key = JSON.stringify(['trakt.pkce', clientId, redirectUri]);
+const attempts = {
+  save(attempt) {
+    sessionStorage.setItem(key, JSON.stringify(attempt));
+  },
+  consume(state) {
+    const raw = sessionStorage.getItem(key);
+    if (!raw) return;
+    let attempt;
+    try {
+      attempt = JSON.parse(raw);
+    } catch {
+      sessionStorage.removeItem(key);
+      return;
+    }
+    if (attempt?.state !== state) return;
+    sessionStorage.removeItem(key);
+    return attempt;
+  },
+  clear() {
+    sessionStorage.removeItem(key);
+  },
+};
+
+const client = createTrakt({ clientId, redirectUri, current, save, clear, attempts });
+```
+
+Save, consume and clear the single attempt synchronously. Replace the old attempt on every login. Consume a matching state once before returning it. Handle storage failures, cancel stale exchanges via the caller signal and never log the slot contents. A different window or extension process needs its own handoff and a single owner. Keep grants separate, hydrate `current()` before use, and serialize durable writes and refreshes across contexts. The SDK never chooses a storage backend or changes browser globals.
+
+Applications already coordinating refresh and sign-out can use `createTraktApi({ clientId, session })` for data methods only. Supply `getToken()`, `getSignal()` and `refresh()`. Abort the account signal on sign-out or replacement. Finish installing a rotated grant before resolving refresh. A custom `decode` must preserve the original numeric tokens of standalone IDs.
+
+Browser builds require Fetch, Web Crypto, `AbortSignal.any`, `AbortSignal.throwIfAborted`, `Promise.withResolvers`, JSON parse source context and `JSON.rawJSON` for exact IDs. Check these capabilities on older devices. Browser support does not change the provider's CORS or redirect policy.
 
 ## Removing history
 
