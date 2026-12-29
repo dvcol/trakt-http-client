@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.3.0](https://github.com/dvcol/trakt-http-client/compare/v2.2.0...v2.3.0) (2026-12-29)
+
+### Features
+
+* **oauth:** support renewal from a stored refresh token ([#37](https://github.com/dvcol/trakt-http-client/pull/37)), references [#36](https://github.com/dvcol/trakt-http-client/issues/36)
+
 ## [2.2.0](https://github.com/dvcol/trakt-http-client/compare/v2.1.0...v2.2.0) (2026-12-29)
 
 ### Features

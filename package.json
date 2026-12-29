@@ -1,6 +1,6 @@
 {
   "name": "@dvcol/trakt-http-client",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Typed Trakt API client with OAuth, rate limiting and exact viewing IDs.",
   "keywords": [
     "API",
