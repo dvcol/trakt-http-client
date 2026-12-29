@@ -1,7 +1,12 @@
+import assert from 'node:assert/strict';
 import { expect, it } from 'vitest';
 import { correctRoutes } from '../../scripts/corrections.ts';
 import { loadContract } from '../../scripts/normalize.ts';
 import { captured, fixture, GRANT } from './fixture.ts';
+
+// A missing filter in the browser supplies null to the generated path parameter.
+const OMIT = new URLSearchParams().get('type');
+assert.ok(OMIT === null);
 
 it('keeps mixed results in one ranked page with the original field filters', async () => {
   expect.assertions(3);
@@ -72,7 +77,7 @@ it('allows native default sort and optional list filters', async () => {
   await client.users.favoritesMediaDefault('me');
   await client.users.listsListItems('me', '2', { type: 'movie', limit: 25 });
   await client.lists.items('2', { limit: 'all' });
-  await client.shows.episodeCommentsDefault('7', 0, 1);
+  await client.shows.episodeComments('7', 0, 1, OMIT);
   expect(request.mock.calls.map(([url]) => (url instanceof Request ? url.url : url.toString()))).toStrictEqual([
     'https://api.trakt.tv/users/me/watchlist/movie,show',
     'https://api.trakt.tv/users/me/favorites/media',
@@ -104,9 +109,9 @@ it('keeps search separators out of unrelated parameters and supports native omit
   expect.assertions(1);
   const { client, request } = fixture();
   request.mockResolvedValue(new Response());
-  await client.search.queryDefault({ query: 'a,b' });
-  await client.search.exactDefault({ query: 'two' });
-  await client.search.trendingDefault();
+  await client.search.query(OMIT, { query: 'a,b' });
+  await client.search.exact(OMIT, { query: 'two' });
+  await client.search.trending(OMIT);
   await client.search.exact('movie,show');
   await client.search.trending('shows,movies');
   await client.movies.summary('one,two');
@@ -147,13 +152,11 @@ it('preserves the grouped search flag when combining extended options', async ()
 it('distinguishes native nulls from omitted values and the actual search term null', async () => {
   expect.assertions(1);
   const { client, request } = fixture();
-  const absent = new URLSearchParams().get('sort');
-  expect.assert(absent === null);
   request.mockResolvedValue(new Response());
-  await client.movies.comments('17', absent, { page: 2 });
-  await client.search.query(absent, { query: absent });
-  await client.search.exact(absent, { query: 'null' });
-  await client.search.trending(absent);
+  await client.movies.comments('17', OMIT, { page: 2 });
+  await client.search.query(OMIT, { query: OMIT });
+  await client.search.exact(OMIT, { query: 'null' });
+  await client.search.trending(OMIT);
   expect(request.mock.calls.map(([url]) => (url instanceof Request ? url.url : url.toString()))).toStrictEqual([
     'https://api.trakt.tv/movies/17/comments?page=2',
     'https://api.trakt.tv/search?query=',

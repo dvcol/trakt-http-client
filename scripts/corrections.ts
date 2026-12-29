@@ -59,7 +59,7 @@ function variants(paths: Paths, source: string, names: (string | undefined)[]): 
     const field = fields.pop();
     assert.ok(field !== undefined && path.endsWith(`/{${field}}`), `Review suffix of ${path}`);
     path = path.slice(0, path.lastIndexOf('/'));
-    if (operationId !== undefined) addRead(paths, path, { ...operation, operationId });
+    if (operationId !== undefined) addRead(paths, path, { ...operation, operationId, 'x-source-operation-id': operation.operationId });
   }
 }
 
@@ -101,7 +101,7 @@ function correctLists(paths: Paths): void {
 }
 
 function correctSort(paths: Paths): void {
-  // Native ts-rest marks these sort segments optional even where the JSON parameter is non-nullable.
+  // Only non-nullable sort fields need a distinct shorter route.
   for (const path of [
     '/users/{id}/watchlist/movies',
     '/users/{id}/watchlist/shows',
@@ -109,14 +109,6 @@ function correctSort(paths: Paths): void {
     '/users/{id}/favorites/movies',
     '/users/{id}/favorites/shows',
     '/users/{id}/favorites/media',
-    '/users/{id}/watchlist/comments',
-    '/users/{id}/favorites/comments',
-    '/users/{id}/lists/{list_id}/comments',
-    '/lists/{id}/comments',
-    '/movies/{id}/comments',
-    '/shows/{id}/comments',
-    '/shows/{id}/seasons/{season}/comments',
-    '/shows/{id}/seasons/{season}/episodes/{episode}/comments',
   ]) {
     const source = `${path}/{sort}`;
     variants(paths, source, [`${read(paths, source).operationId}Default`]);
@@ -158,8 +150,7 @@ function correctLimits(paths: Paths): void {
   assert.equal(remaining.size, 0, `Review missing limits for ${[...remaining].join(', ')}`);
 }
 
-/** The exact search suffix follows the optional type, unlike the other trailing fields. */
-function correctOptionalPaths(paths: Paths): void {
+function correctCountries(paths: Paths): void {
   for (const path of [
     '/movies/{id}/releases',
     '/movies/{id}/watchnow',
@@ -170,9 +161,6 @@ function correctOptionalPaths(paths: Paths): void {
     const source = `${path}/{country}`;
     variants(paths, source, [`${read(paths, source).operationId}Default`]);
   }
-  variants(paths, '/search/{type}', ['getSearchQueryDefault']);
-  variants(paths, '/search/recent_by_id/global/{type}', ['getSearchTrendingDefault']);
-  addRead(paths, '/search/exact', { ...read(paths, '/search/{type}/exact'), operationId: 'getSearchExactDefault' });
 }
 
 /** Keep removal without a reaction a distinct, explicit method. Never fall back on a missing argument. */
@@ -190,6 +178,7 @@ function correctReaction(paths: Paths): void {
     delete: {
       ...source,
       operationId: 'deleteCommentsReactionsRemoveDefault',
+      'x-source-operation-id': source.operationId,
       parameters: parameters.filter((parameter) => parameter.name !== 'reaction_type'),
     },
   };
@@ -206,7 +195,7 @@ function correctRoutes(paths: Paths): void {
   correctLimits(paths);
   correctLists(paths);
   correctSort(paths);
-  correctOptionalPaths(paths);
+  correctCountries(paths);
   correctReaction(paths);
 }
 
