@@ -3,6 +3,8 @@ import type { HistoryTitles } from './viewings.ts';
 import type { OAuthOptions } from './oauth.ts';
 import type { ApiHistoryListParams, apiHistoryListResponseSuccess, apiHistoryRemoveResponseSuccess } from './generated/api.ts';
 
+import type { Watched } from './watched.ts';
+import { watched } from './watched.ts';
 import { createClient } from './generated/api.ts';
 import { OAuth } from './oauth.ts';
 import { limitRequests, RateLimit } from './rate.ts';
@@ -32,6 +34,7 @@ interface History extends Omit<Endpoints['history'], 'list' | 'remove'> {
 interface Trakt extends Omit<Endpoints, 'oauth' | 'history'> {
   oauth: OAuth;
   history: History;
+  users: Endpoints['users'] & Watched;
 }
 
 interface TraktApiOptions extends Pick<TraktOptions, 'clientId' | 'fetch' | 'limits'> {
@@ -66,7 +69,11 @@ function createTraktApi(options: TraktApiOptions): Omit<Trakt, 'oauth'> {
     return { ...page, data: uniquePlays(page.data) };
   }
 
-  return { ...api, history: { ...api.history, list, remove: removePlays, removePlays, removeTitles } };
+  return {
+    ...api,
+    users: { ...api.users, ...watched(api.users) },
+    history: { ...api.history, list, remove: removePlays, removePlays, removeTitles },
+  };
 }
 
 /** Use one account-scoped instance across callers to share rate control and credential rotation. */

@@ -1,6 +1,7 @@
 import type { loadContract } from './normalize.ts';
 import assert from 'node:assert/strict';
 import { z } from 'zod';
+import { correctResponses } from './responses.ts';
 import { correctInput } from './inputs.ts';
 
 type Paths = Awaited<ReturnType<typeof loadContract>>['paths'];
@@ -197,6 +198,7 @@ function correctReaction(paths: Paths): void {
 /** Correct the original operations first so every variant inherits the same input contract. */
 function correctRoutes(paths: Paths): void {
   for (const methods of Object.values(paths)) for (const operation of Object.values(methods)) correctInput(operation);
+  correctResponses(paths);
   correctSearch(paths, '/search/{type}');
   correctSearch(paths, '/search/{type}/exact');
   correctSearch(paths, '/search/recent_by_id/global/{type}');
@@ -209,4 +211,5 @@ function correctRoutes(paths: Paths): void {
 }
 
 export { correctRoutes };
+export { emptyResponses } from './responses.ts';
 export { emptyBodies } from './inputs.ts';

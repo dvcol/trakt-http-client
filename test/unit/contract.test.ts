@@ -48,5 +48,7 @@ it('generates every operation and exposes each data method through the account c
   const { client } = fixture();
   expect(names(generated)).toHaveLength(operations.length);
   const data = names(generated).filter((name) => !name.startsWith('oauth.'));
-  expect(names({ ...client }).toSorted()).toStrictEqual([...data, 'history.removePlays', 'history.removeTitles'].toSorted());
+  expect(names({ ...client }).toSorted()).toStrictEqual(
+    [...data, 'history.removePlays', 'history.removeTitles', 'users.watchedMovies', 'users.watchedShows'].toSorted(),
+  );
 });

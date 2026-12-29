@@ -24,6 +24,12 @@ Calendar target parameters already cover both v1 scopes. Translation paths with 
 
 Native requests can omit country on releases and four watch-now routes, type on three searches and reaction on comment deletion. Keep each `Default` variant separate until the shorter route is published. Only the search path uses literal CSV delimiters. These URL checks use intercepted fetch. The reaction description still asks for an explicit value, so prefer the explicit delete until server support for omission is confirmed.
 
+## Native responses
+
+- [Watched routes](https://github.com/trakt/trakt-api/tree/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts/users/subroutes/watched.ts) declare full and minimal results for each of the same two paths. OpenAPI keeps the last operation. [The users adapter](../src/watched.ts) calls the shared typed path and checks the medium on every row. Use `watchedMovies` or `watchedShows` for full arrays. The existing `watchedMinimalMovies` and `watchedMinimalShows` return records and require `extended: 'min'`.
+- [Response corrections](../scripts/responses.ts) narrow only the 15 literal null markers to a nullable singleton enum. This removes stray strings from episode unions and leaves real nullable timestamps alone. The [reaction summary](https://github.com/trakt/trakt-api/tree/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts/_internal/response/reactionsResponseSchema.ts) is a partial record keyed by the reaction enum. Recover those keys from the shared path parameter.
+- The exporter encodes undefined responses as empty schemas. Restore `undefined` for the 116 declared statuses and the derived reaction delete. Errors still reject with `HttpError`. Retire these corrections when the generated declarations agree with the native variants, keys, literal nulls and empty payloads without them.
+
 ## Updating
 
 1. Run `pnpm run update:contract` and review snapshot changes. Only add an exception with specific evidence and a regression case in [corrections.test.ts](../test/unit/corrections.test.ts).
