@@ -7,6 +7,7 @@ import { defineOxfmtConfig } from '@dvcol/lint-config/oxfmt';
 import { generateClient } from '@dvcol/open-api-fetch-client/generate';
 import { format } from 'oxfmt';
 
+import { correctRoutes } from './corrections.ts';
 import { ALIASES } from './operations.ts';
 import { loadContract } from './normalize.ts';
 
@@ -57,6 +58,7 @@ function requestId(body: unknown, fields: string[], operationId: string): void {
 }
 
 const contract = await loadContract();
+correctRoutes(contract.paths);
 const operations = Object.values(contract.paths).flatMap((route) => Object.values(route));
 for (const { responses, parameters } of operations) {
   responseIds(responses);

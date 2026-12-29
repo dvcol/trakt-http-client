@@ -5412,6 +5412,8 @@ export type ApiCommentsItem200Person = {
   /** @nullable */
   death?: string | null;
   /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
   gender?: string | null;
   /** @nullable */
   height?: number | null;
@@ -5770,8 +5772,7 @@ export type ApiCommentsReactionsAllParams = {
   extended?: unknown;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiCommentsReactionsAll200ItemReactionType =
@@ -6106,8 +6107,7 @@ export type ApiCommentsRecentParams = {
   extended?: unknown;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
   include_replies?: boolean;
 };
 
@@ -6749,8 +6749,7 @@ export type ApiCommentsTrendingParams = {
   extended?: unknown;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
   include_replies?: boolean;
 };
 
@@ -7393,8 +7392,7 @@ export type ApiCommentsUpdatesParams = {
   extended?: unknown;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
   include_replies?: boolean;
 };
 
@@ -8474,8 +8472,7 @@ export type ApiListsCommentsParams = {
   extended?: unknown;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 /**
@@ -8618,8 +8615,7 @@ export type ApiListsItemsTypedSortedParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiListsItemsTypedSortedWatchnow = (typeof ApiListsItemsTypedSortedWatchnow)[keyof typeof ApiListsItemsTypedSortedWatchnow] | null;
@@ -9291,8 +9287,7 @@ export type ApiListsItemsMovieParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiListsItemsMovieSortHow = (typeof ApiListsItemsMovieSortHow)[keyof typeof ApiListsItemsMovieSortHow] | null;
@@ -9506,8 +9501,7 @@ export type ApiListsItemsMediaParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiListsItemsMediaSortHow = (typeof ApiListsItemsMediaSortHow)[keyof typeof ApiListsItemsMediaSortHow] | null;
@@ -9824,8 +9818,7 @@ export type ApiListsItemsAllParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiListsItemsAllSortHow = (typeof ApiListsItemsAllSortHow)[keyof typeof ApiListsItemsAllSortHow] | null;
@@ -10504,8 +10497,7 @@ export type ApiListsItemsShowParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiListsItemsShowSortHow = (typeof ApiListsItemsShowSortHow)[keyof typeof ApiListsItemsShowSortHow] | null;
@@ -12862,8 +12854,7 @@ export type ApiMoviesCommentsParams = {
   extended?: unknown;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
@@ -13162,6 +13153,8 @@ export type ApiMoviesPeople200CastItemPerson = {
   /** @nullable */
   death?: string | null;
   /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
   gender?: string | null;
   /** @nullable */
   height?: number | null;
@@ -13213,6 +13206,8 @@ export type ApiMoviesPeople200Crew = {
       birthplace?: string | null;
       /** @nullable */
       death?: string | null;
+      /** @nullable */
+      followable?: boolean | null;
       /** @nullable */
       gender?: string | null;
       /** @nullable */
@@ -13321,6 +13316,8 @@ export type ApiMoviesPeople200GuestStarsItemPerson = {
   birthplace?: string | null;
   /** @nullable */
   death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
   /** @nullable */
   gender?: string | null;
   /** @nullable */
@@ -15747,6 +15744,8 @@ export type ApiPeopleSummary200 = {
   /** @nullable */
   death?: string | null;
   /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
   gender?: string | null;
   /** @nullable */
   height?: number | null;
@@ -15847,6 +15846,210 @@ export type ApiPeopleAwards200Item =
       won: boolean | null;
       year: number;
     };
+
+export type ApiPeopleUnfollow404Error = (typeof ApiPeopleUnfollow404Error)[keyof typeof ApiPeopleUnfollow404Error];
+
+export const ApiPeopleUnfollow404Error = {
+  person_not_found: 'person_not_found',
+} as const;
+
+export type ApiPeopleUnfollow404 = {
+  error: ApiPeopleUnfollow404Error;
+};
+
+export type ApiPeopleFollow200PersonIds = {
+  /** @nullable */
+  imdb?: string | null;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiPeopleFollow200PersonImages = {
+  fanart: string[];
+  headshot: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiPeopleFollow200PersonSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  tiktok?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikidata?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+  /** @nullable */
+  wikipedia_language?: string | null;
+  /** @nullable */
+  youtube?: string | null;
+} | null;
+
+export type ApiPeopleFollow200Person = {
+  /** @nullable */
+  biography?: string | null;
+  /** @nullable */
+  birthday?: string | null;
+  /** @nullable */
+  birthplace?: string | null;
+  /** @nullable */
+  death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  /** @nullable */
+  height?: number | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiPeopleFollow200PersonIds;
+  /** @nullable */
+  images?: ApiPeopleFollow200PersonImages;
+  /** @nullable */
+  known_for_department?: string | null;
+  name: string;
+  /** @nullable */
+  social_ids?: ApiPeopleFollow200PersonSocialIds;
+  /** @nullable */
+  summary?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+};
+
+export type ApiPeopleFollow200 = {
+  followed_at: string;
+  person: ApiPeopleFollow200Person;
+};
+
+export type ApiPeopleFollow201PersonIds = {
+  /** @nullable */
+  imdb?: string | null;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiPeopleFollow201PersonImages = {
+  fanart: string[];
+  headshot: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiPeopleFollow201PersonSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  tiktok?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikidata?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+  /** @nullable */
+  wikipedia_language?: string | null;
+  /** @nullable */
+  youtube?: string | null;
+} | null;
+
+export type ApiPeopleFollow201Person = {
+  /** @nullable */
+  biography?: string | null;
+  /** @nullable */
+  birthday?: string | null;
+  /** @nullable */
+  birthplace?: string | null;
+  /** @nullable */
+  death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  /** @nullable */
+  height?: number | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiPeopleFollow201PersonIds;
+  /** @nullable */
+  images?: ApiPeopleFollow201PersonImages;
+  /** @nullable */
+  known_for_department?: string | null;
+  name: string;
+  /** @nullable */
+  social_ids?: ApiPeopleFollow201PersonSocialIds;
+  /** @nullable */
+  summary?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+};
+
+export type ApiPeopleFollow201 = {
+  followed_at: string;
+  person: ApiPeopleFollow201Person;
+};
+
+export type ApiPeopleFollow403Error = (typeof ApiPeopleFollow403Error)[keyof typeof ApiPeopleFollow403Error];
+
+export const ApiPeopleFollow403Error = {
+  vip_required: 'vip_required',
+} as const;
+
+export type ApiPeopleFollow403 = {
+  error: ApiPeopleFollow403Error;
+};
+
+export type ApiPeopleFollow404Error = (typeof ApiPeopleFollow404Error)[keyof typeof ApiPeopleFollow404Error];
+
+export const ApiPeopleFollow404Error = {
+  person_not_found: 'person_not_found',
+} as const;
+
+export type ApiPeopleFollow404 = {
+  error: ApiPeopleFollow404Error;
+};
+
+export type ApiPeopleFollow409Error = (typeof ApiPeopleFollow409Error)[keyof typeof ApiPeopleFollow409Error];
+
+export const ApiPeopleFollow409Error = {
+  person_not_followable: 'person_not_followable',
+} as const;
+
+export type ApiPeopleFollow409 = {
+  error: ApiPeopleFollow409Error;
+};
+
+export type ApiPeopleFollow420Error = (typeof ApiPeopleFollow420Error)[keyof typeof ApiPeopleFollow420Error];
+
+export const ApiPeopleFollow420Error = {
+  followed_people_limit_reached: 'followed_people_limit_reached',
+} as const;
+
+export type ApiPeopleFollow420 = {
+  error: ApiPeopleFollow420Error;
+};
 
 export type ApiPeopleListsParams = {
   extended?: unknown;
@@ -16656,6 +16859,8 @@ export type ApiPeopleUpdates200ItemPerson = {
   /** @nullable */
   death?: string | null;
   /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
   gender?: string | null;
   /** @nullable */
   height?: number | null;
@@ -16984,6 +17189,399 @@ export type ApiRecommendationsMoviesRecommend200Item = {
   votes?: number | null;
   /** @nullable */
   year?: number | null;
+};
+
+export type ApiRecommendationsPeopleRecommend200PeopleItemPersonIds = {
+  /** @nullable */
+  imdb?: string | null;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemPersonImages = {
+  fanart: string[];
+  headshot: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemPersonSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  tiktok?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikidata?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+  /** @nullable */
+  wikipedia_language?: string | null;
+  /** @nullable */
+  youtube?: string | null;
+} | null;
+
+export type ApiRecommendationsPeopleRecommend200PeopleItemPerson = {
+  /** @nullable */
+  biography?: string | null;
+  /** @nullable */
+  birthday?: string | null;
+  /** @nullable */
+  birthplace?: string | null;
+  /** @nullable */
+  death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  /** @nullable */
+  height?: number | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiRecommendationsPeopleRecommend200PeopleItemPersonIds;
+  /** @nullable */
+  images?: ApiRecommendationsPeopleRecommend200PeopleItemPersonImages;
+  /** @nullable */
+  known_for_department?: string | null;
+  name: string;
+  /** @nullable */
+  social_ids?: ApiRecommendationsPeopleRecommend200PeopleItemPersonSocialIds;
+  /** @nullable */
+  summary?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovieColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovieIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovieIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovieIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+};
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovieImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovieSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovie = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovieColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovieIds;
+  /** @nullable */
+  images?: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovieImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovieSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowAirs = {
+  /** @nullable */
+  day?: string | null;
+  /** @nullable */
+  time?: string | null;
+  /** @nullable */
+  timezone?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShow = {
+  /** @nullable */
+  aired_episodes?: number | null;
+  /** @nullable */
+  airs?: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowAirs;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  ending?: string | null;
+  /** @nullable */
+  first_aired?: string | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowIds;
+  /** @nullable */
+  images?: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  last_aired?: string | null;
+  /** @nullable */
+  network?: string | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShowSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  total_runtime?: number | null;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+} | null;
+
+export type ApiRecommendationsPeopleRecommend200PeopleItemTitlesItem = {
+  /** @nullable */
+  movie?: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemMovie;
+  /** @nullable */
+  show?: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItemShow;
+  type: string;
+};
+
+export type ApiRecommendationsPeopleRecommend200PeopleItem = {
+  person: ApiRecommendationsPeopleRecommend200PeopleItemPerson;
+  role: string;
+  titles: ApiRecommendationsPeopleRecommend200PeopleItemTitlesItem[];
+  watched_count: number;
+};
+
+export type ApiRecommendationsPeopleRecommend200 = {
+  people: ApiRecommendationsPeopleRecommend200PeopleItem[];
+  source: string;
+};
+
+export type ApiRecommendationsPeopleRecommend403Error =
+  (typeof ApiRecommendationsPeopleRecommend403Error)[keyof typeof ApiRecommendationsPeopleRecommend403Error];
+
+export const ApiRecommendationsPeopleRecommend403Error = {
+  vip_required: 'vip_required',
+} as const;
+
+export type ApiRecommendationsPeopleRecommend403 = {
+  error: ApiRecommendationsPeopleRecommend403Error;
+};
+
+export type ApiRecommendationsPeopleUnhide403Error =
+  (typeof ApiRecommendationsPeopleUnhide403Error)[keyof typeof ApiRecommendationsPeopleUnhide403Error];
+
+export const ApiRecommendationsPeopleUnhide403Error = {
+  vip_required: 'vip_required',
+} as const;
+
+export type ApiRecommendationsPeopleUnhide403 = {
+  error: ApiRecommendationsPeopleUnhide403Error;
+};
+
+export type ApiRecommendationsPeopleUnhide404Error =
+  (typeof ApiRecommendationsPeopleUnhide404Error)[keyof typeof ApiRecommendationsPeopleUnhide404Error];
+
+export const ApiRecommendationsPeopleUnhide404Error = {
+  person_not_found: 'person_not_found',
+} as const;
+
+export type ApiRecommendationsPeopleUnhide404 = {
+  error: ApiRecommendationsPeopleUnhide404Error;
+};
+
+export type ApiRecommendationsPeopleHide403Error = (typeof ApiRecommendationsPeopleHide403Error)[keyof typeof ApiRecommendationsPeopleHide403Error];
+
+export const ApiRecommendationsPeopleHide403Error = {
+  vip_required: 'vip_required',
+} as const;
+
+export type ApiRecommendationsPeopleHide403 = {
+  error: ApiRecommendationsPeopleHide403Error;
+};
+
+export type ApiRecommendationsPeopleHide404Error = (typeof ApiRecommendationsPeopleHide404Error)[keyof typeof ApiRecommendationsPeopleHide404Error];
+
+export const ApiRecommendationsPeopleHide404Error = {
+  person_not_found: 'person_not_found',
+} as const;
+
+export type ApiRecommendationsPeopleHide404 = {
+  error: ApiRecommendationsPeopleHide404Error;
 };
 
 export type ApiRecommendationsShowsRecommendParams = {
@@ -18783,6 +19381,8 @@ export type ApiSearchLookup200ItemPerson = {
   /** @nullable */
   death?: string | null;
   /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
   gender?: string | null;
   /** @nullable */
   height?: number | null;
@@ -18970,6 +19570,7 @@ export type ApiSearchQueryParams = {
   /** @nullable */
   limit?: number | null;
   extended?: unknown;
+  fields?: string;
 };
 
 /**
@@ -19358,6 +19959,8 @@ export type ApiSearchQuery200ItemPerson = {
   birthplace?: string | null;
   /** @nullable */
   death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
   /** @nullable */
   gender?: string | null;
   /** @nullable */
@@ -19935,6 +20538,8 @@ export type ApiSearchExact200ItemPerson = {
   /** @nullable */
   death?: string | null;
   /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
   gender?: string | null;
   /** @nullable */
   height?: number | null;
@@ -20342,6 +20947,8 @@ export type ApiSearchTrending200Item =
         /** @nullable */
         death?: string | null;
         /** @nullable */
+        followable?: boolean | null;
+        /** @nullable */
         gender?: string | null;
         /** @nullable */
         height?: number | null;
@@ -20619,8 +21226,7 @@ export type ApiShowsCommentsParams = {
   extended?: unknown;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
@@ -21095,6 +21701,8 @@ export type ApiShowsPeople200CastItemPerson = {
   /** @nullable */
   death?: string | null;
   /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
   gender?: string | null;
   /** @nullable */
   height?: number | null;
@@ -21146,6 +21754,8 @@ export type ApiShowsPeople200Crew = {
       birthplace?: string | null;
       /** @nullable */
       death?: string | null;
+      /** @nullable */
+      followable?: boolean | null;
       /** @nullable */
       gender?: string | null;
       /** @nullable */
@@ -21254,6 +21864,8 @@ export type ApiShowsPeople200GuestStarsItemPerson = {
   birthplace?: string | null;
   /** @nullable */
   death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
   /** @nullable */
   gender?: string | null;
   /** @nullable */
@@ -22158,8 +22770,7 @@ export type ApiShowsSeasonCommentsParams = {
   extended?: unknown;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
@@ -22354,8 +22965,7 @@ export type ApiShowsEpisodeCommentsParams = {
   extended?: unknown;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
@@ -22654,6 +23264,8 @@ export type ApiShowsEpisodePeople200CastItemPerson = {
   /** @nullable */
   death?: string | null;
   /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
   gender?: string | null;
   /** @nullable */
   height?: number | null;
@@ -22705,6 +23317,8 @@ export type ApiShowsEpisodePeople200Crew = {
       birthplace?: string | null;
       /** @nullable */
       death?: string | null;
+      /** @nullable */
+      followable?: boolean | null;
       /** @nullable */
       gender?: string | null;
       /** @nullable */
@@ -22813,6 +23427,8 @@ export type ApiShowsEpisodePeople200GuestStarsItemPerson = {
   birthplace?: string | null;
   /** @nullable */
   death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
   /** @nullable */
   gender?: string | null;
   /** @nullable */
@@ -23543,6 +24159,8 @@ export type ApiShowsSeasonPeople200CastItemPerson = {
   /** @nullable */
   death?: string | null;
   /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
   gender?: string | null;
   /** @nullable */
   height?: number | null;
@@ -23594,6 +24212,8 @@ export type ApiShowsSeasonPeople200Crew = {
       birthplace?: string | null;
       /** @nullable */
       death?: string | null;
+      /** @nullable */
+      followable?: boolean | null;
       /** @nullable */
       gender?: string | null;
       /** @nullable */
@@ -23702,6 +24322,8 @@ export type ApiShowsSeasonPeople200GuestStarsItemPerson = {
   birthplace?: string | null;
   /** @nullable */
   death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
   /** @nullable */
   gender?: string | null;
   /** @nullable */
@@ -26202,8 +26824,7 @@ export type ApiSmartListsItemsParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
   /**
    * @minimum 1
    * @maximum 3650
@@ -26529,8 +27150,7 @@ export type ApiSmartListsTypedSortedParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
   /**
    * @minimum 1
    * @maximum 3650
@@ -31855,6 +32475,22 @@ export type ApiSyncFavoritesAdd201 = {
   not_found: ApiSyncFavoritesAdd201NotFound;
 };
 
+export type ApiSyncFavoritesAllParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiSyncFavoritesAll200Item = {
+  id?: string;
+  listed_at?: string;
+  rank?: number;
+  type?: string;
+  [key: string]: unknown;
+};
+
 export type ApiSyncFavoritesUpdateItemBody = {
   /** @nullable */
   notes?: string | null;
@@ -32678,6 +33314,24 @@ export type ApiHistoryAdd200 = {
   updated: ApiHistoryAdd200Updated;
 };
 
+export type ApiSyncHistoryAllParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+  start_at?: string;
+  end_at?: string;
+};
+
+export type ApiSyncHistoryAll200Item = {
+  action: string;
+  id: string;
+  type: string;
+  watched_at: string;
+  [key: string]: unknown;
+};
+
 export type ApiHistoryListParams = {
   extended?: unknown;
   /** @nullable */
@@ -33290,6 +33944,11 @@ export type ApiSyncLastActivities200Notes = {
   updated_at: string;
 };
 
+export type ApiSyncLastActivities200People = {
+  followed_at: string;
+  hidden_at: string;
+};
+
 export type ApiSyncLastActivities200SavedFilters = {
   updated_at: string;
 };
@@ -33324,6 +33983,7 @@ export type ApiSyncLastActivities200 = {
   lists: ApiSyncLastActivities200Lists;
   movies: ApiSyncLastActivities200Movies;
   notes: ApiSyncLastActivities200Notes;
+  people: ApiSyncLastActivities200People;
   saved_filters: ApiSyncLastActivities200SavedFilters;
   seasons: ApiSyncLastActivities200Seasons;
   shows: ApiSyncLastActivities200Shows;
@@ -35694,6 +36354,21 @@ export type ApiSyncRatingsAdd201 = {
   not_found: ApiSyncRatingsAdd201NotFound;
 };
 
+export type ApiSyncRatingsAllParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiSyncRatingsAll200Item = {
+  rated_at: string;
+  rating: number;
+  type: string;
+  [key: string]: unknown;
+};
+
 export type ApiSyncRatingsGetParams = {
   extended?: unknown;
   /** @nullable */
@@ -36947,6 +37622,22 @@ export type ApiSyncWatchlistUpdate200 = {
   type: string;
   updated_at: string;
   user: ApiSyncWatchlistUpdate200User;
+};
+
+export type ApiSyncWatchlistAllParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiSyncWatchlistAll200Item = {
+  id?: string;
+  listed_at?: string;
+  rank?: number;
+  type?: string;
+  [key: string]: unknown;
 };
 
 export type ApiSyncWatchlistUpdateItemBody = {
@@ -41816,8 +42507,7 @@ export type ApiUsersLikesParams = {
   extended?: unknown;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiUsersLikes200Item =
@@ -43633,6 +44323,675 @@ export type ApiUsersListsListAdd201 = {
   not_found: ApiUsersListsListAdd201NotFound;
 };
 
+export type ApiUsersListsListItemsParams = {
+  extended?: unknown;
+  /** @nullable */
+  watchnow?: ApiUsersListsListItemsWatchnow;
+  /** @nullable */
+  genres?: string | null;
+  /** @nullable */
+  subgenres?: string | null;
+  /** @nullable */
+  years?: string | null;
+  /** @nullable */
+  ratings?: string | null;
+  /** @nullable */
+  start_date?: string | null;
+  /** @nullable */
+  end_date?: string | null;
+  /** @nullable */
+  runtimes?: string | null;
+  /** @nullable */
+  countries?: string | null;
+  /** @nullable */
+  statuses?: string | null;
+  /** @nullable */
+  certifications?: string | null;
+  /** @nullable */
+  parental_nudity?: string | null;
+  /** @nullable */
+  parental_violence?: string | null;
+  /** @nullable */
+  parental_profanity?: string | null;
+  /** @nullable */
+  parental_alcohol?: string | null;
+  /** @nullable */
+  parental_frightening?: string | null;
+  /** @nullable */
+  parental_include_unrated?: boolean | null;
+  /** @nullable */
+  ignore_watched?: boolean | null;
+  /** @nullable */
+  ignore_collected?: boolean | null;
+  /** @nullable */
+  ignore_watchlisted?: boolean | null;
+  /** @nullable */
+  page?: number | null;
+  limit?: number | string | null;
+  type?: string;
+};
+
+export type ApiUsersListsListItemsWatchnow = (typeof ApiUsersListsListItemsWatchnow)[keyof typeof ApiUsersListsListItemsWatchnow] | null;
+
+export const ApiUsersListsListItemsWatchnow = {
+  favorites: 'favorites',
+  any: 'any',
+  any_all: 'any_all',
+  free: 'free',
+  free_all: 'free_all',
+  subscriptions: 'subscriptions',
+  subscriptions_all: 'subscriptions_all',
+} as const;
+
+export type ApiUsersListsListItems200Item =
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      movie?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      type: 'movie';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'show';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      season?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        episode_count?: number | null;
+        first_aired?: string;
+        ids: {
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        network?: string | null;
+        number: number;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        title?: string | null;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+      } | null;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'season';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      /** @nullable */
+      episode?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        effective_release_date?: string | null;
+        /** @nullable */
+        episode_type?:
+          | 'standard'
+          | 'series_premiere'
+          | 'season_premiere'
+          | 'mid_season_finale'
+          | 'mid_season_premiere'
+          | 'season_finale'
+          | 'series_finale'
+          | null;
+        /** @nullable */
+        first_aired?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          screenshot: string[];
+        } | null;
+        number: number;
+        /** @nullable */
+        number_abs?: number | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        season: number;
+        /** @nullable */
+        title?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+      } | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'episode';
+    };
+
 export type ApiUsersListsListUpdateItemBody = {
   /** @nullable */
   notes?: string | null;
@@ -43684,8 +45043,7 @@ export type ApiUsersListsListItemsTypedSortedParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiUsersListsListItemsTypedSortedWatchnow =
@@ -44359,8 +45717,7 @@ export type ApiUsersListsListItemsMovieParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiUsersListsListItemsMovieSortHow = (typeof ApiUsersListsListItemsMovieSortHow)[keyof typeof ApiUsersListsListItemsMovieSortHow] | null;
@@ -44577,8 +45934,7 @@ export type ApiUsersListsListItemsMediaParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiUsersListsListItemsMediaSortHow = (typeof ApiUsersListsListItemsMediaSortHow)[keyof typeof ApiUsersListsListItemsMediaSortHow] | null;
@@ -44897,8 +46253,7 @@ export type ApiUsersListsListItemsAllParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiUsersListsListItemsAllSortHow = (typeof ApiUsersListsListItemsAllSortHow)[keyof typeof ApiUsersListsListItemsAllSortHow] | null;
@@ -46119,8 +47474,7 @@ export type ApiUsersListsListItemsShowParams = {
   ignore_watchlisted?: boolean | null;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 export type ApiUsersListsListItemsShowSortHow = (typeof ApiUsersListsListItemsShowSortHow)[keyof typeof ApiUsersListsListItemsShowSortHow] | null;
@@ -49101,6 +50455,8 @@ export type ApiUsersNotes200ItemPerson = {
   birthplace?: string | null;
   /** @nullable */
   death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
   /** @nullable */
   gender?: string | null;
   /** @nullable */
@@ -63755,12 +65111,449 @@ export type ApiUsersHiddenRemoveProgress200 = {
   not_found: ApiUsersHiddenRemoveProgress200NotFound;
 };
 
+export type ApiUsersFollowedPeopleAll200ItemPersonIds = {
+  /** @nullable */
+  imdb?: string | null;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleAll200ItemPersonImages = {
+  fanart: string[];
+  headshot: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleAll200ItemPersonSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  tiktok?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikidata?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+  /** @nullable */
+  wikipedia_language?: string | null;
+  /** @nullable */
+  youtube?: string | null;
+} | null;
+
+export type ApiUsersFollowedPeopleAll200ItemPerson = {
+  /** @nullable */
+  biography?: string | null;
+  /** @nullable */
+  birthday?: string | null;
+  /** @nullable */
+  birthplace?: string | null;
+  /** @nullable */
+  death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  /** @nullable */
+  height?: number | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiUsersFollowedPeopleAll200ItemPersonIds;
+  /** @nullable */
+  images?: ApiUsersFollowedPeopleAll200ItemPersonImages;
+  /** @nullable */
+  known_for_department?: string | null;
+  name: string;
+  /** @nullable */
+  social_ids?: ApiUsersFollowedPeopleAll200ItemPersonSocialIds;
+  /** @nullable */
+  summary?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+};
+
+export type ApiUsersFollowedPeopleAll200Item = {
+  followed_at: string;
+  person: ApiUsersFollowedPeopleAll200ItemPerson;
+};
+
+export type ApiUsersFollowedPeopleAll403Error = (typeof ApiUsersFollowedPeopleAll403Error)[keyof typeof ApiUsersFollowedPeopleAll403Error];
+
+export const ApiUsersFollowedPeopleAll403Error = {
+  vip_required: 'vip_required',
+} as const;
+
+export type ApiUsersFollowedPeopleAll403 = {
+  error: ApiUsersFollowedPeopleAll403Error;
+};
+
+export type ApiUsersFollowedPeopleTitlesParams = {
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemMovieColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemMovieIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiUsersFollowedPeopleTitles200ItemMovieIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiUsersFollowedPeopleTitles200ItemMovieIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemMovieImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemMovieSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemMovie = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiUsersFollowedPeopleTitles200ItemMovieColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiUsersFollowedPeopleTitles200ItemMovieIds;
+  /** @nullable */
+  images?: ApiUsersFollowedPeopleTitles200ItemMovieImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiUsersFollowedPeopleTitles200ItemMovieSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+} | null;
+
+export type ApiUsersFollowedPeopleTitles200ItemPeopleItemPersonIds = {
+  /** @nullable */
+  imdb?: string | null;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemPeopleItemPersonImages = {
+  fanart: string[];
+  headshot: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemPeopleItemPersonSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  tiktok?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikidata?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+  /** @nullable */
+  wikipedia_language?: string | null;
+  /** @nullable */
+  youtube?: string | null;
+} | null;
+
+export type ApiUsersFollowedPeopleTitles200ItemPeopleItemPerson = {
+  /** @nullable */
+  biography?: string | null;
+  /** @nullable */
+  birthday?: string | null;
+  /** @nullable */
+  birthplace?: string | null;
+  /** @nullable */
+  death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  /** @nullable */
+  height?: number | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiUsersFollowedPeopleTitles200ItemPeopleItemPersonIds;
+  /** @nullable */
+  images?: ApiUsersFollowedPeopleTitles200ItemPeopleItemPersonImages;
+  /** @nullable */
+  known_for_department?: string | null;
+  name: string;
+  /** @nullable */
+  social_ids?: ApiUsersFollowedPeopleTitles200ItemPeopleItemPersonSocialIds;
+  /** @nullable */
+  summary?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+};
+
+export type ApiUsersFollowedPeopleTitles200ItemPeopleItem = {
+  person: ApiUsersFollowedPeopleTitles200ItemPeopleItemPerson;
+  roles: string[];
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemShowAirs = {
+  /** @nullable */
+  day?: string | null;
+  /** @nullable */
+  time?: string | null;
+  /** @nullable */
+  timezone?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemShowColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemShowIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiUsersFollowedPeopleTitles200ItemShowIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiUsersFollowedPeopleTitles200ItemShowIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemShowImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemShowSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFollowedPeopleTitles200ItemShow = {
+  /** @nullable */
+  aired_episodes?: number | null;
+  /** @nullable */
+  airs?: ApiUsersFollowedPeopleTitles200ItemShowAirs;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiUsersFollowedPeopleTitles200ItemShowColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  ending?: string | null;
+  /** @nullable */
+  first_aired?: string | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiUsersFollowedPeopleTitles200ItemShowIds;
+  /** @nullable */
+  images?: ApiUsersFollowedPeopleTitles200ItemShowImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  last_aired?: string | null;
+  /** @nullable */
+  network?: string | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiUsersFollowedPeopleTitles200ItemShowSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  total_runtime?: number | null;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+} | null;
+
+export type ApiUsersFollowedPeopleTitles200Item = {
+  /** @nullable */
+  movie?: ApiUsersFollowedPeopleTitles200ItemMovie;
+  people: ApiUsersFollowedPeopleTitles200ItemPeopleItem[];
+  /** @nullable */
+  show?: ApiUsersFollowedPeopleTitles200ItemShow;
+  type: string;
+};
+
+export type ApiUsersFollowedPeopleTitles403Error = (typeof ApiUsersFollowedPeopleTitles403Error)[keyof typeof ApiUsersFollowedPeopleTitles403Error];
+
+export const ApiUsersFollowedPeopleTitles403Error = {
+  vip_required: 'vip_required',
+} as const;
+
+export type ApiUsersFollowedPeopleTitles403 = {
+  error: ApiUsersFollowedPeopleTitles403Error;
+};
+
 export type ApiUsersReactionsCommentsParams = {
   extended?: unknown;
   /** @nullable */
   page?: number | null;
-  /** @nullable */
-  limit?: string | null;
+  limit?: number | string | null;
 };
 
 /**
@@ -65142,6 +66935,5213 @@ export type ApiYounifyRefreshBody = {
 
 export type ApiYounifyRefreshAllBody = {
   skip_sync?: boolean;
+};
+
+export type ApiSyncWatchlistSortedParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiSyncWatchlistSorted200Item = {
+  id?: string;
+  listed_at?: string;
+  rank?: number;
+  type?: string;
+  [key: string]: unknown;
+};
+
+export type ApiSyncWatchlistByTypeParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiSyncWatchlistByType200Item = {
+  id?: string;
+  listed_at?: string;
+  rank?: number;
+  type?: string;
+  [key: string]: unknown;
+};
+
+export type ApiSyncFavoritesSortedParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiSyncFavoritesSorted200Item = {
+  id?: string;
+  listed_at?: string;
+  rank?: number;
+  type?: string;
+  [key: string]: unknown;
+};
+
+export type ApiSyncFavoritesByTypeParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiSyncFavoritesByType200Item = {
+  id?: string;
+  listed_at?: string;
+  rank?: number;
+  type?: string;
+  [key: string]: unknown;
+};
+
+export type ApiSyncRatingsByTypeParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiSyncRatingsByType200Item = {
+  rated_at: string;
+  rating: number;
+  type: string;
+  [key: string]: unknown;
+};
+
+export type ApiSyncHistoryByTypeParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+  start_at?: string;
+  end_at?: string;
+};
+
+export type ApiSyncHistoryByType200Item = {
+  action: string;
+  id: string;
+  type: string;
+  watched_at: string;
+  [key: string]: unknown;
+};
+
+export type ApiListsItemsByTypeParams = {
+  extended?: unknown;
+  /** @nullable */
+  watchnow?: ApiListsItemsByTypeWatchnow;
+  /** @nullable */
+  genres?: string | null;
+  /** @nullable */
+  subgenres?: string | null;
+  /** @nullable */
+  years?: string | null;
+  /** @nullable */
+  ratings?: string | null;
+  /** @nullable */
+  start_date?: string | null;
+  /** @nullable */
+  end_date?: string | null;
+  /** @nullable */
+  runtimes?: string | null;
+  /** @nullable */
+  countries?: string | null;
+  /** @nullable */
+  statuses?: string | null;
+  /** @nullable */
+  certifications?: string | null;
+  /** @nullable */
+  parental_nudity?: string | null;
+  /** @nullable */
+  parental_violence?: string | null;
+  /** @nullable */
+  parental_profanity?: string | null;
+  /** @nullable */
+  parental_alcohol?: string | null;
+  /** @nullable */
+  parental_frightening?: string | null;
+  /** @nullable */
+  parental_include_unrated?: boolean | null;
+  /** @nullable */
+  ignore_watched?: boolean | null;
+  /** @nullable */
+  ignore_collected?: boolean | null;
+  /** @nullable */
+  ignore_watchlisted?: boolean | null;
+  /** @nullable */
+  page?: number | null;
+  limit?: number | string | null;
+};
+
+export type ApiListsItemsByTypeWatchnow = (typeof ApiListsItemsByTypeWatchnow)[keyof typeof ApiListsItemsByTypeWatchnow] | null;
+
+export const ApiListsItemsByTypeWatchnow = {
+  favorites: 'favorites',
+  any: 'any',
+  any_all: 'any_all',
+  free: 'free',
+  free_all: 'free_all',
+  subscriptions: 'subscriptions',
+  subscriptions_all: 'subscriptions_all',
+} as const;
+
+export type ApiListsItemsByType200Item =
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      movie?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      type: 'movie';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'show';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      season?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        episode_count?: number | null;
+        first_aired?: string;
+        ids: {
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        network?: string | null;
+        number: number;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        title?: string | null;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+      } | null;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'season';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      /** @nullable */
+      episode?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        effective_release_date?: string | null;
+        /** @nullable */
+        episode_type?:
+          | 'standard'
+          | 'series_premiere'
+          | 'season_premiere'
+          | 'mid_season_finale'
+          | 'mid_season_premiere'
+          | 'season_finale'
+          | 'series_finale'
+          | null;
+        /** @nullable */
+        first_aired?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          screenshot: string[];
+        } | null;
+        number: number;
+        /** @nullable */
+        number_abs?: number | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        season: number;
+        /** @nullable */
+        title?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+      } | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'episode';
+    };
+
+export type ApiListsItemsParams = {
+  extended?: unknown;
+  /** @nullable */
+  watchnow?: ApiListsItemsWatchnow;
+  /** @nullable */
+  genres?: string | null;
+  /** @nullable */
+  subgenres?: string | null;
+  /** @nullable */
+  years?: string | null;
+  /** @nullable */
+  ratings?: string | null;
+  /** @nullable */
+  start_date?: string | null;
+  /** @nullable */
+  end_date?: string | null;
+  /** @nullable */
+  runtimes?: string | null;
+  /** @nullable */
+  countries?: string | null;
+  /** @nullable */
+  statuses?: string | null;
+  /** @nullable */
+  certifications?: string | null;
+  /** @nullable */
+  parental_nudity?: string | null;
+  /** @nullable */
+  parental_violence?: string | null;
+  /** @nullable */
+  parental_profanity?: string | null;
+  /** @nullable */
+  parental_alcohol?: string | null;
+  /** @nullable */
+  parental_frightening?: string | null;
+  /** @nullable */
+  parental_include_unrated?: boolean | null;
+  /** @nullable */
+  ignore_watched?: boolean | null;
+  /** @nullable */
+  ignore_collected?: boolean | null;
+  /** @nullable */
+  ignore_watchlisted?: boolean | null;
+  /** @nullable */
+  page?: number | null;
+  limit?: number | string | null;
+};
+
+export type ApiListsItemsWatchnow = (typeof ApiListsItemsWatchnow)[keyof typeof ApiListsItemsWatchnow] | null;
+
+export const ApiListsItemsWatchnow = {
+  favorites: 'favorites',
+  any: 'any',
+  any_all: 'any_all',
+  free: 'free',
+  free_all: 'free_all',
+  subscriptions: 'subscriptions',
+  subscriptions_all: 'subscriptions_all',
+} as const;
+
+export type ApiListsItems200Item =
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      movie?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      type: 'movie';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'show';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      season?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        episode_count?: number | null;
+        first_aired?: string;
+        ids: {
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        network?: string | null;
+        number: number;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        title?: string | null;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+      } | null;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'season';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      /** @nullable */
+      episode?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        effective_release_date?: string | null;
+        /** @nullable */
+        episode_type?:
+          | 'standard'
+          | 'series_premiere'
+          | 'season_premiere'
+          | 'mid_season_finale'
+          | 'mid_season_premiere'
+          | 'season_finale'
+          | 'series_finale'
+          | null;
+        /** @nullable */
+        first_aired?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          screenshot: string[];
+        } | null;
+        number: number;
+        /** @nullable */
+        number_abs?: number | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        season: number;
+        /** @nullable */
+        title?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+      } | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'episode';
+    };
+
+export type ApiUsersWatchlistSortedParams = {
+  extended?: unknown;
+  /** @nullable */
+  sort_by?: string | null;
+  /** @nullable */
+  sort_how?: ApiUsersWatchlistSortedSortHow;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+  /** @nullable */
+  watchnow?: ApiUsersWatchlistSortedWatchnow;
+  /** @nullable */
+  genres?: string | null;
+  /** @nullable */
+  subgenres?: string | null;
+  /** @nullable */
+  years?: string | null;
+  /** @nullable */
+  ratings?: string | null;
+  /** @nullable */
+  start_date?: string | null;
+  /** @nullable */
+  end_date?: string | null;
+  /** @nullable */
+  runtimes?: string | null;
+  /** @nullable */
+  countries?: string | null;
+  /** @nullable */
+  statuses?: string | null;
+  /** @nullable */
+  certifications?: string | null;
+  /** @nullable */
+  parental_nudity?: string | null;
+  /** @nullable */
+  parental_violence?: string | null;
+  /** @nullable */
+  parental_profanity?: string | null;
+  /** @nullable */
+  parental_alcohol?: string | null;
+  /** @nullable */
+  parental_frightening?: string | null;
+  /** @nullable */
+  parental_include_unrated?: boolean | null;
+  /** @nullable */
+  hide?: ApiUsersWatchlistSortedHide;
+  /** @nullable */
+  ignore_watched?: boolean | null;
+  /** @nullable */
+  ignore_collected?: boolean | null;
+  /** @nullable */
+  ignore_watchlisted?: boolean | null;
+};
+
+export type ApiUsersWatchlistSortedSortHow = (typeof ApiUsersWatchlistSortedSortHow)[keyof typeof ApiUsersWatchlistSortedSortHow] | null;
+
+export const ApiUsersWatchlistSortedSortHow = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export type ApiUsersWatchlistSortedWatchnow = (typeof ApiUsersWatchlistSortedWatchnow)[keyof typeof ApiUsersWatchlistSortedWatchnow] | null;
+
+export const ApiUsersWatchlistSortedWatchnow = {
+  favorites: 'favorites',
+  any: 'any',
+  any_all: 'any_all',
+  free: 'free',
+  free_all: 'free_all',
+  subscriptions: 'subscriptions',
+  subscriptions_all: 'subscriptions_all',
+} as const;
+
+export type ApiUsersWatchlistSortedHide = (typeof ApiUsersWatchlistSortedHide)[keyof typeof ApiUsersWatchlistSortedHide] | null;
+
+export const ApiUsersWatchlistSortedHide = {
+  unwatched: 'unwatched',
+  collected: 'collected',
+  uncollected: 'uncollected',
+  rated: 'rated',
+  unrated: 'unrated',
+  unreleased: 'unreleased',
+  noreleasedate: 'noreleasedate',
+  ended: 'ended',
+  airing: 'airing',
+  unwatchlisted: 'unwatchlisted',
+  listed: 'listed',
+  notes: 'notes',
+  nonotes: 'nonotes',
+} as const;
+
+export type ApiUsersWatchlistSorted200Item =
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      movie?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      type: 'movie';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'show';
+    };
+
+export type ApiUsersWatchlistByTypeParams = {
+  extended?: unknown;
+  /** @nullable */
+  sort_by?: string | null;
+  /** @nullable */
+  sort_how?: ApiUsersWatchlistByTypeSortHow;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+  /** @nullable */
+  watchnow?: ApiUsersWatchlistByTypeWatchnow;
+  /** @nullable */
+  genres?: string | null;
+  /** @nullable */
+  subgenres?: string | null;
+  /** @nullable */
+  years?: string | null;
+  /** @nullable */
+  ratings?: string | null;
+  /** @nullable */
+  start_date?: string | null;
+  /** @nullable */
+  end_date?: string | null;
+  /** @nullable */
+  runtimes?: string | null;
+  /** @nullable */
+  countries?: string | null;
+  /** @nullable */
+  statuses?: string | null;
+  /** @nullable */
+  certifications?: string | null;
+  /** @nullable */
+  parental_nudity?: string | null;
+  /** @nullable */
+  parental_violence?: string | null;
+  /** @nullable */
+  parental_profanity?: string | null;
+  /** @nullable */
+  parental_alcohol?: string | null;
+  /** @nullable */
+  parental_frightening?: string | null;
+  /** @nullable */
+  parental_include_unrated?: boolean | null;
+  /** @nullable */
+  hide?: ApiUsersWatchlistByTypeHide;
+  /** @nullable */
+  ignore_watched?: boolean | null;
+  /** @nullable */
+  ignore_collected?: boolean | null;
+  /** @nullable */
+  ignore_watchlisted?: boolean | null;
+};
+
+export type ApiUsersWatchlistByTypeSortHow = (typeof ApiUsersWatchlistByTypeSortHow)[keyof typeof ApiUsersWatchlistByTypeSortHow] | null;
+
+export const ApiUsersWatchlistByTypeSortHow = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export type ApiUsersWatchlistByTypeWatchnow = (typeof ApiUsersWatchlistByTypeWatchnow)[keyof typeof ApiUsersWatchlistByTypeWatchnow] | null;
+
+export const ApiUsersWatchlistByTypeWatchnow = {
+  favorites: 'favorites',
+  any: 'any',
+  any_all: 'any_all',
+  free: 'free',
+  free_all: 'free_all',
+  subscriptions: 'subscriptions',
+  subscriptions_all: 'subscriptions_all',
+} as const;
+
+export type ApiUsersWatchlistByTypeHide = (typeof ApiUsersWatchlistByTypeHide)[keyof typeof ApiUsersWatchlistByTypeHide] | null;
+
+export const ApiUsersWatchlistByTypeHide = {
+  unwatched: 'unwatched',
+  collected: 'collected',
+  uncollected: 'uncollected',
+  rated: 'rated',
+  unrated: 'unrated',
+  unreleased: 'unreleased',
+  noreleasedate: 'noreleasedate',
+  ended: 'ended',
+  airing: 'airing',
+  unwatchlisted: 'unwatchlisted',
+  listed: 'listed',
+  notes: 'notes',
+  nonotes: 'nonotes',
+} as const;
+
+export type ApiUsersWatchlistByType200Item =
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      movie?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      type: 'movie';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'show';
+    };
+
+export type ApiUsersWatchlistUnfilteredParams = {
+  extended?: unknown;
+  /** @nullable */
+  sort_by?: string | null;
+  /** @nullable */
+  sort_how?: ApiUsersWatchlistUnfilteredSortHow;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+  /** @nullable */
+  watchnow?: ApiUsersWatchlistUnfilteredWatchnow;
+  /** @nullable */
+  genres?: string | null;
+  /** @nullable */
+  subgenres?: string | null;
+  /** @nullable */
+  years?: string | null;
+  /** @nullable */
+  ratings?: string | null;
+  /** @nullable */
+  start_date?: string | null;
+  /** @nullable */
+  end_date?: string | null;
+  /** @nullable */
+  runtimes?: string | null;
+  /** @nullable */
+  countries?: string | null;
+  /** @nullable */
+  statuses?: string | null;
+  /** @nullable */
+  certifications?: string | null;
+  /** @nullable */
+  parental_nudity?: string | null;
+  /** @nullable */
+  parental_violence?: string | null;
+  /** @nullable */
+  parental_profanity?: string | null;
+  /** @nullable */
+  parental_alcohol?: string | null;
+  /** @nullable */
+  parental_frightening?: string | null;
+  /** @nullable */
+  parental_include_unrated?: boolean | null;
+  /** @nullable */
+  hide?: ApiUsersWatchlistUnfilteredHide;
+  /** @nullable */
+  ignore_watched?: boolean | null;
+  /** @nullable */
+  ignore_collected?: boolean | null;
+  /** @nullable */
+  ignore_watchlisted?: boolean | null;
+};
+
+export type ApiUsersWatchlistUnfilteredSortHow = (typeof ApiUsersWatchlistUnfilteredSortHow)[keyof typeof ApiUsersWatchlistUnfilteredSortHow] | null;
+
+export const ApiUsersWatchlistUnfilteredSortHow = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export type ApiUsersWatchlistUnfilteredWatchnow =
+  | (typeof ApiUsersWatchlistUnfilteredWatchnow)[keyof typeof ApiUsersWatchlistUnfilteredWatchnow]
+  | null;
+
+export const ApiUsersWatchlistUnfilteredWatchnow = {
+  favorites: 'favorites',
+  any: 'any',
+  any_all: 'any_all',
+  free: 'free',
+  free_all: 'free_all',
+  subscriptions: 'subscriptions',
+  subscriptions_all: 'subscriptions_all',
+} as const;
+
+export type ApiUsersWatchlistUnfilteredHide = (typeof ApiUsersWatchlistUnfilteredHide)[keyof typeof ApiUsersWatchlistUnfilteredHide] | null;
+
+export const ApiUsersWatchlistUnfilteredHide = {
+  unwatched: 'unwatched',
+  collected: 'collected',
+  uncollected: 'uncollected',
+  rated: 'rated',
+  unrated: 'unrated',
+  unreleased: 'unreleased',
+  noreleasedate: 'noreleasedate',
+  ended: 'ended',
+  airing: 'airing',
+  unwatchlisted: 'unwatchlisted',
+  listed: 'listed',
+  notes: 'notes',
+  nonotes: 'nonotes',
+} as const;
+
+export type ApiUsersWatchlistUnfiltered200Item =
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      movie?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      type: 'movie';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'show';
+    };
+
+export type ApiUsersRatingsByTypeParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiUsersRatingsByType200Item =
+  | {
+      /** @nullable */
+      episode?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        effective_release_date?: string | null;
+        /** @nullable */
+        episode_type?:
+          | 'standard'
+          | 'series_premiere'
+          | 'season_premiere'
+          | 'mid_season_finale'
+          | 'mid_season_premiere'
+          | 'season_finale'
+          | 'series_finale'
+          | null;
+        /** @nullable */
+        first_aired?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          screenshot: string[];
+        } | null;
+        number: number;
+        /** @nullable */
+        number_abs?: number | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        season: number;
+        /** @nullable */
+        title?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+      } | null;
+      rated_at: string;
+      /**
+       * @minimum 1
+       * @maximum 10
+       */
+      rating: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'episode';
+    }
+  | {
+      /** @nullable */
+      movie?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      rated_at: string;
+      /**
+       * @minimum 1
+       * @maximum 10
+       */
+      rating: number;
+      type: 'movie';
+    }
+  | {
+      rated_at: string;
+      /**
+       * @minimum 1
+       * @maximum 10
+       */
+      rating: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'show';
+    }
+  | {
+      rated_at: string;
+      /**
+       * @minimum 1
+       * @maximum 10
+       */
+      rating: number;
+      /** @nullable */
+      season?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        number: number;
+      } | null;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'season';
+    };
+
+export type ApiUsersWatchlistMoviesDefaultParams = {
+  extended?: unknown;
+  /** @nullable */
+  sort_by?: string | null;
+  /** @nullable */
+  sort_how?: ApiUsersWatchlistMoviesDefaultSortHow;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+  /** @nullable */
+  watchnow?: ApiUsersWatchlistMoviesDefaultWatchnow;
+  /** @nullable */
+  genres?: string | null;
+  /** @nullable */
+  subgenres?: string | null;
+  /** @nullable */
+  years?: string | null;
+  /** @nullable */
+  ratings?: string | null;
+  /** @nullable */
+  start_date?: string | null;
+  /** @nullable */
+  end_date?: string | null;
+  /** @nullable */
+  runtimes?: string | null;
+  /** @nullable */
+  countries?: string | null;
+  /** @nullable */
+  statuses?: string | null;
+  /** @nullable */
+  certifications?: string | null;
+  /** @nullable */
+  parental_nudity?: string | null;
+  /** @nullable */
+  parental_violence?: string | null;
+  /** @nullable */
+  parental_profanity?: string | null;
+  /** @nullable */
+  parental_alcohol?: string | null;
+  /** @nullable */
+  parental_frightening?: string | null;
+  /** @nullable */
+  parental_include_unrated?: boolean | null;
+  /** @nullable */
+  hide?: ApiUsersWatchlistMoviesDefaultHide;
+  /** @nullable */
+  ignore_watched?: boolean | null;
+  /** @nullable */
+  ignore_collected?: boolean | null;
+  /** @nullable */
+  ignore_watchlisted?: boolean | null;
+};
+
+export type ApiUsersWatchlistMoviesDefaultSortHow =
+  | (typeof ApiUsersWatchlistMoviesDefaultSortHow)[keyof typeof ApiUsersWatchlistMoviesDefaultSortHow]
+  | null;
+
+export const ApiUsersWatchlistMoviesDefaultSortHow = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export type ApiUsersWatchlistMoviesDefaultWatchnow =
+  | (typeof ApiUsersWatchlistMoviesDefaultWatchnow)[keyof typeof ApiUsersWatchlistMoviesDefaultWatchnow]
+  | null;
+
+export const ApiUsersWatchlistMoviesDefaultWatchnow = {
+  favorites: 'favorites',
+  any: 'any',
+  any_all: 'any_all',
+  free: 'free',
+  free_all: 'free_all',
+  subscriptions: 'subscriptions',
+  subscriptions_all: 'subscriptions_all',
+} as const;
+
+export type ApiUsersWatchlistMoviesDefaultHide = (typeof ApiUsersWatchlistMoviesDefaultHide)[keyof typeof ApiUsersWatchlistMoviesDefaultHide] | null;
+
+export const ApiUsersWatchlistMoviesDefaultHide = {
+  unwatched: 'unwatched',
+  collected: 'collected',
+  uncollected: 'uncollected',
+  rated: 'rated',
+  unrated: 'unrated',
+  unreleased: 'unreleased',
+  noreleasedate: 'noreleasedate',
+  ended: 'ended',
+  airing: 'airing',
+  unwatchlisted: 'unwatchlisted',
+  listed: 'listed',
+  notes: 'notes',
+  nonotes: 'nonotes',
+} as const;
+
+export type ApiUsersWatchlistMoviesDefault200ItemCleanupReasonsItem = {
+  /** @nullable */
+  minutes?: number | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  seasons?: number | null;
+  /** @nullable */
+  source?: string | null;
+  /** @nullable */
+  status?: string | null;
+  type: string;
+  /** @nullable */
+  years?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersWatchlistMoviesDefault200ItemMovieColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersWatchlistMoviesDefault200ItemMovieIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiUsersWatchlistMoviesDefault200ItemMovieIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiUsersWatchlistMoviesDefault200ItemMovieIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersWatchlistMoviesDefault200ItemMovieImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersWatchlistMoviesDefault200ItemMovieSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+export type ApiUsersWatchlistMoviesDefault200ItemMovie = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiUsersWatchlistMoviesDefault200ItemMovieColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiUsersWatchlistMoviesDefault200ItemMovieIds;
+  /** @nullable */
+  images?: ApiUsersWatchlistMoviesDefault200ItemMovieImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiUsersWatchlistMoviesDefault200ItemMovieSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+};
+
+export type ApiUsersWatchlistMoviesDefault200ItemType =
+  (typeof ApiUsersWatchlistMoviesDefault200ItemType)[keyof typeof ApiUsersWatchlistMoviesDefault200ItemType];
+
+export const ApiUsersWatchlistMoviesDefault200ItemType = {
+  movie: 'movie',
+} as const;
+
+export type ApiUsersWatchlistMoviesDefault200Item = {
+  /** @nullable */
+  cleanup_reasons?: ApiUsersWatchlistMoviesDefault200ItemCleanupReasonsItem[] | null;
+  id: string;
+  listed_at: string;
+  movie: ApiUsersWatchlistMoviesDefault200ItemMovie;
+  /** @nullable */
+  notes?: string | null;
+  rank: number;
+  type: ApiUsersWatchlistMoviesDefault200ItemType;
+};
+
+export type ApiUsersWatchlistShowsDefaultParams = {
+  extended?: unknown;
+  /** @nullable */
+  sort_by?: string | null;
+  /** @nullable */
+  sort_how?: ApiUsersWatchlistShowsDefaultSortHow;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+  /** @nullable */
+  watchnow?: ApiUsersWatchlistShowsDefaultWatchnow;
+  /** @nullable */
+  genres?: string | null;
+  /** @nullable */
+  subgenres?: string | null;
+  /** @nullable */
+  years?: string | null;
+  /** @nullable */
+  ratings?: string | null;
+  /** @nullable */
+  start_date?: string | null;
+  /** @nullable */
+  end_date?: string | null;
+  /** @nullable */
+  runtimes?: string | null;
+  /** @nullable */
+  countries?: string | null;
+  /** @nullable */
+  statuses?: string | null;
+  /** @nullable */
+  certifications?: string | null;
+  /** @nullable */
+  parental_nudity?: string | null;
+  /** @nullable */
+  parental_violence?: string | null;
+  /** @nullable */
+  parental_profanity?: string | null;
+  /** @nullable */
+  parental_alcohol?: string | null;
+  /** @nullable */
+  parental_frightening?: string | null;
+  /** @nullable */
+  parental_include_unrated?: boolean | null;
+  /** @nullable */
+  hide?: ApiUsersWatchlistShowsDefaultHide;
+  /** @nullable */
+  ignore_watched?: boolean | null;
+  /** @nullable */
+  ignore_collected?: boolean | null;
+  /** @nullable */
+  ignore_watchlisted?: boolean | null;
+};
+
+export type ApiUsersWatchlistShowsDefaultSortHow =
+  | (typeof ApiUsersWatchlistShowsDefaultSortHow)[keyof typeof ApiUsersWatchlistShowsDefaultSortHow]
+  | null;
+
+export const ApiUsersWatchlistShowsDefaultSortHow = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export type ApiUsersWatchlistShowsDefaultWatchnow =
+  | (typeof ApiUsersWatchlistShowsDefaultWatchnow)[keyof typeof ApiUsersWatchlistShowsDefaultWatchnow]
+  | null;
+
+export const ApiUsersWatchlistShowsDefaultWatchnow = {
+  favorites: 'favorites',
+  any: 'any',
+  any_all: 'any_all',
+  free: 'free',
+  free_all: 'free_all',
+  subscriptions: 'subscriptions',
+  subscriptions_all: 'subscriptions_all',
+} as const;
+
+export type ApiUsersWatchlistShowsDefaultHide = (typeof ApiUsersWatchlistShowsDefaultHide)[keyof typeof ApiUsersWatchlistShowsDefaultHide] | null;
+
+export const ApiUsersWatchlistShowsDefaultHide = {
+  unwatched: 'unwatched',
+  collected: 'collected',
+  uncollected: 'uncollected',
+  rated: 'rated',
+  unrated: 'unrated',
+  unreleased: 'unreleased',
+  noreleasedate: 'noreleasedate',
+  ended: 'ended',
+  airing: 'airing',
+  unwatchlisted: 'unwatchlisted',
+  listed: 'listed',
+  notes: 'notes',
+  nonotes: 'nonotes',
+} as const;
+
+export type ApiUsersWatchlistShowsDefault200ItemCleanupReasonsItem = {
+  /** @nullable */
+  minutes?: number | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  seasons?: number | null;
+  /** @nullable */
+  source?: string | null;
+  /** @nullable */
+  status?: string | null;
+  type: string;
+  /** @nullable */
+  years?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersWatchlistShowsDefault200ItemShowAirs = {
+  /** @nullable */
+  day?: string | null;
+  /** @nullable */
+  time?: string | null;
+  /** @nullable */
+  timezone?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersWatchlistShowsDefault200ItemShowColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersWatchlistShowsDefault200ItemShowIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiUsersWatchlistShowsDefault200ItemShowIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiUsersWatchlistShowsDefault200ItemShowIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersWatchlistShowsDefault200ItemShowImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersWatchlistShowsDefault200ItemShowSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+export type ApiUsersWatchlistShowsDefault200ItemShow = {
+  /** @nullable */
+  aired_episodes?: number | null;
+  /** @nullable */
+  airs?: ApiUsersWatchlistShowsDefault200ItemShowAirs;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiUsersWatchlistShowsDefault200ItemShowColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  ending?: string | null;
+  /** @nullable */
+  first_aired?: string | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiUsersWatchlistShowsDefault200ItemShowIds;
+  /** @nullable */
+  images?: ApiUsersWatchlistShowsDefault200ItemShowImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  last_aired?: string | null;
+  /** @nullable */
+  network?: string | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiUsersWatchlistShowsDefault200ItemShowSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  total_runtime?: number | null;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+};
+
+export type ApiUsersWatchlistShowsDefault200ItemType =
+  (typeof ApiUsersWatchlistShowsDefault200ItemType)[keyof typeof ApiUsersWatchlistShowsDefault200ItemType];
+
+export const ApiUsersWatchlistShowsDefault200ItemType = {
+  show: 'show',
+} as const;
+
+export type ApiUsersWatchlistShowsDefault200Item = {
+  /** @nullable */
+  cleanup_reasons?: ApiUsersWatchlistShowsDefault200ItemCleanupReasonsItem[] | null;
+  id: string;
+  listed_at: string;
+  /** @nullable */
+  notes?: string | null;
+  rank: number;
+  show: ApiUsersWatchlistShowsDefault200ItemShow;
+  type: ApiUsersWatchlistShowsDefault200ItemType;
+};
+
+export type ApiUsersWatchlistAllDefaultParams = {
+  extended?: unknown;
+  /** @nullable */
+  sort_by?: string | null;
+  /** @nullable */
+  sort_how?: ApiUsersWatchlistAllDefaultSortHow;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+  /** @nullable */
+  watchnow?: ApiUsersWatchlistAllDefaultWatchnow;
+  /** @nullable */
+  genres?: string | null;
+  /** @nullable */
+  subgenres?: string | null;
+  /** @nullable */
+  years?: string | null;
+  /** @nullable */
+  ratings?: string | null;
+  /** @nullable */
+  start_date?: string | null;
+  /** @nullable */
+  end_date?: string | null;
+  /** @nullable */
+  runtimes?: string | null;
+  /** @nullable */
+  countries?: string | null;
+  /** @nullable */
+  statuses?: string | null;
+  /** @nullable */
+  certifications?: string | null;
+  /** @nullable */
+  parental_nudity?: string | null;
+  /** @nullable */
+  parental_violence?: string | null;
+  /** @nullable */
+  parental_profanity?: string | null;
+  /** @nullable */
+  parental_alcohol?: string | null;
+  /** @nullable */
+  parental_frightening?: string | null;
+  /** @nullable */
+  parental_include_unrated?: boolean | null;
+  /** @nullable */
+  hide?: ApiUsersWatchlistAllDefaultHide;
+  /** @nullable */
+  ignore_watched?: boolean | null;
+  /** @nullable */
+  ignore_collected?: boolean | null;
+  /** @nullable */
+  ignore_watchlisted?: boolean | null;
+};
+
+export type ApiUsersWatchlistAllDefaultSortHow = (typeof ApiUsersWatchlistAllDefaultSortHow)[keyof typeof ApiUsersWatchlistAllDefaultSortHow] | null;
+
+export const ApiUsersWatchlistAllDefaultSortHow = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export type ApiUsersWatchlistAllDefaultWatchnow =
+  | (typeof ApiUsersWatchlistAllDefaultWatchnow)[keyof typeof ApiUsersWatchlistAllDefaultWatchnow]
+  | null;
+
+export const ApiUsersWatchlistAllDefaultWatchnow = {
+  favorites: 'favorites',
+  any: 'any',
+  any_all: 'any_all',
+  free: 'free',
+  free_all: 'free_all',
+  subscriptions: 'subscriptions',
+  subscriptions_all: 'subscriptions_all',
+} as const;
+
+export type ApiUsersWatchlistAllDefaultHide = (typeof ApiUsersWatchlistAllDefaultHide)[keyof typeof ApiUsersWatchlistAllDefaultHide] | null;
+
+export const ApiUsersWatchlistAllDefaultHide = {
+  unwatched: 'unwatched',
+  collected: 'collected',
+  uncollected: 'uncollected',
+  rated: 'rated',
+  unrated: 'unrated',
+  unreleased: 'unreleased',
+  noreleasedate: 'noreleasedate',
+  ended: 'ended',
+  airing: 'airing',
+  unwatchlisted: 'unwatchlisted',
+  listed: 'listed',
+  notes: 'notes',
+  nonotes: 'nonotes',
+} as const;
+
+export type ApiUsersWatchlistAllDefault200Item =
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      movie?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      type: 'movie';
+    }
+  | {
+      /** @nullable */
+      cleanup_reasons?:
+        | {
+            /** @nullable */
+            minutes?: number | null;
+            /** @nullable */
+            rating?: number | null;
+            /** @nullable */
+            seasons?: number | null;
+            /** @nullable */
+            source?: string | null;
+            /** @nullable */
+            status?: string | null;
+            type: string;
+            /** @nullable */
+            years?: number | null;
+          }[]
+        | null;
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'show';
+    };
+
+export type ApiUsersFavoritesMoviesDefaultParams = {
+  extended?: unknown;
+  /** @nullable */
+  sort_by?: string | null;
+  /** @nullable */
+  sort_how?: ApiUsersFavoritesMoviesDefaultSortHow;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiUsersFavoritesMoviesDefaultSortHow =
+  | (typeof ApiUsersFavoritesMoviesDefaultSortHow)[keyof typeof ApiUsersFavoritesMoviesDefaultSortHow]
+  | null;
+
+export const ApiUsersFavoritesMoviesDefaultSortHow = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFavoritesMoviesDefault200ItemMovieColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFavoritesMoviesDefault200ItemMovieIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiUsersFavoritesMoviesDefault200ItemMovieIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiUsersFavoritesMoviesDefault200ItemMovieIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersFavoritesMoviesDefault200ItemMovieImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFavoritesMoviesDefault200ItemMovieSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+export type ApiUsersFavoritesMoviesDefault200ItemMovie = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiUsersFavoritesMoviesDefault200ItemMovieColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiUsersFavoritesMoviesDefault200ItemMovieIds;
+  /** @nullable */
+  images?: ApiUsersFavoritesMoviesDefault200ItemMovieImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiUsersFavoritesMoviesDefault200ItemMovieSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+};
+
+export type ApiUsersFavoritesMoviesDefault200ItemType =
+  (typeof ApiUsersFavoritesMoviesDefault200ItemType)[keyof typeof ApiUsersFavoritesMoviesDefault200ItemType];
+
+export const ApiUsersFavoritesMoviesDefault200ItemType = {
+  movie: 'movie',
+} as const;
+
+export type ApiUsersFavoritesMoviesDefault200Item = {
+  id: string;
+  listed_at: string;
+  movie: ApiUsersFavoritesMoviesDefault200ItemMovie;
+  /** @nullable */
+  notes?: string | null;
+  rank: number;
+  type: ApiUsersFavoritesMoviesDefault200ItemType;
+};
+
+export type ApiUsersFavoritesShowsDefaultParams = {
+  extended?: unknown;
+  /** @nullable */
+  sort_by?: string | null;
+  /** @nullable */
+  sort_how?: ApiUsersFavoritesShowsDefaultSortHow;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiUsersFavoritesShowsDefaultSortHow =
+  | (typeof ApiUsersFavoritesShowsDefaultSortHow)[keyof typeof ApiUsersFavoritesShowsDefaultSortHow]
+  | null;
+
+export const ApiUsersFavoritesShowsDefaultSortHow = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFavoritesShowsDefault200ItemShowAirs = {
+  /** @nullable */
+  day?: string | null;
+  /** @nullable */
+  time?: string | null;
+  /** @nullable */
+  timezone?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFavoritesShowsDefault200ItemShowColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFavoritesShowsDefault200ItemShowIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiUsersFavoritesShowsDefault200ItemShowIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiUsersFavoritesShowsDefault200ItemShowIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersFavoritesShowsDefault200ItemShowImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiUsersFavoritesShowsDefault200ItemShowSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+export type ApiUsersFavoritesShowsDefault200ItemShow = {
+  /** @nullable */
+  aired_episodes?: number | null;
+  /** @nullable */
+  airs?: ApiUsersFavoritesShowsDefault200ItemShowAirs;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiUsersFavoritesShowsDefault200ItemShowColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  ending?: string | null;
+  /** @nullable */
+  first_aired?: string | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiUsersFavoritesShowsDefault200ItemShowIds;
+  /** @nullable */
+  images?: ApiUsersFavoritesShowsDefault200ItemShowImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  last_aired?: string | null;
+  /** @nullable */
+  network?: string | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiUsersFavoritesShowsDefault200ItemShowSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  total_runtime?: number | null;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+};
+
+export type ApiUsersFavoritesShowsDefault200ItemType =
+  (typeof ApiUsersFavoritesShowsDefault200ItemType)[keyof typeof ApiUsersFavoritesShowsDefault200ItemType];
+
+export const ApiUsersFavoritesShowsDefault200ItemType = {
+  show: 'show',
+} as const;
+
+export type ApiUsersFavoritesShowsDefault200Item = {
+  id: string;
+  listed_at: string;
+  /** @nullable */
+  notes?: string | null;
+  rank: number;
+  show: ApiUsersFavoritesShowsDefault200ItemShow;
+  type: ApiUsersFavoritesShowsDefault200ItemType;
+};
+
+export type ApiUsersFavoritesMediaDefaultParams = {
+  extended?: unknown;
+  /** @nullable */
+  sort_by?: string | null;
+  /** @nullable */
+  sort_how?: ApiUsersFavoritesMediaDefaultSortHow;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+export type ApiUsersFavoritesMediaDefaultSortHow =
+  | (typeof ApiUsersFavoritesMediaDefaultSortHow)[keyof typeof ApiUsersFavoritesMediaDefaultSortHow]
+  | null;
+
+export const ApiUsersFavoritesMediaDefaultSortHow = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export type ApiUsersFavoritesMediaDefault200Item =
+  | {
+      id: string;
+      listed_at: string;
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      show: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      };
+      type: 'show';
+    }
+  | {
+      id: string;
+      listed_at: string;
+      movie: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      };
+      /** @nullable */
+      notes?: string | null;
+      rank: number;
+      type: 'movie';
+    };
+
+export type ApiUsersWatchlistCommentsDefaultParams = {
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersWatchlistCommentsDefault200ItemGif = {
+  /** @nullable */
+  slug?: string | null;
+  url: string;
+} | null;
+
+export type ApiUsersWatchlistCommentsDefault200ItemUserIds = {
+  /** @nullable */
+  slug?: string | null;
+  trakt: number;
+};
+
+export type ApiUsersWatchlistCommentsDefault200ItemUserImagesAvatar = {
+  full: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersWatchlistCommentsDefault200ItemUserImages = {
+  avatar: ApiUsersWatchlistCommentsDefault200ItemUserImagesAvatar;
+} | null;
+
+export type ApiUsersWatchlistCommentsDefault200ItemUser = {
+  /** @nullable */
+  about?: string | null;
+  /** @nullable */
+  age?: number | null;
+  deleted: boolean;
+  /** @nullable */
+  director?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  ids: ApiUsersWatchlistCommentsDefault200ItemUserIds;
+  /** @nullable */
+  images?: ApiUsersWatchlistCommentsDefault200ItemUserImages;
+  /** @nullable */
+  joined_at?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  name?: string | null;
+  private: boolean;
+  username: string;
+  /** @nullable */
+  vip?: boolean | null;
+  /** @nullable */
+  vip_cover_image?: string | null;
+  /** @nullable */
+  vip_ep?: boolean | null;
+  /** @nullable */
+  vip_grace_ends_at?: string | null;
+  /** @nullable */
+  vip_og?: boolean | null;
+  /** @nullable */
+  vip_veteran_since?: string | null;
+  /** @nullable */
+  vip_veteran_tier?: number | null;
+  /** @nullable */
+  vip_veteran_title?: string | null;
+  /** @nullable */
+  vip_veteran_years?: number | null;
+  /** @nullable */
+  vip_years?: number | null;
+};
+
+export type ApiUsersWatchlistCommentsDefault200ItemUserStats = {
+  completed_count: number;
+  play_count: number;
+  /** @nullable */
+  rating?: number | null;
+};
+
+export type ApiUsersWatchlistCommentsDefault200Item = {
+  comment: string;
+  created_at: string;
+  /** @nullable */
+  gif?: ApiUsersWatchlistCommentsDefault200ItemGif;
+  id: string;
+  /** @nullable */
+  language?: string | null;
+  likes: number;
+  parent_id: number;
+  replies: number;
+  review: boolean;
+  spoiler: boolean;
+  updated_at: string;
+  user: ApiUsersWatchlistCommentsDefault200ItemUser;
+  /** @nullable */
+  user_rating?: number | null;
+  user_stats: ApiUsersWatchlistCommentsDefault200ItemUserStats;
+};
+
+export type ApiUsersFavoritesCommentsDefaultParams = {
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersFavoritesCommentsDefault200ItemGif = {
+  /** @nullable */
+  slug?: string | null;
+  url: string;
+} | null;
+
+export type ApiUsersFavoritesCommentsDefault200ItemUserIds = {
+  /** @nullable */
+  slug?: string | null;
+  trakt: number;
+};
+
+export type ApiUsersFavoritesCommentsDefault200ItemUserImagesAvatar = {
+  full: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersFavoritesCommentsDefault200ItemUserImages = {
+  avatar: ApiUsersFavoritesCommentsDefault200ItemUserImagesAvatar;
+} | null;
+
+export type ApiUsersFavoritesCommentsDefault200ItemUser = {
+  /** @nullable */
+  about?: string | null;
+  /** @nullable */
+  age?: number | null;
+  deleted: boolean;
+  /** @nullable */
+  director?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  ids: ApiUsersFavoritesCommentsDefault200ItemUserIds;
+  /** @nullable */
+  images?: ApiUsersFavoritesCommentsDefault200ItemUserImages;
+  /** @nullable */
+  joined_at?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  name?: string | null;
+  private: boolean;
+  username: string;
+  /** @nullable */
+  vip?: boolean | null;
+  /** @nullable */
+  vip_cover_image?: string | null;
+  /** @nullable */
+  vip_ep?: boolean | null;
+  /** @nullable */
+  vip_grace_ends_at?: string | null;
+  /** @nullable */
+  vip_og?: boolean | null;
+  /** @nullable */
+  vip_veteran_since?: string | null;
+  /** @nullable */
+  vip_veteran_tier?: number | null;
+  /** @nullable */
+  vip_veteran_title?: string | null;
+  /** @nullable */
+  vip_veteran_years?: number | null;
+  /** @nullable */
+  vip_years?: number | null;
+};
+
+export type ApiUsersFavoritesCommentsDefault200ItemUserStats = {
+  completed_count: number;
+  play_count: number;
+  /** @nullable */
+  rating?: number | null;
+};
+
+export type ApiUsersFavoritesCommentsDefault200Item = {
+  comment: string;
+  created_at: string;
+  /** @nullable */
+  gif?: ApiUsersFavoritesCommentsDefault200ItemGif;
+  id: string;
+  /** @nullable */
+  language?: string | null;
+  likes: number;
+  parent_id: number;
+  replies: number;
+  review: boolean;
+  spoiler: boolean;
+  updated_at: string;
+  user: ApiUsersFavoritesCommentsDefault200ItemUser;
+  /** @nullable */
+  user_rating?: number | null;
+  user_stats: ApiUsersFavoritesCommentsDefault200ItemUserStats;
+};
+
+export type ApiUsersListsListCommentsDefaultParams = {
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersListsListCommentsDefault200ItemGif = {
+  /** @nullable */
+  slug?: string | null;
+  url: string;
+} | null;
+
+export type ApiUsersListsListCommentsDefault200ItemUserIds = {
+  /** @nullable */
+  slug?: string | null;
+  trakt: number;
+};
+
+export type ApiUsersListsListCommentsDefault200ItemUserImagesAvatar = {
+  full: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiUsersListsListCommentsDefault200ItemUserImages = {
+  avatar: ApiUsersListsListCommentsDefault200ItemUserImagesAvatar;
+} | null;
+
+export type ApiUsersListsListCommentsDefault200ItemUser = {
+  /** @nullable */
+  about?: string | null;
+  /** @nullable */
+  age?: number | null;
+  deleted: boolean;
+  /** @nullable */
+  director?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  ids: ApiUsersListsListCommentsDefault200ItemUserIds;
+  /** @nullable */
+  images?: ApiUsersListsListCommentsDefault200ItemUserImages;
+  /** @nullable */
+  joined_at?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  name?: string | null;
+  private: boolean;
+  username: string;
+  /** @nullable */
+  vip?: boolean | null;
+  /** @nullable */
+  vip_cover_image?: string | null;
+  /** @nullable */
+  vip_ep?: boolean | null;
+  /** @nullable */
+  vip_grace_ends_at?: string | null;
+  /** @nullable */
+  vip_og?: boolean | null;
+  /** @nullable */
+  vip_veteran_since?: string | null;
+  /** @nullable */
+  vip_veteran_tier?: number | null;
+  /** @nullable */
+  vip_veteran_title?: string | null;
+  /** @nullable */
+  vip_veteran_years?: number | null;
+  /** @nullable */
+  vip_years?: number | null;
+};
+
+export type ApiUsersListsListCommentsDefault200ItemUserStats = {
+  completed_count: number;
+  play_count: number;
+  /** @nullable */
+  rating?: number | null;
+};
+
+export type ApiUsersListsListCommentsDefault200Item = {
+  comment: string;
+  created_at: string;
+  /** @nullable */
+  gif?: ApiUsersListsListCommentsDefault200ItemGif;
+  id: string;
+  /** @nullable */
+  language?: string | null;
+  likes: number;
+  parent_id: number;
+  replies: number;
+  review: boolean;
+  spoiler: boolean;
+  updated_at: string;
+  user: ApiUsersListsListCommentsDefault200ItemUser;
+  /** @nullable */
+  user_rating?: number | null;
+  user_stats: ApiUsersListsListCommentsDefault200ItemUserStats;
+};
+
+export type ApiListsCommentsDefaultParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  limit?: number | string | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiListsCommentsDefault200ItemGif = {
+  /** @nullable */
+  slug?: string | null;
+  url: string;
+} | null;
+
+export type ApiListsCommentsDefault200ItemUserIds = {
+  /** @nullable */
+  slug?: string | null;
+  trakt: number;
+};
+
+export type ApiListsCommentsDefault200ItemUserImagesAvatar = {
+  full: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiListsCommentsDefault200ItemUserImages = {
+  avatar: ApiListsCommentsDefault200ItemUserImagesAvatar;
+} | null;
+
+export type ApiListsCommentsDefault200ItemUser = {
+  /** @nullable */
+  about?: string | null;
+  /** @nullable */
+  age?: number | null;
+  deleted: boolean;
+  /** @nullable */
+  director?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  ids: ApiListsCommentsDefault200ItemUserIds;
+  /** @nullable */
+  images?: ApiListsCommentsDefault200ItemUserImages;
+  /** @nullable */
+  joined_at?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  name?: string | null;
+  private: boolean;
+  username: string;
+  /** @nullable */
+  vip?: boolean | null;
+  /** @nullable */
+  vip_cover_image?: string | null;
+  /** @nullable */
+  vip_ep?: boolean | null;
+  /** @nullable */
+  vip_grace_ends_at?: string | null;
+  /** @nullable */
+  vip_og?: boolean | null;
+  /** @nullable */
+  vip_veteran_since?: string | null;
+  /** @nullable */
+  vip_veteran_tier?: number | null;
+  /** @nullable */
+  vip_veteran_title?: string | null;
+  /** @nullable */
+  vip_veteran_years?: number | null;
+  /** @nullable */
+  vip_years?: number | null;
+};
+
+export type ApiListsCommentsDefault200ItemUserStats = {
+  completed_count: number;
+  play_count: number;
+  /** @nullable */
+  rating?: number | null;
+};
+
+export type ApiListsCommentsDefault200Item = {
+  comment: string;
+  created_at: string;
+  /** @nullable */
+  gif?: ApiListsCommentsDefault200ItemGif;
+  id: string;
+  /** @nullable */
+  language?: string | null;
+  likes: number;
+  parent_id: number;
+  replies: number;
+  review: boolean;
+  spoiler: boolean;
+  updated_at: string;
+  user: ApiListsCommentsDefault200ItemUser;
+  /** @nullable */
+  user_rating?: number | null;
+  user_stats: ApiListsCommentsDefault200ItemUserStats;
+};
+
+export type ApiMoviesCommentsDefaultParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  limit?: number | string | null;
+  /** @nullable */
+  language?: string | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiMoviesCommentsDefault200ItemGif = {
+  /** @nullable */
+  slug?: string | null;
+  url: string;
+} | null;
+
+export type ApiMoviesCommentsDefault200ItemUserIds = {
+  /** @nullable */
+  slug?: string | null;
+  trakt: number;
+};
+
+export type ApiMoviesCommentsDefault200ItemUserImagesAvatar = {
+  full: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiMoviesCommentsDefault200ItemUserImages = {
+  avatar: ApiMoviesCommentsDefault200ItemUserImagesAvatar;
+} | null;
+
+export type ApiMoviesCommentsDefault200ItemUser = {
+  /** @nullable */
+  about?: string | null;
+  /** @nullable */
+  age?: number | null;
+  deleted: boolean;
+  /** @nullable */
+  director?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  ids: ApiMoviesCommentsDefault200ItemUserIds;
+  /** @nullable */
+  images?: ApiMoviesCommentsDefault200ItemUserImages;
+  /** @nullable */
+  joined_at?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  name?: string | null;
+  private: boolean;
+  username: string;
+  /** @nullable */
+  vip?: boolean | null;
+  /** @nullable */
+  vip_cover_image?: string | null;
+  /** @nullable */
+  vip_ep?: boolean | null;
+  /** @nullable */
+  vip_grace_ends_at?: string | null;
+  /** @nullable */
+  vip_og?: boolean | null;
+  /** @nullable */
+  vip_veteran_since?: string | null;
+  /** @nullable */
+  vip_veteran_tier?: number | null;
+  /** @nullable */
+  vip_veteran_title?: string | null;
+  /** @nullable */
+  vip_veteran_years?: number | null;
+  /** @nullable */
+  vip_years?: number | null;
+};
+
+export type ApiMoviesCommentsDefault200ItemUserStats = {
+  completed_count: number;
+  play_count: number;
+  /** @nullable */
+  rating?: number | null;
+};
+
+export type ApiMoviesCommentsDefault200Item = {
+  comment: string;
+  created_at: string;
+  /** @nullable */
+  gif?: ApiMoviesCommentsDefault200ItemGif;
+  id: string;
+  /** @nullable */
+  language?: string | null;
+  likes: number;
+  parent_id: number;
+  replies: number;
+  review: boolean;
+  spoiler: boolean;
+  updated_at: string;
+  user: ApiMoviesCommentsDefault200ItemUser;
+  /** @nullable */
+  user_rating?: number | null;
+  user_stats: ApiMoviesCommentsDefault200ItemUserStats;
+};
+
+export type ApiShowsCommentsDefaultParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  limit?: number | string | null;
+  /** @nullable */
+  language?: string | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsCommentsDefault200ItemGif = {
+  /** @nullable */
+  slug?: string | null;
+  url: string;
+} | null;
+
+export type ApiShowsCommentsDefault200ItemUserIds = {
+  /** @nullable */
+  slug?: string | null;
+  trakt: number;
+};
+
+export type ApiShowsCommentsDefault200ItemUserImagesAvatar = {
+  full: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsCommentsDefault200ItemUserImages = {
+  avatar: ApiShowsCommentsDefault200ItemUserImagesAvatar;
+} | null;
+
+export type ApiShowsCommentsDefault200ItemUser = {
+  /** @nullable */
+  about?: string | null;
+  /** @nullable */
+  age?: number | null;
+  deleted: boolean;
+  /** @nullable */
+  director?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  ids: ApiShowsCommentsDefault200ItemUserIds;
+  /** @nullable */
+  images?: ApiShowsCommentsDefault200ItemUserImages;
+  /** @nullable */
+  joined_at?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  name?: string | null;
+  private: boolean;
+  username: string;
+  /** @nullable */
+  vip?: boolean | null;
+  /** @nullable */
+  vip_cover_image?: string | null;
+  /** @nullable */
+  vip_ep?: boolean | null;
+  /** @nullable */
+  vip_grace_ends_at?: string | null;
+  /** @nullable */
+  vip_og?: boolean | null;
+  /** @nullable */
+  vip_veteran_since?: string | null;
+  /** @nullable */
+  vip_veteran_tier?: number | null;
+  /** @nullable */
+  vip_veteran_title?: string | null;
+  /** @nullable */
+  vip_veteran_years?: number | null;
+  /** @nullable */
+  vip_years?: number | null;
+};
+
+export type ApiShowsCommentsDefault200ItemUserStats = {
+  completed_count: number;
+  play_count: number;
+  /** @nullable */
+  rating?: number | null;
+};
+
+export type ApiShowsCommentsDefault200Item = {
+  comment: string;
+  created_at: string;
+  /** @nullable */
+  gif?: ApiShowsCommentsDefault200ItemGif;
+  id: string;
+  /** @nullable */
+  language?: string | null;
+  likes: number;
+  parent_id: number;
+  replies: number;
+  review: boolean;
+  spoiler: boolean;
+  updated_at: string;
+  user: ApiShowsCommentsDefault200ItemUser;
+  /** @nullable */
+  user_rating?: number | null;
+  user_stats: ApiShowsCommentsDefault200ItemUserStats;
+};
+
+export type ApiShowsSeasonCommentsDefaultParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  limit?: number | string | null;
+  /** @nullable */
+  language?: string | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsSeasonCommentsDefault200ItemGif = {
+  /** @nullable */
+  slug?: string | null;
+  url: string;
+} | null;
+
+export type ApiShowsSeasonCommentsDefault200ItemUserIds = {
+  /** @nullable */
+  slug?: string | null;
+  trakt: number;
+};
+
+export type ApiShowsSeasonCommentsDefault200ItemUserImagesAvatar = {
+  full: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsSeasonCommentsDefault200ItemUserImages = {
+  avatar: ApiShowsSeasonCommentsDefault200ItemUserImagesAvatar;
+} | null;
+
+export type ApiShowsSeasonCommentsDefault200ItemUser = {
+  /** @nullable */
+  about?: string | null;
+  /** @nullable */
+  age?: number | null;
+  deleted: boolean;
+  /** @nullable */
+  director?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  ids: ApiShowsSeasonCommentsDefault200ItemUserIds;
+  /** @nullable */
+  images?: ApiShowsSeasonCommentsDefault200ItemUserImages;
+  /** @nullable */
+  joined_at?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  name?: string | null;
+  private: boolean;
+  username: string;
+  /** @nullable */
+  vip?: boolean | null;
+  /** @nullable */
+  vip_cover_image?: string | null;
+  /** @nullable */
+  vip_ep?: boolean | null;
+  /** @nullable */
+  vip_grace_ends_at?: string | null;
+  /** @nullable */
+  vip_og?: boolean | null;
+  /** @nullable */
+  vip_veteran_since?: string | null;
+  /** @nullable */
+  vip_veteran_tier?: number | null;
+  /** @nullable */
+  vip_veteran_title?: string | null;
+  /** @nullable */
+  vip_veteran_years?: number | null;
+  /** @nullable */
+  vip_years?: number | null;
+};
+
+export type ApiShowsSeasonCommentsDefault200ItemUserStats = {
+  completed_count: number;
+  play_count: number;
+  /** @nullable */
+  rating?: number | null;
+};
+
+export type ApiShowsSeasonCommentsDefault200Item = {
+  comment: string;
+  created_at: string;
+  /** @nullable */
+  gif?: ApiShowsSeasonCommentsDefault200ItemGif;
+  id: string;
+  /** @nullable */
+  language?: string | null;
+  likes: number;
+  parent_id: number;
+  replies: number;
+  review: boolean;
+  spoiler: boolean;
+  updated_at: string;
+  user: ApiShowsSeasonCommentsDefault200ItemUser;
+  /** @nullable */
+  user_rating?: number | null;
+  user_stats: ApiShowsSeasonCommentsDefault200ItemUserStats;
+};
+
+export type ApiShowsEpisodeCommentsDefaultParams = {
+  extended?: unknown;
+  /** @nullable */
+  page?: number | null;
+  limit?: number | string | null;
+  /** @nullable */
+  language?: string | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsEpisodeCommentsDefault200ItemGif = {
+  /** @nullable */
+  slug?: string | null;
+  url: string;
+} | null;
+
+export type ApiShowsEpisodeCommentsDefault200ItemUserIds = {
+  /** @nullable */
+  slug?: string | null;
+  trakt: number;
+};
+
+export type ApiShowsEpisodeCommentsDefault200ItemUserImagesAvatar = {
+  full: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsEpisodeCommentsDefault200ItemUserImages = {
+  avatar: ApiShowsEpisodeCommentsDefault200ItemUserImagesAvatar;
+} | null;
+
+export type ApiShowsEpisodeCommentsDefault200ItemUser = {
+  /** @nullable */
+  about?: string | null;
+  /** @nullable */
+  age?: number | null;
+  deleted: boolean;
+  /** @nullable */
+  director?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  ids: ApiShowsEpisodeCommentsDefault200ItemUserIds;
+  /** @nullable */
+  images?: ApiShowsEpisodeCommentsDefault200ItemUserImages;
+  /** @nullable */
+  joined_at?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  name?: string | null;
+  private: boolean;
+  username: string;
+  /** @nullable */
+  vip?: boolean | null;
+  /** @nullable */
+  vip_cover_image?: string | null;
+  /** @nullable */
+  vip_ep?: boolean | null;
+  /** @nullable */
+  vip_grace_ends_at?: string | null;
+  /** @nullable */
+  vip_og?: boolean | null;
+  /** @nullable */
+  vip_veteran_since?: string | null;
+  /** @nullable */
+  vip_veteran_tier?: number | null;
+  /** @nullable */
+  vip_veteran_title?: string | null;
+  /** @nullable */
+  vip_veteran_years?: number | null;
+  /** @nullable */
+  vip_years?: number | null;
+};
+
+export type ApiShowsEpisodeCommentsDefault200ItemUserStats = {
+  completed_count: number;
+  play_count: number;
+  /** @nullable */
+  rating?: number | null;
+};
+
+export type ApiShowsEpisodeCommentsDefault200Item = {
+  comment: string;
+  created_at: string;
+  /** @nullable */
+  gif?: ApiShowsEpisodeCommentsDefault200ItemGif;
+  id: string;
+  /** @nullable */
+  language?: string | null;
+  likes: number;
+  parent_id: number;
+  replies: number;
+  review: boolean;
+  spoiler: boolean;
+  updated_at: string;
+  user: ApiShowsEpisodeCommentsDefault200ItemUser;
+  /** @nullable */
+  user_rating?: number | null;
+  user_stats: ApiShowsEpisodeCommentsDefault200ItemUserStats;
 };
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
@@ -68422,6 +75422,104 @@ const apiPeopleAwards =
     });
   };
 
+export type apiPeopleUnfollowResponse204 = {
+  data: unknown;
+  status: 204;
+};
+
+export type apiPeopleUnfollowResponse401 = {
+  data: unknown;
+  status: 401;
+};
+
+export type apiPeopleUnfollowResponse404 = {
+  data: ApiPeopleUnfollow404;
+  status: 404;
+};
+
+export type apiPeopleUnfollowResponseSuccess = apiPeopleUnfollowResponse204 & {
+  headers: Headers;
+};
+export type apiPeopleUnfollowResponseError = (apiPeopleUnfollowResponse401 | apiPeopleUnfollowResponse404) & {
+  headers: Headers;
+};
+
+const getApiPeopleUnfollowUrl = (id: string) => {
+  return `/people/${encodeURIComponent(String(id))}/follow`;
+};
+
+const apiPeopleUnfollow =
+  (send: $Send) =>
+  async (id: string, options?: RequestInit): Promise<apiPeopleUnfollowResponseSuccess> => {
+    return send<apiPeopleUnfollowResponseSuccess>(getApiPeopleUnfollowUrl(id), {
+      ...options,
+      method: 'DELETE',
+    });
+  };
+
+export type apiPeopleFollowResponse200 = {
+  data: ApiPeopleFollow200;
+  status: 200;
+};
+
+export type apiPeopleFollowResponse201 = {
+  data: ApiPeopleFollow201;
+  status: 201;
+};
+
+export type apiPeopleFollowResponse401 = {
+  data: unknown;
+  status: 401;
+};
+
+export type apiPeopleFollowResponse403 = {
+  data: ApiPeopleFollow403;
+  status: 403;
+};
+
+export type apiPeopleFollowResponse404 = {
+  data: ApiPeopleFollow404;
+  status: 404;
+};
+
+export type apiPeopleFollowResponse409 = {
+  data: ApiPeopleFollow409;
+  status: 409;
+};
+
+export type apiPeopleFollowResponse420 = {
+  data: ApiPeopleFollow420;
+  status: 420;
+};
+
+export type apiPeopleFollowResponseSuccess = (apiPeopleFollowResponse200 | apiPeopleFollowResponse201) & {
+  headers: Headers;
+};
+export type apiPeopleFollowResponseError = (
+  | apiPeopleFollowResponse401
+  | apiPeopleFollowResponse403
+  | apiPeopleFollowResponse404
+  | apiPeopleFollowResponse409
+  | apiPeopleFollowResponse420
+) & {
+  headers: Headers;
+};
+
+const getApiPeopleFollowUrl = (id: string) => {
+  return `/people/${encodeURIComponent(String(id))}/follow`;
+};
+
+const apiPeopleFollow =
+  (send: $Send) =>
+  async (id: string, apiPeopleFollowBody?: unknown, options?: RequestInit): Promise<apiPeopleFollowResponseSuccess> => {
+    return send<apiPeopleFollowResponseSuccess>(getApiPeopleFollowUrl(id), {
+      ...options,
+      method: 'POST',
+      headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+      body: JSON.stringify(apiPeopleFollowBody),
+    });
+  };
+
 export type apiPeopleListsResponse200 = {
   data: ApiPeopleLists200Item[];
   status: 200;
@@ -68731,6 +75829,134 @@ const apiRecommendationsMoviesHide =
     });
   };
 
+export type apiRecommendationsPeopleRecommendResponse200 = {
+  data: ApiRecommendationsPeopleRecommend200;
+  status: 200;
+};
+
+export type apiRecommendationsPeopleRecommendResponse401 = {
+  data: unknown;
+  status: 401;
+};
+
+export type apiRecommendationsPeopleRecommendResponse403 = {
+  data: ApiRecommendationsPeopleRecommend403;
+  status: 403;
+};
+
+export type apiRecommendationsPeopleRecommendResponseSuccess = apiRecommendationsPeopleRecommendResponse200 & {
+  headers: Headers;
+};
+export type apiRecommendationsPeopleRecommendResponseError = (
+  | apiRecommendationsPeopleRecommendResponse401
+  | apiRecommendationsPeopleRecommendResponse403
+) & {
+  headers: Headers;
+};
+
+const getApiRecommendationsPeopleRecommendUrl = () => {
+  return `/recommendations/people/`;
+};
+
+const apiRecommendationsPeopleRecommend =
+  (send: $Send) =>
+  async (options?: RequestInit): Promise<apiRecommendationsPeopleRecommendResponseSuccess> => {
+    return send<apiRecommendationsPeopleRecommendResponseSuccess>(getApiRecommendationsPeopleRecommendUrl(), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiRecommendationsPeopleUnhideResponse204 = {
+  data: unknown;
+  status: 204;
+};
+
+export type apiRecommendationsPeopleUnhideResponse401 = {
+  data: unknown;
+  status: 401;
+};
+
+export type apiRecommendationsPeopleUnhideResponse403 = {
+  data: ApiRecommendationsPeopleUnhide403;
+  status: 403;
+};
+
+export type apiRecommendationsPeopleUnhideResponse404 = {
+  data: ApiRecommendationsPeopleUnhide404;
+  status: 404;
+};
+
+export type apiRecommendationsPeopleUnhideResponseSuccess = apiRecommendationsPeopleUnhideResponse204 & {
+  headers: Headers;
+};
+export type apiRecommendationsPeopleUnhideResponseError = (
+  | apiRecommendationsPeopleUnhideResponse401
+  | apiRecommendationsPeopleUnhideResponse403
+  | apiRecommendationsPeopleUnhideResponse404
+) & {
+  headers: Headers;
+};
+
+const getApiRecommendationsPeopleUnhideUrl = (id: string) => {
+  return `/recommendations/people/${encodeURIComponent(String(id))}/hide`;
+};
+
+const apiRecommendationsPeopleUnhide =
+  (send: $Send) =>
+  async (id: string, options?: RequestInit): Promise<apiRecommendationsPeopleUnhideResponseSuccess> => {
+    return send<apiRecommendationsPeopleUnhideResponseSuccess>(getApiRecommendationsPeopleUnhideUrl(id), {
+      ...options,
+      method: 'DELETE',
+    });
+  };
+
+export type apiRecommendationsPeopleHideResponse204 = {
+  data: unknown;
+  status: 204;
+};
+
+export type apiRecommendationsPeopleHideResponse401 = {
+  data: unknown;
+  status: 401;
+};
+
+export type apiRecommendationsPeopleHideResponse403 = {
+  data: ApiRecommendationsPeopleHide403;
+  status: 403;
+};
+
+export type apiRecommendationsPeopleHideResponse404 = {
+  data: ApiRecommendationsPeopleHide404;
+  status: 404;
+};
+
+export type apiRecommendationsPeopleHideResponseSuccess = apiRecommendationsPeopleHideResponse204 & {
+  headers: Headers;
+};
+export type apiRecommendationsPeopleHideResponseError = (
+  | apiRecommendationsPeopleHideResponse401
+  | apiRecommendationsPeopleHideResponse403
+  | apiRecommendationsPeopleHideResponse404
+) & {
+  headers: Headers;
+};
+
+const getApiRecommendationsPeopleHideUrl = (id: string) => {
+  return `/recommendations/people/${encodeURIComponent(String(id))}/hide`;
+};
+
+const apiRecommendationsPeopleHide =
+  (send: $Send) =>
+  async (id: string, apiRecommendationsPeopleHideBody?: unknown, options?: RequestInit): Promise<apiRecommendationsPeopleHideResponseSuccess> => {
+    return send<apiRecommendationsPeopleHideResponseSuccess>(getApiRecommendationsPeopleHideUrl(id), {
+      ...options,
+      method: 'POST',
+      headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+      body: JSON.stringify(apiRecommendationsPeopleHideBody),
+    });
+  };
+
 export type apiRecommendationsShowsRecommendResponse200 = {
   data: ApiRecommendationsShowsRecommend200Item[];
   status: 200;
@@ -68900,7 +76126,335 @@ export type apiSearchQueryResponseSuccess = apiSearchQueryResponse200 & {
   headers: Headers;
 };
 
-const getApiSearchQueryUrl = (type: 'movie' | 'show' | 'episode' | 'person' | 'list', params?: ApiSearchQueryParams) => {
+const getApiSearchQueryUrl = (
+  type:
+    | 'movie'
+    | 'movie,show'
+    | 'movie,show,episode'
+    | 'movie,show,episode,person'
+    | 'movie,show,episode,person,list'
+    | 'movie,show,episode,list'
+    | 'movie,show,episode,list,person'
+    | 'movie,show,person'
+    | 'movie,show,person,episode'
+    | 'movie,show,person,episode,list'
+    | 'movie,show,person,list'
+    | 'movie,show,person,list,episode'
+    | 'movie,show,list'
+    | 'movie,show,list,episode'
+    | 'movie,show,list,episode,person'
+    | 'movie,show,list,person'
+    | 'movie,show,list,person,episode'
+    | 'movie,episode'
+    | 'movie,episode,show'
+    | 'movie,episode,show,person'
+    | 'movie,episode,show,person,list'
+    | 'movie,episode,show,list'
+    | 'movie,episode,show,list,person'
+    | 'movie,episode,person'
+    | 'movie,episode,person,show'
+    | 'movie,episode,person,show,list'
+    | 'movie,episode,person,list'
+    | 'movie,episode,person,list,show'
+    | 'movie,episode,list'
+    | 'movie,episode,list,show'
+    | 'movie,episode,list,show,person'
+    | 'movie,episode,list,person'
+    | 'movie,episode,list,person,show'
+    | 'movie,person'
+    | 'movie,person,show'
+    | 'movie,person,show,episode'
+    | 'movie,person,show,episode,list'
+    | 'movie,person,show,list'
+    | 'movie,person,show,list,episode'
+    | 'movie,person,episode'
+    | 'movie,person,episode,show'
+    | 'movie,person,episode,show,list'
+    | 'movie,person,episode,list'
+    | 'movie,person,episode,list,show'
+    | 'movie,person,list'
+    | 'movie,person,list,show'
+    | 'movie,person,list,show,episode'
+    | 'movie,person,list,episode'
+    | 'movie,person,list,episode,show'
+    | 'movie,list'
+    | 'movie,list,show'
+    | 'movie,list,show,episode'
+    | 'movie,list,show,episode,person'
+    | 'movie,list,show,person'
+    | 'movie,list,show,person,episode'
+    | 'movie,list,episode'
+    | 'movie,list,episode,show'
+    | 'movie,list,episode,show,person'
+    | 'movie,list,episode,person'
+    | 'movie,list,episode,person,show'
+    | 'movie,list,person'
+    | 'movie,list,person,show'
+    | 'movie,list,person,show,episode'
+    | 'movie,list,person,episode'
+    | 'movie,list,person,episode,show'
+    | 'show'
+    | 'show,movie'
+    | 'show,movie,episode'
+    | 'show,movie,episode,person'
+    | 'show,movie,episode,person,list'
+    | 'show,movie,episode,list'
+    | 'show,movie,episode,list,person'
+    | 'show,movie,person'
+    | 'show,movie,person,episode'
+    | 'show,movie,person,episode,list'
+    | 'show,movie,person,list'
+    | 'show,movie,person,list,episode'
+    | 'show,movie,list'
+    | 'show,movie,list,episode'
+    | 'show,movie,list,episode,person'
+    | 'show,movie,list,person'
+    | 'show,movie,list,person,episode'
+    | 'show,episode'
+    | 'show,episode,movie'
+    | 'show,episode,movie,person'
+    | 'show,episode,movie,person,list'
+    | 'show,episode,movie,list'
+    | 'show,episode,movie,list,person'
+    | 'show,episode,person'
+    | 'show,episode,person,movie'
+    | 'show,episode,person,movie,list'
+    | 'show,episode,person,list'
+    | 'show,episode,person,list,movie'
+    | 'show,episode,list'
+    | 'show,episode,list,movie'
+    | 'show,episode,list,movie,person'
+    | 'show,episode,list,person'
+    | 'show,episode,list,person,movie'
+    | 'show,person'
+    | 'show,person,movie'
+    | 'show,person,movie,episode'
+    | 'show,person,movie,episode,list'
+    | 'show,person,movie,list'
+    | 'show,person,movie,list,episode'
+    | 'show,person,episode'
+    | 'show,person,episode,movie'
+    | 'show,person,episode,movie,list'
+    | 'show,person,episode,list'
+    | 'show,person,episode,list,movie'
+    | 'show,person,list'
+    | 'show,person,list,movie'
+    | 'show,person,list,movie,episode'
+    | 'show,person,list,episode'
+    | 'show,person,list,episode,movie'
+    | 'show,list'
+    | 'show,list,movie'
+    | 'show,list,movie,episode'
+    | 'show,list,movie,episode,person'
+    | 'show,list,movie,person'
+    | 'show,list,movie,person,episode'
+    | 'show,list,episode'
+    | 'show,list,episode,movie'
+    | 'show,list,episode,movie,person'
+    | 'show,list,episode,person'
+    | 'show,list,episode,person,movie'
+    | 'show,list,person'
+    | 'show,list,person,movie'
+    | 'show,list,person,movie,episode'
+    | 'show,list,person,episode'
+    | 'show,list,person,episode,movie'
+    | 'episode'
+    | 'episode,movie'
+    | 'episode,movie,show'
+    | 'episode,movie,show,person'
+    | 'episode,movie,show,person,list'
+    | 'episode,movie,show,list'
+    | 'episode,movie,show,list,person'
+    | 'episode,movie,person'
+    | 'episode,movie,person,show'
+    | 'episode,movie,person,show,list'
+    | 'episode,movie,person,list'
+    | 'episode,movie,person,list,show'
+    | 'episode,movie,list'
+    | 'episode,movie,list,show'
+    | 'episode,movie,list,show,person'
+    | 'episode,movie,list,person'
+    | 'episode,movie,list,person,show'
+    | 'episode,show'
+    | 'episode,show,movie'
+    | 'episode,show,movie,person'
+    | 'episode,show,movie,person,list'
+    | 'episode,show,movie,list'
+    | 'episode,show,movie,list,person'
+    | 'episode,show,person'
+    | 'episode,show,person,movie'
+    | 'episode,show,person,movie,list'
+    | 'episode,show,person,list'
+    | 'episode,show,person,list,movie'
+    | 'episode,show,list'
+    | 'episode,show,list,movie'
+    | 'episode,show,list,movie,person'
+    | 'episode,show,list,person'
+    | 'episode,show,list,person,movie'
+    | 'episode,person'
+    | 'episode,person,movie'
+    | 'episode,person,movie,show'
+    | 'episode,person,movie,show,list'
+    | 'episode,person,movie,list'
+    | 'episode,person,movie,list,show'
+    | 'episode,person,show'
+    | 'episode,person,show,movie'
+    | 'episode,person,show,movie,list'
+    | 'episode,person,show,list'
+    | 'episode,person,show,list,movie'
+    | 'episode,person,list'
+    | 'episode,person,list,movie'
+    | 'episode,person,list,movie,show'
+    | 'episode,person,list,show'
+    | 'episode,person,list,show,movie'
+    | 'episode,list'
+    | 'episode,list,movie'
+    | 'episode,list,movie,show'
+    | 'episode,list,movie,show,person'
+    | 'episode,list,movie,person'
+    | 'episode,list,movie,person,show'
+    | 'episode,list,show'
+    | 'episode,list,show,movie'
+    | 'episode,list,show,movie,person'
+    | 'episode,list,show,person'
+    | 'episode,list,show,person,movie'
+    | 'episode,list,person'
+    | 'episode,list,person,movie'
+    | 'episode,list,person,movie,show'
+    | 'episode,list,person,show'
+    | 'episode,list,person,show,movie'
+    | 'person'
+    | 'person,movie'
+    | 'person,movie,show'
+    | 'person,movie,show,episode'
+    | 'person,movie,show,episode,list'
+    | 'person,movie,show,list'
+    | 'person,movie,show,list,episode'
+    | 'person,movie,episode'
+    | 'person,movie,episode,show'
+    | 'person,movie,episode,show,list'
+    | 'person,movie,episode,list'
+    | 'person,movie,episode,list,show'
+    | 'person,movie,list'
+    | 'person,movie,list,show'
+    | 'person,movie,list,show,episode'
+    | 'person,movie,list,episode'
+    | 'person,movie,list,episode,show'
+    | 'person,show'
+    | 'person,show,movie'
+    | 'person,show,movie,episode'
+    | 'person,show,movie,episode,list'
+    | 'person,show,movie,list'
+    | 'person,show,movie,list,episode'
+    | 'person,show,episode'
+    | 'person,show,episode,movie'
+    | 'person,show,episode,movie,list'
+    | 'person,show,episode,list'
+    | 'person,show,episode,list,movie'
+    | 'person,show,list'
+    | 'person,show,list,movie'
+    | 'person,show,list,movie,episode'
+    | 'person,show,list,episode'
+    | 'person,show,list,episode,movie'
+    | 'person,episode'
+    | 'person,episode,movie'
+    | 'person,episode,movie,show'
+    | 'person,episode,movie,show,list'
+    | 'person,episode,movie,list'
+    | 'person,episode,movie,list,show'
+    | 'person,episode,show'
+    | 'person,episode,show,movie'
+    | 'person,episode,show,movie,list'
+    | 'person,episode,show,list'
+    | 'person,episode,show,list,movie'
+    | 'person,episode,list'
+    | 'person,episode,list,movie'
+    | 'person,episode,list,movie,show'
+    | 'person,episode,list,show'
+    | 'person,episode,list,show,movie'
+    | 'person,list'
+    | 'person,list,movie'
+    | 'person,list,movie,show'
+    | 'person,list,movie,show,episode'
+    | 'person,list,movie,episode'
+    | 'person,list,movie,episode,show'
+    | 'person,list,show'
+    | 'person,list,show,movie'
+    | 'person,list,show,movie,episode'
+    | 'person,list,show,episode'
+    | 'person,list,show,episode,movie'
+    | 'person,list,episode'
+    | 'person,list,episode,movie'
+    | 'person,list,episode,movie,show'
+    | 'person,list,episode,show'
+    | 'person,list,episode,show,movie'
+    | 'list'
+    | 'list,movie'
+    | 'list,movie,show'
+    | 'list,movie,show,episode'
+    | 'list,movie,show,episode,person'
+    | 'list,movie,show,person'
+    | 'list,movie,show,person,episode'
+    | 'list,movie,episode'
+    | 'list,movie,episode,show'
+    | 'list,movie,episode,show,person'
+    | 'list,movie,episode,person'
+    | 'list,movie,episode,person,show'
+    | 'list,movie,person'
+    | 'list,movie,person,show'
+    | 'list,movie,person,show,episode'
+    | 'list,movie,person,episode'
+    | 'list,movie,person,episode,show'
+    | 'list,show'
+    | 'list,show,movie'
+    | 'list,show,movie,episode'
+    | 'list,show,movie,episode,person'
+    | 'list,show,movie,person'
+    | 'list,show,movie,person,episode'
+    | 'list,show,episode'
+    | 'list,show,episode,movie'
+    | 'list,show,episode,movie,person'
+    | 'list,show,episode,person'
+    | 'list,show,episode,person,movie'
+    | 'list,show,person'
+    | 'list,show,person,movie'
+    | 'list,show,person,movie,episode'
+    | 'list,show,person,episode'
+    | 'list,show,person,episode,movie'
+    | 'list,episode'
+    | 'list,episode,movie'
+    | 'list,episode,movie,show'
+    | 'list,episode,movie,show,person'
+    | 'list,episode,movie,person'
+    | 'list,episode,movie,person,show'
+    | 'list,episode,show'
+    | 'list,episode,show,movie'
+    | 'list,episode,show,movie,person'
+    | 'list,episode,show,person'
+    | 'list,episode,show,person,movie'
+    | 'list,episode,person'
+    | 'list,episode,person,movie'
+    | 'list,episode,person,movie,show'
+    | 'list,episode,person,show'
+    | 'list,episode,person,show,movie'
+    | 'list,person'
+    | 'list,person,movie'
+    | 'list,person,movie,show'
+    | 'list,person,movie,show,episode'
+    | 'list,person,movie,episode'
+    | 'list,person,movie,episode,show'
+    | 'list,person,show'
+    | 'list,person,show,movie'
+    | 'list,person,show,movie,episode'
+    | 'list,person,show,episode'
+    | 'list,person,show,episode,movie'
+    | 'list,person,episode'
+    | 'list,person,episode,movie'
+    | 'list,person,episode,movie,show'
+    | 'list,person,episode,show'
+    | 'list,person,episode,show,movie',
+  params?: ApiSearchQueryParams,
+) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -68919,7 +76473,332 @@ const getApiSearchQueryUrl = (type: 'movie' | 'show' | 'episode' | 'person' | 'l
 const apiSearchQuery =
   (send: $Send) =>
   async (
-    type: 'movie' | 'show' | 'episode' | 'person' | 'list',
+    type:
+      | 'movie'
+      | 'movie,show'
+      | 'movie,show,episode'
+      | 'movie,show,episode,person'
+      | 'movie,show,episode,person,list'
+      | 'movie,show,episode,list'
+      | 'movie,show,episode,list,person'
+      | 'movie,show,person'
+      | 'movie,show,person,episode'
+      | 'movie,show,person,episode,list'
+      | 'movie,show,person,list'
+      | 'movie,show,person,list,episode'
+      | 'movie,show,list'
+      | 'movie,show,list,episode'
+      | 'movie,show,list,episode,person'
+      | 'movie,show,list,person'
+      | 'movie,show,list,person,episode'
+      | 'movie,episode'
+      | 'movie,episode,show'
+      | 'movie,episode,show,person'
+      | 'movie,episode,show,person,list'
+      | 'movie,episode,show,list'
+      | 'movie,episode,show,list,person'
+      | 'movie,episode,person'
+      | 'movie,episode,person,show'
+      | 'movie,episode,person,show,list'
+      | 'movie,episode,person,list'
+      | 'movie,episode,person,list,show'
+      | 'movie,episode,list'
+      | 'movie,episode,list,show'
+      | 'movie,episode,list,show,person'
+      | 'movie,episode,list,person'
+      | 'movie,episode,list,person,show'
+      | 'movie,person'
+      | 'movie,person,show'
+      | 'movie,person,show,episode'
+      | 'movie,person,show,episode,list'
+      | 'movie,person,show,list'
+      | 'movie,person,show,list,episode'
+      | 'movie,person,episode'
+      | 'movie,person,episode,show'
+      | 'movie,person,episode,show,list'
+      | 'movie,person,episode,list'
+      | 'movie,person,episode,list,show'
+      | 'movie,person,list'
+      | 'movie,person,list,show'
+      | 'movie,person,list,show,episode'
+      | 'movie,person,list,episode'
+      | 'movie,person,list,episode,show'
+      | 'movie,list'
+      | 'movie,list,show'
+      | 'movie,list,show,episode'
+      | 'movie,list,show,episode,person'
+      | 'movie,list,show,person'
+      | 'movie,list,show,person,episode'
+      | 'movie,list,episode'
+      | 'movie,list,episode,show'
+      | 'movie,list,episode,show,person'
+      | 'movie,list,episode,person'
+      | 'movie,list,episode,person,show'
+      | 'movie,list,person'
+      | 'movie,list,person,show'
+      | 'movie,list,person,show,episode'
+      | 'movie,list,person,episode'
+      | 'movie,list,person,episode,show'
+      | 'show'
+      | 'show,movie'
+      | 'show,movie,episode'
+      | 'show,movie,episode,person'
+      | 'show,movie,episode,person,list'
+      | 'show,movie,episode,list'
+      | 'show,movie,episode,list,person'
+      | 'show,movie,person'
+      | 'show,movie,person,episode'
+      | 'show,movie,person,episode,list'
+      | 'show,movie,person,list'
+      | 'show,movie,person,list,episode'
+      | 'show,movie,list'
+      | 'show,movie,list,episode'
+      | 'show,movie,list,episode,person'
+      | 'show,movie,list,person'
+      | 'show,movie,list,person,episode'
+      | 'show,episode'
+      | 'show,episode,movie'
+      | 'show,episode,movie,person'
+      | 'show,episode,movie,person,list'
+      | 'show,episode,movie,list'
+      | 'show,episode,movie,list,person'
+      | 'show,episode,person'
+      | 'show,episode,person,movie'
+      | 'show,episode,person,movie,list'
+      | 'show,episode,person,list'
+      | 'show,episode,person,list,movie'
+      | 'show,episode,list'
+      | 'show,episode,list,movie'
+      | 'show,episode,list,movie,person'
+      | 'show,episode,list,person'
+      | 'show,episode,list,person,movie'
+      | 'show,person'
+      | 'show,person,movie'
+      | 'show,person,movie,episode'
+      | 'show,person,movie,episode,list'
+      | 'show,person,movie,list'
+      | 'show,person,movie,list,episode'
+      | 'show,person,episode'
+      | 'show,person,episode,movie'
+      | 'show,person,episode,movie,list'
+      | 'show,person,episode,list'
+      | 'show,person,episode,list,movie'
+      | 'show,person,list'
+      | 'show,person,list,movie'
+      | 'show,person,list,movie,episode'
+      | 'show,person,list,episode'
+      | 'show,person,list,episode,movie'
+      | 'show,list'
+      | 'show,list,movie'
+      | 'show,list,movie,episode'
+      | 'show,list,movie,episode,person'
+      | 'show,list,movie,person'
+      | 'show,list,movie,person,episode'
+      | 'show,list,episode'
+      | 'show,list,episode,movie'
+      | 'show,list,episode,movie,person'
+      | 'show,list,episode,person'
+      | 'show,list,episode,person,movie'
+      | 'show,list,person'
+      | 'show,list,person,movie'
+      | 'show,list,person,movie,episode'
+      | 'show,list,person,episode'
+      | 'show,list,person,episode,movie'
+      | 'episode'
+      | 'episode,movie'
+      | 'episode,movie,show'
+      | 'episode,movie,show,person'
+      | 'episode,movie,show,person,list'
+      | 'episode,movie,show,list'
+      | 'episode,movie,show,list,person'
+      | 'episode,movie,person'
+      | 'episode,movie,person,show'
+      | 'episode,movie,person,show,list'
+      | 'episode,movie,person,list'
+      | 'episode,movie,person,list,show'
+      | 'episode,movie,list'
+      | 'episode,movie,list,show'
+      | 'episode,movie,list,show,person'
+      | 'episode,movie,list,person'
+      | 'episode,movie,list,person,show'
+      | 'episode,show'
+      | 'episode,show,movie'
+      | 'episode,show,movie,person'
+      | 'episode,show,movie,person,list'
+      | 'episode,show,movie,list'
+      | 'episode,show,movie,list,person'
+      | 'episode,show,person'
+      | 'episode,show,person,movie'
+      | 'episode,show,person,movie,list'
+      | 'episode,show,person,list'
+      | 'episode,show,person,list,movie'
+      | 'episode,show,list'
+      | 'episode,show,list,movie'
+      | 'episode,show,list,movie,person'
+      | 'episode,show,list,person'
+      | 'episode,show,list,person,movie'
+      | 'episode,person'
+      | 'episode,person,movie'
+      | 'episode,person,movie,show'
+      | 'episode,person,movie,show,list'
+      | 'episode,person,movie,list'
+      | 'episode,person,movie,list,show'
+      | 'episode,person,show'
+      | 'episode,person,show,movie'
+      | 'episode,person,show,movie,list'
+      | 'episode,person,show,list'
+      | 'episode,person,show,list,movie'
+      | 'episode,person,list'
+      | 'episode,person,list,movie'
+      | 'episode,person,list,movie,show'
+      | 'episode,person,list,show'
+      | 'episode,person,list,show,movie'
+      | 'episode,list'
+      | 'episode,list,movie'
+      | 'episode,list,movie,show'
+      | 'episode,list,movie,show,person'
+      | 'episode,list,movie,person'
+      | 'episode,list,movie,person,show'
+      | 'episode,list,show'
+      | 'episode,list,show,movie'
+      | 'episode,list,show,movie,person'
+      | 'episode,list,show,person'
+      | 'episode,list,show,person,movie'
+      | 'episode,list,person'
+      | 'episode,list,person,movie'
+      | 'episode,list,person,movie,show'
+      | 'episode,list,person,show'
+      | 'episode,list,person,show,movie'
+      | 'person'
+      | 'person,movie'
+      | 'person,movie,show'
+      | 'person,movie,show,episode'
+      | 'person,movie,show,episode,list'
+      | 'person,movie,show,list'
+      | 'person,movie,show,list,episode'
+      | 'person,movie,episode'
+      | 'person,movie,episode,show'
+      | 'person,movie,episode,show,list'
+      | 'person,movie,episode,list'
+      | 'person,movie,episode,list,show'
+      | 'person,movie,list'
+      | 'person,movie,list,show'
+      | 'person,movie,list,show,episode'
+      | 'person,movie,list,episode'
+      | 'person,movie,list,episode,show'
+      | 'person,show'
+      | 'person,show,movie'
+      | 'person,show,movie,episode'
+      | 'person,show,movie,episode,list'
+      | 'person,show,movie,list'
+      | 'person,show,movie,list,episode'
+      | 'person,show,episode'
+      | 'person,show,episode,movie'
+      | 'person,show,episode,movie,list'
+      | 'person,show,episode,list'
+      | 'person,show,episode,list,movie'
+      | 'person,show,list'
+      | 'person,show,list,movie'
+      | 'person,show,list,movie,episode'
+      | 'person,show,list,episode'
+      | 'person,show,list,episode,movie'
+      | 'person,episode'
+      | 'person,episode,movie'
+      | 'person,episode,movie,show'
+      | 'person,episode,movie,show,list'
+      | 'person,episode,movie,list'
+      | 'person,episode,movie,list,show'
+      | 'person,episode,show'
+      | 'person,episode,show,movie'
+      | 'person,episode,show,movie,list'
+      | 'person,episode,show,list'
+      | 'person,episode,show,list,movie'
+      | 'person,episode,list'
+      | 'person,episode,list,movie'
+      | 'person,episode,list,movie,show'
+      | 'person,episode,list,show'
+      | 'person,episode,list,show,movie'
+      | 'person,list'
+      | 'person,list,movie'
+      | 'person,list,movie,show'
+      | 'person,list,movie,show,episode'
+      | 'person,list,movie,episode'
+      | 'person,list,movie,episode,show'
+      | 'person,list,show'
+      | 'person,list,show,movie'
+      | 'person,list,show,movie,episode'
+      | 'person,list,show,episode'
+      | 'person,list,show,episode,movie'
+      | 'person,list,episode'
+      | 'person,list,episode,movie'
+      | 'person,list,episode,movie,show'
+      | 'person,list,episode,show'
+      | 'person,list,episode,show,movie'
+      | 'list'
+      | 'list,movie'
+      | 'list,movie,show'
+      | 'list,movie,show,episode'
+      | 'list,movie,show,episode,person'
+      | 'list,movie,show,person'
+      | 'list,movie,show,person,episode'
+      | 'list,movie,episode'
+      | 'list,movie,episode,show'
+      | 'list,movie,episode,show,person'
+      | 'list,movie,episode,person'
+      | 'list,movie,episode,person,show'
+      | 'list,movie,person'
+      | 'list,movie,person,show'
+      | 'list,movie,person,show,episode'
+      | 'list,movie,person,episode'
+      | 'list,movie,person,episode,show'
+      | 'list,show'
+      | 'list,show,movie'
+      | 'list,show,movie,episode'
+      | 'list,show,movie,episode,person'
+      | 'list,show,movie,person'
+      | 'list,show,movie,person,episode'
+      | 'list,show,episode'
+      | 'list,show,episode,movie'
+      | 'list,show,episode,movie,person'
+      | 'list,show,episode,person'
+      | 'list,show,episode,person,movie'
+      | 'list,show,person'
+      | 'list,show,person,movie'
+      | 'list,show,person,movie,episode'
+      | 'list,show,person,episode'
+      | 'list,show,person,episode,movie'
+      | 'list,episode'
+      | 'list,episode,movie'
+      | 'list,episode,movie,show'
+      | 'list,episode,movie,show,person'
+      | 'list,episode,movie,person'
+      | 'list,episode,movie,person,show'
+      | 'list,episode,show'
+      | 'list,episode,show,movie'
+      | 'list,episode,show,movie,person'
+      | 'list,episode,show,person'
+      | 'list,episode,show,person,movie'
+      | 'list,episode,person'
+      | 'list,episode,person,movie'
+      | 'list,episode,person,movie,show'
+      | 'list,episode,person,show'
+      | 'list,episode,person,show,movie'
+      | 'list,person'
+      | 'list,person,movie'
+      | 'list,person,movie,show'
+      | 'list,person,movie,show,episode'
+      | 'list,person,movie,episode'
+      | 'list,person,movie,episode,show'
+      | 'list,person,show'
+      | 'list,person,show,movie'
+      | 'list,person,show,movie,episode'
+      | 'list,person,show,episode'
+      | 'list,person,show,episode,movie'
+      | 'list,person,episode'
+      | 'list,person,episode,movie'
+      | 'list,person,episode,movie,show'
+      | 'list,person,episode,show'
+      | 'list,person,episode,show,movie',
     params?: ApiSearchQueryParams,
     options?: RequestInit,
   ): Promise<apiSearchQueryResponseSuccess> => {
@@ -68938,7 +76817,7 @@ export type apiSearchExactResponseSuccess = apiSearchExactResponse200 & {
   headers: Headers;
 };
 
-const getApiSearchExactUrl = (type: 'movie' | 'show', params?: ApiSearchExactParams) => {
+const getApiSearchExactUrl = (type: 'movie' | 'movie,show' | 'show' | 'show,movie', params?: ApiSearchExactParams) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -68956,7 +76835,11 @@ const getApiSearchExactUrl = (type: 'movie' | 'show', params?: ApiSearchExactPar
 
 const apiSearchExact =
   (send: $Send) =>
-  async (type: 'movie' | 'show', params?: ApiSearchExactParams, options?: RequestInit): Promise<apiSearchExactResponseSuccess> => {
+  async (
+    type: 'movie' | 'movie,show' | 'show' | 'show,movie',
+    params?: ApiSearchExactParams,
+    options?: RequestInit,
+  ): Promise<apiSearchExactResponseSuccess> => {
     return send<apiSearchExactResponseSuccess>(getApiSearchExactUrl(type, params), {
       ...options,
       method: 'GET',
@@ -68972,7 +76855,25 @@ export type apiSearchTrendingResponseSuccess = apiSearchTrendingResponse200 & {
   headers: Headers;
 };
 
-const getApiSearchTrendingUrl = (type: 'movies' | 'shows' | 'people', params?: ApiSearchTrendingParams) => {
+const getApiSearchTrendingUrl = (
+  type:
+    | 'movies'
+    | 'movies,shows'
+    | 'movies,shows,people'
+    | 'movies,people'
+    | 'movies,people,shows'
+    | 'shows'
+    | 'shows,movies'
+    | 'shows,movies,people'
+    | 'shows,people'
+    | 'shows,people,movies'
+    | 'people'
+    | 'people,movies'
+    | 'people,movies,shows'
+    | 'people,shows'
+    | 'people,shows,movies',
+  params?: ApiSearchTrendingParams,
+) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -68990,7 +76891,26 @@ const getApiSearchTrendingUrl = (type: 'movies' | 'shows' | 'people', params?: A
 
 const apiSearchTrending =
   (send: $Send) =>
-  async (type: 'movies' | 'shows' | 'people', params?: ApiSearchTrendingParams, options?: RequestInit): Promise<apiSearchTrendingResponseSuccess> => {
+  async (
+    type:
+      | 'movies'
+      | 'movies,shows'
+      | 'movies,shows,people'
+      | 'movies,people'
+      | 'movies,people,shows'
+      | 'shows'
+      | 'shows,movies'
+      | 'shows,movies,people'
+      | 'shows,people'
+      | 'shows,people,movies'
+      | 'people'
+      | 'people,movies'
+      | 'people,movies,shows'
+      | 'people,shows'
+      | 'people,shows,movies',
+    params?: ApiSearchTrendingParams,
+    options?: RequestInit,
+  ): Promise<apiSearchTrendingResponseSuccess> => {
     return send<apiSearchTrendingResponseSuccess>(getApiSearchTrendingUrl(type, params), {
       ...options,
       method: 'GET',
@@ -71519,6 +79439,38 @@ const apiSyncFavoritesAdd =
     });
   };
 
+export type apiSyncFavoritesAllResponse200 = {
+  data: ApiSyncFavoritesAll200Item[];
+  status: 200;
+};
+
+export type apiSyncFavoritesAllResponseSuccess = apiSyncFavoritesAllResponse200 & {
+  headers: Headers;
+};
+
+const getApiSyncFavoritesAllUrl = (params?: ApiSyncFavoritesAllParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/sync/favorites?${stringifiedParams}` : `/sync/favorites`;
+};
+
+const apiSyncFavoritesAll =
+  (send: $Send) =>
+  async (params?: ApiSyncFavoritesAllParams, options?: RequestInit): Promise<apiSyncFavoritesAllResponseSuccess> => {
+    return send<apiSyncFavoritesAllResponseSuccess>(getApiSyncFavoritesAllUrl(params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
 export type apiSyncFavoritesUpdateItemResponse204 = {
   data: unknown;
   status: 204;
@@ -71656,6 +79608,38 @@ const apiHistoryAdd =
       method: 'POST',
       headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
       body: JSON.stringify(apiHistoryAddBody),
+    });
+  };
+
+export type apiSyncHistoryAllResponse200 = {
+  data: ApiSyncHistoryAll200Item[];
+  status: 200;
+};
+
+export type apiSyncHistoryAllResponseSuccess = apiSyncHistoryAllResponse200 & {
+  headers: Headers;
+};
+
+const getApiSyncHistoryAllUrl = (params?: ApiSyncHistoryAllParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/sync/history?${stringifiedParams}` : `/sync/history`;
+};
+
+const apiSyncHistoryAll =
+  (send: $Send) =>
+  async (params?: ApiSyncHistoryAllParams, options?: RequestInit): Promise<apiSyncHistoryAllResponseSuccess> => {
+    return send<apiSyncHistoryAllResponseSuccess>(getApiSyncHistoryAllUrl(params), {
+      ...options,
+      method: 'GET',
     });
   };
 
@@ -71977,6 +79961,38 @@ const apiSyncRatingsAdd =
     });
   };
 
+export type apiSyncRatingsAllResponse200 = {
+  data: ApiSyncRatingsAll200Item[];
+  status: 200;
+};
+
+export type apiSyncRatingsAllResponseSuccess = apiSyncRatingsAllResponse200 & {
+  headers: Headers;
+};
+
+const getApiSyncRatingsAllUrl = (params?: ApiSyncRatingsAllParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/sync/ratings?${stringifiedParams}` : `/sync/ratings`;
+};
+
+const apiSyncRatingsAll =
+  (send: $Send) =>
+  async (params?: ApiSyncRatingsAllParams, options?: RequestInit): Promise<apiSyncRatingsAllResponseSuccess> => {
+    return send<apiSyncRatingsAllResponseSuccess>(getApiSyncRatingsAllUrl(params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
 export type apiSyncRatingsGetResponse200 = {
   data: ApiSyncRatingsGet200Item[];
   status: 200;
@@ -72128,6 +80144,38 @@ const apiSyncWatchlistUpdate =
       method: 'PUT',
       headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
       body: JSON.stringify(apiSyncWatchlistUpdateBody),
+    });
+  };
+
+export type apiSyncWatchlistAllResponse200 = {
+  data: ApiSyncWatchlistAll200Item[];
+  status: 200;
+};
+
+export type apiSyncWatchlistAllResponseSuccess = apiSyncWatchlistAllResponse200 & {
+  headers: Headers;
+};
+
+const getApiSyncWatchlistAllUrl = (params?: ApiSyncWatchlistAllParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/sync/watchlist?${stringifiedParams}` : `/sync/watchlist`;
+};
+
+const apiSyncWatchlistAll =
+  (send: $Send) =>
+  async (params?: ApiSyncWatchlistAllParams, options?: RequestInit): Promise<apiSyncWatchlistAllResponseSuccess> => {
+    return send<apiSyncWatchlistAllResponseSuccess>(getApiSyncWatchlistAllUrl(params), {
+      ...options,
+      method: 'GET',
     });
   };
 
@@ -73390,6 +81438,45 @@ const apiUsersListsListAdd =
       method: 'POST',
       headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
       body: JSON.stringify(apiUsersListsListAddBody),
+    });
+  };
+
+export type apiUsersListsListItemsResponse200 = {
+  data: ApiUsersListsListItems200Item[];
+  status: 200;
+};
+
+export type apiUsersListsListItemsResponseSuccess = apiUsersListsListItemsResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersListsListItemsUrl = (id: string, listId: string, params?: ApiUsersListsListItemsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/lists/${encodeURIComponent(String(listId))}/items?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/lists/${encodeURIComponent(String(listId))}/items`;
+};
+
+const apiUsersListsListItems =
+  (send: $Send) =>
+  async (
+    id: string,
+    listId: string,
+    params?: ApiUsersListsListItemsParams,
+    options?: RequestInit,
+  ): Promise<apiUsersListsListItemsResponseSuccess> => {
+    return send<apiUsersListsListItemsResponseSuccess>(getApiUsersListsListItemsUrl(id, listId, params), {
+      ...options,
+      method: 'GET',
     });
   };
 
@@ -75403,6 +83490,86 @@ const apiUsersHiddenRemoveProgress =
     });
   };
 
+export type apiUsersFollowedPeopleAllResponse200 = {
+  data: ApiUsersFollowedPeopleAll200Item[];
+  status: 200;
+};
+
+export type apiUsersFollowedPeopleAllResponse401 = {
+  data: unknown;
+  status: 401;
+};
+
+export type apiUsersFollowedPeopleAllResponse403 = {
+  data: ApiUsersFollowedPeopleAll403;
+  status: 403;
+};
+
+export type apiUsersFollowedPeopleAllResponseSuccess = apiUsersFollowedPeopleAllResponse200 & {
+  headers: Headers;
+};
+export type apiUsersFollowedPeopleAllResponseError = (apiUsersFollowedPeopleAllResponse401 | apiUsersFollowedPeopleAllResponse403) & {
+  headers: Headers;
+};
+
+const getApiUsersFollowedPeopleAllUrl = () => {
+  return `/users/me/following/people/`;
+};
+
+const apiUsersFollowedPeopleAll =
+  (send: $Send) =>
+  async (options?: RequestInit): Promise<apiUsersFollowedPeopleAllResponseSuccess> => {
+    return send<apiUsersFollowedPeopleAllResponseSuccess>(getApiUsersFollowedPeopleAllUrl(), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersFollowedPeopleTitlesResponse200 = {
+  data: ApiUsersFollowedPeopleTitles200Item[];
+  status: 200;
+};
+
+export type apiUsersFollowedPeopleTitlesResponse401 = {
+  data: unknown;
+  status: 401;
+};
+
+export type apiUsersFollowedPeopleTitlesResponse403 = {
+  data: ApiUsersFollowedPeopleTitles403;
+  status: 403;
+};
+
+export type apiUsersFollowedPeopleTitlesResponseSuccess = apiUsersFollowedPeopleTitlesResponse200 & {
+  headers: Headers;
+};
+export type apiUsersFollowedPeopleTitlesResponseError = (apiUsersFollowedPeopleTitlesResponse401 | apiUsersFollowedPeopleTitlesResponse403) & {
+  headers: Headers;
+};
+
+const getApiUsersFollowedPeopleTitlesUrl = (params?: ApiUsersFollowedPeopleTitlesParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/users/me/following/people/titles?${stringifiedParams}` : `/users/me/following/people/titles`;
+};
+
+const apiUsersFollowedPeopleTitles =
+  (send: $Send) =>
+  async (params?: ApiUsersFollowedPeopleTitlesParams, options?: RequestInit): Promise<apiUsersFollowedPeopleTitlesResponseSuccess> => {
+    return send<apiUsersFollowedPeopleTitlesResponseSuccess>(getApiUsersFollowedPeopleTitlesUrl(params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
 export type apiUsersReactionsCommentsResponse200 = {
   data: ApiUsersReactionsComments200Item[];
   status: 200;
@@ -76090,6 +84257,943 @@ const apiYounifyDisconnect =
     });
   };
 
+export type apiSyncWatchlistSortedResponse200 = {
+  data: ApiSyncWatchlistSorted200Item[];
+  status: 200;
+};
+
+export type apiSyncWatchlistSortedResponseSuccess = apiSyncWatchlistSortedResponse200 & {
+  headers: Headers;
+};
+
+const getApiSyncWatchlistSortedUrl = (type: string, sortBy: string, params?: ApiSyncWatchlistSortedParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/sync/watchlist/${encodeURIComponent(String(type))}/${encodeURIComponent(String(sortBy))}?${stringifiedParams}`
+    : `/sync/watchlist/${encodeURIComponent(String(type))}/${encodeURIComponent(String(sortBy))}`;
+};
+
+const apiSyncWatchlistSorted =
+  (send: $Send) =>
+  async (
+    type: string,
+    sortBy: string,
+    params?: ApiSyncWatchlistSortedParams,
+    options?: RequestInit,
+  ): Promise<apiSyncWatchlistSortedResponseSuccess> => {
+    return send<apiSyncWatchlistSortedResponseSuccess>(getApiSyncWatchlistSortedUrl(type, sortBy, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiSyncWatchlistByTypeResponse200 = {
+  data: ApiSyncWatchlistByType200Item[];
+  status: 200;
+};
+
+export type apiSyncWatchlistByTypeResponseSuccess = apiSyncWatchlistByTypeResponse200 & {
+  headers: Headers;
+};
+
+const getApiSyncWatchlistByTypeUrl = (type: string, params?: ApiSyncWatchlistByTypeParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/sync/watchlist/${encodeURIComponent(String(type))}?${stringifiedParams}`
+    : `/sync/watchlist/${encodeURIComponent(String(type))}`;
+};
+
+const apiSyncWatchlistByType =
+  (send: $Send) =>
+  async (type: string, params?: ApiSyncWatchlistByTypeParams, options?: RequestInit): Promise<apiSyncWatchlistByTypeResponseSuccess> => {
+    return send<apiSyncWatchlistByTypeResponseSuccess>(getApiSyncWatchlistByTypeUrl(type, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiSyncFavoritesSortedResponse200 = {
+  data: ApiSyncFavoritesSorted200Item[];
+  status: 200;
+};
+
+export type apiSyncFavoritesSortedResponseSuccess = apiSyncFavoritesSortedResponse200 & {
+  headers: Headers;
+};
+
+const getApiSyncFavoritesSortedUrl = (type: string, sortBy: string, params?: ApiSyncFavoritesSortedParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/sync/favorites/${encodeURIComponent(String(type))}/${encodeURIComponent(String(sortBy))}?${stringifiedParams}`
+    : `/sync/favorites/${encodeURIComponent(String(type))}/${encodeURIComponent(String(sortBy))}`;
+};
+
+const apiSyncFavoritesSorted =
+  (send: $Send) =>
+  async (
+    type: string,
+    sortBy: string,
+    params?: ApiSyncFavoritesSortedParams,
+    options?: RequestInit,
+  ): Promise<apiSyncFavoritesSortedResponseSuccess> => {
+    return send<apiSyncFavoritesSortedResponseSuccess>(getApiSyncFavoritesSortedUrl(type, sortBy, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiSyncFavoritesByTypeResponse200 = {
+  data: ApiSyncFavoritesByType200Item[];
+  status: 200;
+};
+
+export type apiSyncFavoritesByTypeResponseSuccess = apiSyncFavoritesByTypeResponse200 & {
+  headers: Headers;
+};
+
+const getApiSyncFavoritesByTypeUrl = (type: string, params?: ApiSyncFavoritesByTypeParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/sync/favorites/${encodeURIComponent(String(type))}?${stringifiedParams}`
+    : `/sync/favorites/${encodeURIComponent(String(type))}`;
+};
+
+const apiSyncFavoritesByType =
+  (send: $Send) =>
+  async (type: string, params?: ApiSyncFavoritesByTypeParams, options?: RequestInit): Promise<apiSyncFavoritesByTypeResponseSuccess> => {
+    return send<apiSyncFavoritesByTypeResponseSuccess>(getApiSyncFavoritesByTypeUrl(type, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiSyncRatingsByTypeResponse200 = {
+  data: ApiSyncRatingsByType200Item[];
+  status: 200;
+};
+
+export type apiSyncRatingsByTypeResponseSuccess = apiSyncRatingsByTypeResponse200 & {
+  headers: Headers;
+};
+
+const getApiSyncRatingsByTypeUrl = (type: string, params?: ApiSyncRatingsByTypeParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/sync/ratings/${encodeURIComponent(String(type))}?${stringifiedParams}`
+    : `/sync/ratings/${encodeURIComponent(String(type))}`;
+};
+
+const apiSyncRatingsByType =
+  (send: $Send) =>
+  async (type: string, params?: ApiSyncRatingsByTypeParams, options?: RequestInit): Promise<apiSyncRatingsByTypeResponseSuccess> => {
+    return send<apiSyncRatingsByTypeResponseSuccess>(getApiSyncRatingsByTypeUrl(type, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiSyncHistoryByTypeResponse200 = {
+  data: ApiSyncHistoryByType200Item[];
+  status: 200;
+};
+
+export type apiSyncHistoryByTypeResponseSuccess = apiSyncHistoryByTypeResponse200 & {
+  headers: Headers;
+};
+
+const getApiSyncHistoryByTypeUrl = (type: string, params?: ApiSyncHistoryByTypeParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/sync/history/${encodeURIComponent(String(type))}?${stringifiedParams}`
+    : `/sync/history/${encodeURIComponent(String(type))}`;
+};
+
+const apiSyncHistoryByType =
+  (send: $Send) =>
+  async (type: string, params?: ApiSyncHistoryByTypeParams, options?: RequestInit): Promise<apiSyncHistoryByTypeResponseSuccess> => {
+    return send<apiSyncHistoryByTypeResponseSuccess>(getApiSyncHistoryByTypeUrl(type, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiListsItemsByTypeResponse200 = {
+  data: ApiListsItemsByType200Item[];
+  status: 200;
+};
+
+export type apiListsItemsByTypeResponseSuccess = apiListsItemsByTypeResponse200 & {
+  headers: Headers;
+};
+
+const getApiListsItemsByTypeUrl = (id: string, type: string, params?: ApiListsItemsByTypeParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/lists/${encodeURIComponent(String(id))}/items/${encodeURIComponent(String(type))}?${stringifiedParams}`
+    : `/lists/${encodeURIComponent(String(id))}/items/${encodeURIComponent(String(type))}`;
+};
+
+const apiListsItemsByType =
+  (send: $Send) =>
+  async (id: string, type: string, params?: ApiListsItemsByTypeParams, options?: RequestInit): Promise<apiListsItemsByTypeResponseSuccess> => {
+    return send<apiListsItemsByTypeResponseSuccess>(getApiListsItemsByTypeUrl(id, type, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiListsItemsResponse200 = {
+  data: ApiListsItems200Item[];
+  status: 200;
+};
+
+export type apiListsItemsResponseSuccess = apiListsItemsResponse200 & {
+  headers: Headers;
+};
+
+const getApiListsItemsUrl = (id: string, params?: ApiListsItemsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/lists/${encodeURIComponent(String(id))}/items?${stringifiedParams}`
+    : `/lists/${encodeURIComponent(String(id))}/items`;
+};
+
+const apiListsItems =
+  (send: $Send) =>
+  async (id: string, params?: ApiListsItemsParams, options?: RequestInit): Promise<apiListsItemsResponseSuccess> => {
+    return send<apiListsItemsResponseSuccess>(getApiListsItemsUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersWatchlistSortedResponse200 = {
+  data: ApiUsersWatchlistSorted200Item[];
+  status: 200;
+};
+
+export type apiUsersWatchlistSortedResponseSuccess = apiUsersWatchlistSortedResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersWatchlistSortedUrl = (id: string, type: string, sortBy: string, params?: ApiUsersWatchlistSortedParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/watchlist/${encodeURIComponent(String(type))}/${encodeURIComponent(String(sortBy))}?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/watchlist/${encodeURIComponent(String(type))}/${encodeURIComponent(String(sortBy))}`;
+};
+
+const apiUsersWatchlistSorted =
+  (send: $Send) =>
+  async (
+    id: string,
+    type: string,
+    sortBy: string,
+    params?: ApiUsersWatchlistSortedParams,
+    options?: RequestInit,
+  ): Promise<apiUsersWatchlistSortedResponseSuccess> => {
+    return send<apiUsersWatchlistSortedResponseSuccess>(getApiUsersWatchlistSortedUrl(id, type, sortBy, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersWatchlistByTypeResponse200 = {
+  data: ApiUsersWatchlistByType200Item[];
+  status: 200;
+};
+
+export type apiUsersWatchlistByTypeResponseSuccess = apiUsersWatchlistByTypeResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersWatchlistByTypeUrl = (id: string, type: string, params?: ApiUsersWatchlistByTypeParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/watchlist/${encodeURIComponent(String(type))}?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/watchlist/${encodeURIComponent(String(type))}`;
+};
+
+const apiUsersWatchlistByType =
+  (send: $Send) =>
+  async (
+    id: string,
+    type: string,
+    params?: ApiUsersWatchlistByTypeParams,
+    options?: RequestInit,
+  ): Promise<apiUsersWatchlistByTypeResponseSuccess> => {
+    return send<apiUsersWatchlistByTypeResponseSuccess>(getApiUsersWatchlistByTypeUrl(id, type, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersWatchlistUnfilteredResponse200 = {
+  data: ApiUsersWatchlistUnfiltered200Item[];
+  status: 200;
+};
+
+export type apiUsersWatchlistUnfilteredResponseSuccess = apiUsersWatchlistUnfilteredResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersWatchlistUnfilteredUrl = (id: string, params?: ApiUsersWatchlistUnfilteredParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/watchlist?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/watchlist`;
+};
+
+const apiUsersWatchlistUnfiltered =
+  (send: $Send) =>
+  async (id: string, params?: ApiUsersWatchlistUnfilteredParams, options?: RequestInit): Promise<apiUsersWatchlistUnfilteredResponseSuccess> => {
+    return send<apiUsersWatchlistUnfilteredResponseSuccess>(getApiUsersWatchlistUnfilteredUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersRatingsByTypeResponse200 = {
+  data: ApiUsersRatingsByType200Item[];
+  status: 200;
+};
+
+export type apiUsersRatingsByTypeResponseSuccess = apiUsersRatingsByTypeResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersRatingsByTypeUrl = (id: string, type: string, params?: ApiUsersRatingsByTypeParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/ratings/${encodeURIComponent(String(type))}?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/ratings/${encodeURIComponent(String(type))}`;
+};
+
+const apiUsersRatingsByType =
+  (send: $Send) =>
+  async (id: string, type: string, params?: ApiUsersRatingsByTypeParams, options?: RequestInit): Promise<apiUsersRatingsByTypeResponseSuccess> => {
+    return send<apiUsersRatingsByTypeResponseSuccess>(getApiUsersRatingsByTypeUrl(id, type, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersWatchlistMoviesDefaultResponse200 = {
+  data: ApiUsersWatchlistMoviesDefault200Item[];
+  status: 200;
+};
+
+export type apiUsersWatchlistMoviesDefaultResponseSuccess = apiUsersWatchlistMoviesDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersWatchlistMoviesDefaultUrl = (id: string, params?: ApiUsersWatchlistMoviesDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/watchlist/movies?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/watchlist/movies`;
+};
+
+const apiUsersWatchlistMoviesDefault =
+  (send: $Send) =>
+  async (
+    id: string,
+    params?: ApiUsersWatchlistMoviesDefaultParams,
+    options?: RequestInit,
+  ): Promise<apiUsersWatchlistMoviesDefaultResponseSuccess> => {
+    return send<apiUsersWatchlistMoviesDefaultResponseSuccess>(getApiUsersWatchlistMoviesDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersWatchlistShowsDefaultResponse200 = {
+  data: ApiUsersWatchlistShowsDefault200Item[];
+  status: 200;
+};
+
+export type apiUsersWatchlistShowsDefaultResponseSuccess = apiUsersWatchlistShowsDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersWatchlistShowsDefaultUrl = (id: string, params?: ApiUsersWatchlistShowsDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/watchlist/shows?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/watchlist/shows`;
+};
+
+const apiUsersWatchlistShowsDefault =
+  (send: $Send) =>
+  async (id: string, params?: ApiUsersWatchlistShowsDefaultParams, options?: RequestInit): Promise<apiUsersWatchlistShowsDefaultResponseSuccess> => {
+    return send<apiUsersWatchlistShowsDefaultResponseSuccess>(getApiUsersWatchlistShowsDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersWatchlistAllDefaultResponse200 = {
+  data: ApiUsersWatchlistAllDefault200Item[];
+  status: 200;
+};
+
+export type apiUsersWatchlistAllDefaultResponseSuccess = apiUsersWatchlistAllDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersWatchlistAllDefaultUrl = (id: string, params?: ApiUsersWatchlistAllDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/watchlist/movie,show?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/watchlist/movie,show`;
+};
+
+const apiUsersWatchlistAllDefault =
+  (send: $Send) =>
+  async (id: string, params?: ApiUsersWatchlistAllDefaultParams, options?: RequestInit): Promise<apiUsersWatchlistAllDefaultResponseSuccess> => {
+    return send<apiUsersWatchlistAllDefaultResponseSuccess>(getApiUsersWatchlistAllDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersFavoritesMoviesDefaultResponse200 = {
+  data: ApiUsersFavoritesMoviesDefault200Item[];
+  status: 200;
+};
+
+export type apiUsersFavoritesMoviesDefaultResponseSuccess = apiUsersFavoritesMoviesDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersFavoritesMoviesDefaultUrl = (id: string, params?: ApiUsersFavoritesMoviesDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/favorites/movies?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/favorites/movies`;
+};
+
+const apiUsersFavoritesMoviesDefault =
+  (send: $Send) =>
+  async (
+    id: string,
+    params?: ApiUsersFavoritesMoviesDefaultParams,
+    options?: RequestInit,
+  ): Promise<apiUsersFavoritesMoviesDefaultResponseSuccess> => {
+    return send<apiUsersFavoritesMoviesDefaultResponseSuccess>(getApiUsersFavoritesMoviesDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersFavoritesShowsDefaultResponse200 = {
+  data: ApiUsersFavoritesShowsDefault200Item[];
+  status: 200;
+};
+
+export type apiUsersFavoritesShowsDefaultResponseSuccess = apiUsersFavoritesShowsDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersFavoritesShowsDefaultUrl = (id: string, params?: ApiUsersFavoritesShowsDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/favorites/shows?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/favorites/shows`;
+};
+
+const apiUsersFavoritesShowsDefault =
+  (send: $Send) =>
+  async (id: string, params?: ApiUsersFavoritesShowsDefaultParams, options?: RequestInit): Promise<apiUsersFavoritesShowsDefaultResponseSuccess> => {
+    return send<apiUsersFavoritesShowsDefaultResponseSuccess>(getApiUsersFavoritesShowsDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersFavoritesMediaDefaultResponse200 = {
+  data: ApiUsersFavoritesMediaDefault200Item[];
+  status: 200;
+};
+
+export type apiUsersFavoritesMediaDefaultResponseSuccess = apiUsersFavoritesMediaDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersFavoritesMediaDefaultUrl = (id: string, params?: ApiUsersFavoritesMediaDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/favorites/media?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/favorites/media`;
+};
+
+const apiUsersFavoritesMediaDefault =
+  (send: $Send) =>
+  async (id: string, params?: ApiUsersFavoritesMediaDefaultParams, options?: RequestInit): Promise<apiUsersFavoritesMediaDefaultResponseSuccess> => {
+    return send<apiUsersFavoritesMediaDefaultResponseSuccess>(getApiUsersFavoritesMediaDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersWatchlistCommentsDefaultResponse200 = {
+  data: ApiUsersWatchlistCommentsDefault200Item[];
+  status: 200;
+};
+
+export type apiUsersWatchlistCommentsDefaultResponseSuccess = apiUsersWatchlistCommentsDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersWatchlistCommentsDefaultUrl = (id: string, params?: ApiUsersWatchlistCommentsDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/watchlist/comments?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/watchlist/comments`;
+};
+
+const apiUsersWatchlistCommentsDefault =
+  (send: $Send) =>
+  async (
+    id: string,
+    params?: ApiUsersWatchlistCommentsDefaultParams,
+    options?: RequestInit,
+  ): Promise<apiUsersWatchlistCommentsDefaultResponseSuccess> => {
+    return send<apiUsersWatchlistCommentsDefaultResponseSuccess>(getApiUsersWatchlistCommentsDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersFavoritesCommentsDefaultResponse200 = {
+  data: ApiUsersFavoritesCommentsDefault200Item[];
+  status: 200;
+};
+
+export type apiUsersFavoritesCommentsDefaultResponseSuccess = apiUsersFavoritesCommentsDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersFavoritesCommentsDefaultUrl = (id: string, params?: ApiUsersFavoritesCommentsDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/favorites/comments?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/favorites/comments`;
+};
+
+const apiUsersFavoritesCommentsDefault =
+  (send: $Send) =>
+  async (
+    id: string,
+    params?: ApiUsersFavoritesCommentsDefaultParams,
+    options?: RequestInit,
+  ): Promise<apiUsersFavoritesCommentsDefaultResponseSuccess> => {
+    return send<apiUsersFavoritesCommentsDefaultResponseSuccess>(getApiUsersFavoritesCommentsDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiUsersListsListCommentsDefaultResponse200 = {
+  data: ApiUsersListsListCommentsDefault200Item[];
+  status: 200;
+};
+
+export type apiUsersListsListCommentsDefaultResponseSuccess = apiUsersListsListCommentsDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiUsersListsListCommentsDefaultUrl = (id: string, listId: string, params?: ApiUsersListsListCommentsDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/users/${encodeURIComponent(String(id))}/lists/${encodeURIComponent(String(listId))}/comments?${stringifiedParams}`
+    : `/users/${encodeURIComponent(String(id))}/lists/${encodeURIComponent(String(listId))}/comments`;
+};
+
+const apiUsersListsListCommentsDefault =
+  (send: $Send) =>
+  async (
+    id: string,
+    listId: string,
+    params?: ApiUsersListsListCommentsDefaultParams,
+    options?: RequestInit,
+  ): Promise<apiUsersListsListCommentsDefaultResponseSuccess> => {
+    return send<apiUsersListsListCommentsDefaultResponseSuccess>(getApiUsersListsListCommentsDefaultUrl(id, listId, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiListsCommentsDefaultResponse200 = {
+  data: ApiListsCommentsDefault200Item[];
+  status: 200;
+};
+
+export type apiListsCommentsDefaultResponseSuccess = apiListsCommentsDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiListsCommentsDefaultUrl = (id: string, params?: ApiListsCommentsDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/lists/${encodeURIComponent(String(id))}/comments?${stringifiedParams}`
+    : `/lists/${encodeURIComponent(String(id))}/comments`;
+};
+
+const apiListsCommentsDefault =
+  (send: $Send) =>
+  async (id: string, params?: ApiListsCommentsDefaultParams, options?: RequestInit): Promise<apiListsCommentsDefaultResponseSuccess> => {
+    return send<apiListsCommentsDefaultResponseSuccess>(getApiListsCommentsDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiMoviesCommentsDefaultResponse200 = {
+  data: ApiMoviesCommentsDefault200Item[];
+  status: 200;
+};
+
+export type apiMoviesCommentsDefaultResponseSuccess = apiMoviesCommentsDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiMoviesCommentsDefaultUrl = (id: string, params?: ApiMoviesCommentsDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/movies/${encodeURIComponent(String(id))}/comments?${stringifiedParams}`
+    : `/movies/${encodeURIComponent(String(id))}/comments`;
+};
+
+const apiMoviesCommentsDefault =
+  (send: $Send) =>
+  async (id: string, params?: ApiMoviesCommentsDefaultParams, options?: RequestInit): Promise<apiMoviesCommentsDefaultResponseSuccess> => {
+    return send<apiMoviesCommentsDefaultResponseSuccess>(getApiMoviesCommentsDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiShowsCommentsDefaultResponse200 = {
+  data: ApiShowsCommentsDefault200Item[];
+  status: 200;
+};
+
+export type apiShowsCommentsDefaultResponseSuccess = apiShowsCommentsDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiShowsCommentsDefaultUrl = (id: string, params?: ApiShowsCommentsDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/shows/${encodeURIComponent(String(id))}/comments?${stringifiedParams}`
+    : `/shows/${encodeURIComponent(String(id))}/comments`;
+};
+
+const apiShowsCommentsDefault =
+  (send: $Send) =>
+  async (id: string, params?: ApiShowsCommentsDefaultParams, options?: RequestInit): Promise<apiShowsCommentsDefaultResponseSuccess> => {
+    return send<apiShowsCommentsDefaultResponseSuccess>(getApiShowsCommentsDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiShowsSeasonCommentsDefaultResponse200 = {
+  data: ApiShowsSeasonCommentsDefault200Item[];
+  status: 200;
+};
+
+export type apiShowsSeasonCommentsDefaultResponseSuccess = apiShowsSeasonCommentsDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiShowsSeasonCommentsDefaultUrl = (id: string, season: number, params?: ApiShowsSeasonCommentsDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/comments?${stringifiedParams}`
+    : `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/comments`;
+};
+
+const apiShowsSeasonCommentsDefault =
+  (send: $Send) =>
+  async (
+    id: string,
+    season: number,
+    params?: ApiShowsSeasonCommentsDefaultParams,
+    options?: RequestInit,
+  ): Promise<apiShowsSeasonCommentsDefaultResponseSuccess> => {
+    return send<apiShowsSeasonCommentsDefaultResponseSuccess>(getApiShowsSeasonCommentsDefaultUrl(id, season, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiShowsEpisodeCommentsDefaultResponse200 = {
+  data: ApiShowsEpisodeCommentsDefault200Item[];
+  status: 200;
+};
+
+export type apiShowsEpisodeCommentsDefaultResponseSuccess = apiShowsEpisodeCommentsDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiShowsEpisodeCommentsDefaultUrl = (id: string, season: number, episode: number, params?: ApiShowsEpisodeCommentsDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/episodes/${encodeURIComponent(String(episode))}/comments?${stringifiedParams}`
+    : `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/episodes/${encodeURIComponent(String(episode))}/comments`;
+};
+
+const apiShowsEpisodeCommentsDefault =
+  (send: $Send) =>
+  async (
+    id: string,
+    season: number,
+    episode: number,
+    params?: ApiShowsEpisodeCommentsDefaultParams,
+    options?: RequestInit,
+  ): Promise<apiShowsEpisodeCommentsDefaultResponseSuccess> => {
+    return send<apiShowsEpisodeCommentsDefaultResponseSuccess>(getApiShowsEpisodeCommentsDefaultUrl(id, season, episode, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
 type $Send = <Result>(path: string, init: RequestInit) => Promise<Result>;
 
 export function createClient(options: $ClientOptions) {
@@ -76152,6 +85256,9 @@ export function createClient(options: $ClientOptions) {
       popularByType: apiListsPopularByType(send),
       trending: apiListsTrending(send),
       trendingByType: apiListsTrendingByType(send),
+      itemsByType: apiListsItemsByType(send),
+      items: apiListsItems(send),
+      commentsDefault: apiListsCommentsDefault(send),
     },
     media: {
       anticipated: apiMediaAnticipated(send),
@@ -76190,6 +85297,7 @@ export function createClient(options: $ClientOptions) {
       updates: apiMoviesUpdates(send),
       updatedIds: apiMoviesUpdatedIds(send),
       watched: apiMoviesWatched(send),
+      commentsDefault: apiMoviesCommentsDefault(send),
     },
     networks: { list: apiNetworksList(send) },
     notes: {
@@ -76209,6 +85317,8 @@ export function createClient(options: $ClientOptions) {
     people: {
       summary: apiPeopleSummary(send),
       awards: apiPeopleAwards(send),
+      unfollow: apiPeopleUnfollow(send),
+      follow: apiPeopleFollow(send),
       lists: apiPeopleLists(send),
       movies: apiPeopleMovies(send),
       report: apiPeopleReport(send),
@@ -76220,6 +85330,9 @@ export function createClient(options: $ClientOptions) {
     recommendations: {
       moviesRecommend: apiRecommendationsMoviesRecommend(send),
       moviesHide: apiRecommendationsMoviesHide(send),
+      peopleRecommend: apiRecommendationsPeopleRecommend(send),
+      peopleUnhide: apiRecommendationsPeopleUnhide(send),
+      peopleHide: apiRecommendationsPeopleHide(send),
       showsRecommend: apiRecommendationsShowsRecommend(send),
       showsHide: apiRecommendationsShowsHide(send),
     },
@@ -76292,6 +85405,9 @@ export function createClient(options: $ClientOptions) {
       updates: apiShowsUpdates(send),
       updatedIds: apiShowsUpdatedIds(send),
       watched: apiShowsWatched(send),
+      commentsDefault: apiShowsCommentsDefault(send),
+      seasonCommentsDefault: apiShowsSeasonCommentsDefault(send),
+      episodeCommentsDefault: apiShowsEpisodeCommentsDefault(send),
     },
     smartLists: {
       summary: apiSmartListsSummary(send),
@@ -76311,10 +85427,12 @@ export function createClient(options: $ClientOptions) {
       collectionRemove: apiSyncCollectionRemove(send),
       collectionShows: apiSyncCollectionShows(send),
       favoritesAdd: apiSyncFavoritesAdd(send),
+      favoritesAll: apiSyncFavoritesAll(send),
       favoritesUpdateItem: apiSyncFavoritesUpdateItem(send),
       favoritesGet: apiSyncFavoritesGet(send),
       favoritesRemove: apiSyncFavoritesRemove(send),
       favoritesReorder: apiSyncFavoritesReorder(send),
+      historyAll: apiSyncHistoryAll(send),
       lastActivities: apiSyncLastActivities(send),
       progressPlayback: apiSyncProgressPlayback(send),
       progressDropMovie: apiSyncProgressDropMovie(send),
@@ -76324,15 +85442,23 @@ export function createClient(options: $ClientOptions) {
       progressUpNextNitro: apiSyncProgressUpNextNitro(send),
       progressWatched: apiSyncProgressWatched(send),
       ratingsAdd: apiSyncRatingsAdd(send),
+      ratingsAll: apiSyncRatingsAll(send),
       ratingsGet: apiSyncRatingsGet(send),
       ratingsRemove: apiSyncRatingsRemove(send),
       watched: apiSyncWatched(send),
       watchlistAdd: apiSyncWatchlistAdd(send),
       watchlistUpdate: apiSyncWatchlistUpdate(send),
+      watchlistAll: apiSyncWatchlistAll(send),
       watchlistUpdateItem: apiSyncWatchlistUpdateItem(send),
       watchlistGet: apiSyncWatchlistGet(send),
       watchlistRemove: apiSyncWatchlistRemove(send),
       watchlistReorder: apiSyncWatchlistReorder(send),
+      watchlistSorted: apiSyncWatchlistSorted(send),
+      watchlistByType: apiSyncWatchlistByType(send),
+      favoritesSorted: apiSyncFavoritesSorted(send),
+      favoritesByType: apiSyncFavoritesByType(send),
+      ratingsByType: apiSyncRatingsByType(send),
+      historyByType: apiSyncHistoryByType(send),
     },
     history: { add: apiHistoryAdd(send), list: apiHistoryList(send), remove: apiHistoryRemove(send) },
     team: { members: apiTeamMembers(send) },
@@ -76369,6 +85495,7 @@ export function createClient(options: $ClientOptions) {
       listsListUpdate: apiUsersListsListUpdate(send),
       listsListComments: apiUsersListsListComments(send),
       listsListAdd: apiUsersListsListAdd(send),
+      listsListItems: apiUsersListsListItems(send),
       listsListUpdateItem: apiUsersListsListUpdateItem(send),
       listsListItemsTypedSorted: apiUsersListsListItemsTypedSorted(send),
       listsListItemsMovie: apiUsersListsListItemsMovie(send),
@@ -76424,6 +85551,8 @@ export function createClient(options: $ClientOptions) {
       hiddenDropped: apiUsersHiddenDropped(send),
       hiddenGet: apiUsersHiddenGet(send),
       hiddenRemoveProgress: apiUsersHiddenRemoveProgress(send),
+      followedPeopleAll: apiUsersFollowedPeopleAll(send),
+      followedPeopleTitles: apiUsersFollowedPeopleTitles(send),
       reactionsComments: apiUsersReactionsComments(send),
       requestsFollow: apiUsersRequestsFollow(send),
       requestsDeny: apiUsersRequestsDeny(send),
@@ -76438,6 +85567,19 @@ export function createClient(options: $ClientOptions) {
       syncsPaused: apiUsersSyncsPaused(send),
       syncsSkipped: apiUsersSyncsSkipped(send),
       syncsListByType: apiUsersSyncsListByType(send),
+      watchlistSorted: apiUsersWatchlistSorted(send),
+      watchlistByType: apiUsersWatchlistByType(send),
+      watchlistUnfiltered: apiUsersWatchlistUnfiltered(send),
+      ratingsByType: apiUsersRatingsByType(send),
+      watchlistMoviesDefault: apiUsersWatchlistMoviesDefault(send),
+      watchlistShowsDefault: apiUsersWatchlistShowsDefault(send),
+      watchlistAllDefault: apiUsersWatchlistAllDefault(send),
+      favoritesMoviesDefault: apiUsersFavoritesMoviesDefault(send),
+      favoritesShowsDefault: apiUsersFavoritesShowsDefault(send),
+      favoritesMediaDefault: apiUsersFavoritesMediaDefault(send),
+      watchlistCommentsDefault: apiUsersWatchlistCommentsDefault(send),
+      favoritesCommentsDefault: apiUsersFavoritesCommentsDefault(send),
+      listsListCommentsDefault: apiUsersListsListCommentsDefault(send),
     },
     watchnow: { sourcesAll: apiWatchnowSourcesAll(send), sourcesCountry: apiWatchnowSourcesCountry(send) },
     younify: {

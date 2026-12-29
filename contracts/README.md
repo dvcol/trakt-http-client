@@ -1,0 +1,23 @@
+# Trakt contract corrections
+
+`pnpm run update:contract` records the [public document](https://developer.trakt.tv/openapi.json) with prose removed. Keep that file comparable to upstream. [Generation](../scripts/generate.ts) applies [route corrections](../scripts/corrections.ts) in memory before the exact decimal ID conversions. Every derived GET inherits its source response, authorization and query parameters. Existing writes on the same path remain intact.
+
+## Evidence and retirement
+
+The December 2026 audit compared the [native TypeScript contracts](https://github.com/trakt/trakt-api/tree/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts), the OpenAPI snapshot and [v1.7 endpoints](https://github.com/dvcol/trakt-http-client/tree/v1.7.0/lib/api/endpoints). The deployed v1 app returned both versions of Fargo in one search and displayed watchlist and history entries. The remaining variants are based on declarations and intercepted HTTP tests. They have not all been exercised against a live account.
+
+| Area | Evidence and correction | Remove when upstream provides |
+| --- | --- | --- |
+| Search, exact search and trending | The [native factory](https://github.com/trakt/trakt-api/blob/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts/search/schema/request/searchTypeParamFactory.ts) accepts combinations but emits the individual enum members. Expand each bounded enum into distinct comma-separated selections in caller order. Restore the [v1 text search](https://github.com/dvcol/trakt-http-client/blob/v1.7.0/lib/api/endpoints/search.endpoint.ts#L38-L62) query filter `fields`. | A generated mixed search type and the query parameter. |
+| Page sizes | The [native limitless query](https://github.com/trakt/trakt-api/blob/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts/_internal/request/limitlessQuerySchema.ts) accepts integers and `all` but emits only a string. Accept numeric page sizes while keeping existing string callers working. | Native integer and string union for `limit`. |
+| Sync | [V1](https://github.com/dvcol/trakt-http-client/blob/v1.7.0/lib/api/endpoints/sync.endpoint.ts) allows omitted trailing segments. Add `All` and `ByType` for history, ratings, favorites and watchlist. The last two also support `Sorted` without a direction. The sync history variants return raw pages so consumers can detect repeated plays. | Separate GET paths for the shorter forms. |
+| Personal and public lists | [User endpoints](https://github.com/dvcol/trakt-http-client/blob/v1.7.0/lib/api/endpoints/users.endpoint.ts) allow watchlist filters, ratings without a score and a personal list with an optional `type` query. [Public lists](https://github.com/dvcol/trakt-http-client/blob/v1.7.0/lib/api/endpoints/lists.endpoint.ts#L179-L195) accept an optional type segment. | Corresponding path and query declarations. |
+| Default order | Native [watchlist](https://github.com/trakt/trakt-api/blob/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts/users/subroutes/watchlist.ts) and [favorites](https://github.com/trakt/trakt-api/blob/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts/users/subroutes/favorites.ts) allow absent sort. Comment sort is nullable. Add explicit `Default` methods because [OpenAPI requires path parameters](https://spec.openapis.org/oas/v3.0.2.html#parameter-object). | GET paths without the final sort segment. |
+
+Calendar target parameters already cover both v1 scopes. Translation paths with a language suffix, saved filters and old recommendation routes have insufficient evidence for restoring a route from v1 alone. History removal already has both payloads in the contract. Its public API belongs in the account client.
+
+## Updating
+
+1. Run `pnpm run update:contract` and review snapshot changes. Only add an exception with specific evidence and a regression case in [corrections.test.ts](../test/unit/corrections.test.ts).
+2. Run `pnpm run generate`. A conflicting GET, changed path parameters, missing source or unexpected search enum needs review. Remove any superseded correction and keep the public name through [operation aliases](../scripts/operations.ts) if needed.
+3. Review both generated diffs with `git diff --histogram`. Run `pnpm run check:generated` and the affected tests before committing the snapshot and client together.
