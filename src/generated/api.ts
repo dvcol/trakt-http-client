@@ -82141,8 +82141,8 @@ const getApiSearchQueryUrl = (
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/search${type === null ? '' : '/' + encodeURIComponent(String(type))}?${stringifiedParams}`
-    : `/search${type === null ? '' : '/' + encodeURIComponent(String(type))}`;
+    ? `/search${type === null ? '' : '/' + encodeURIComponent(String(type)).replaceAll('%2C', ',')}?${stringifiedParams}`
+    : `/search${type === null ? '' : '/' + encodeURIComponent(String(type)).replaceAll('%2C', ',')}`;
 };
 
 const apiSearchQuery =
@@ -82505,8 +82505,8 @@ const getApiSearchExactUrl = (type: 'movie' | 'movie,show' | 'show' | 'show,movi
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/search${type === null ? '' : '/' + encodeURIComponent(String(type))}/exact?${stringifiedParams}`
-    : `/search${type === null ? '' : '/' + encodeURIComponent(String(type))}/exact`;
+    ? `/search${type === null ? '' : '/' + encodeURIComponent(String(type)).replaceAll('%2C', ',')}/exact?${stringifiedParams}`
+    : `/search${type === null ? '' : '/' + encodeURIComponent(String(type)).replaceAll('%2C', ',')}/exact`;
 };
 
 const apiSearchExact =
@@ -82562,8 +82562,8 @@ const getApiSearchTrendingUrl = (
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/search/recent_by_id/global${type === null ? '' : '/' + encodeURIComponent(String(type))}?${stringifiedParams}`
-    : `/search/recent_by_id/global${type === null ? '' : '/' + encodeURIComponent(String(type))}`;
+    ? `/search/recent_by_id/global${type === null ? '' : '/' + encodeURIComponent(String(type)).replaceAll('%2C', ',')}?${stringifiedParams}`
+    : `/search/recent_by_id/global${type === null ? '' : '/' + encodeURIComponent(String(type)).replaceAll('%2C', ',')}`;
 };
 
 const apiSearchTrending =

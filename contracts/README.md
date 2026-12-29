@@ -24,13 +24,13 @@ Calendar target parameters already cover both v1 scopes. Translation paths with 
 
 Native requests can omit country on releases and four watch-now routes, type on three searches and reaction on comment deletion. Keep each `Default` variant separate until the shorter route is published. Only the search path uses literal CSV delimiters. These URL checks use intercepted fetch. The reaction description still asks for an explicit value, so prefer the explicit delete until server support for omission is confirmed.
 
-[URL generation](../scripts/urls.ts) preserves the distinction observed with an intercepted native client. A null comment sort or search type omits the segment. An explicit null query value sends an empty value, an omitted value sends no key, and the text `'null'` stays text. Retire the guarded rewrites when Orval matches those URLs.
+Pass the prepared document to the [generator](../scripts/generate.ts). Use `x-omit-if-null` on nullable path fields and `x-preserve-commas` on the three search type segments. Set `nullQuery` to `empty` so explicit null sends an empty value, omission sends no key, and the text `'null'` stays text. Remove a setting when the native contract and generated requests agree without it.
 
 ## Native responses
 
 - [Watched routes](https://github.com/trakt/trakt-api/tree/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts/users/subroutes/watched.ts) declare full and minimal results for each of the same two paths. OpenAPI keeps the last operation. [The users adapter](../src/watched.ts) calls the shared typed path and checks the medium on every row. Use `watchedMovies` or `watchedShows` for full arrays. The existing `watchedMinimalMovies` and `watchedMinimalShows` return records and require `extended: 'min'`.
 - [Response corrections](../scripts/responses.ts) narrow only the 15 literal null markers to a nullable singleton enum. This removes stray strings from episode unions and leaves real nullable timestamps alone. The [reaction summary](https://github.com/trakt/trakt-api/tree/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts/_internal/response/reactionsResponseSchema.ts) is a partial record keyed by the reaction enum. Recover those keys from the shared path parameter.
-- The exporter encodes undefined responses as empty schemas. Restore `undefined` for the 116 declared statuses and the derived reaction delete. Errors still reject with `HttpError`. Retire these corrections when the generated declarations agree with the native variants, keys, literal nulls and empty payloads without them.
+- The exporter encodes undefined responses as empty schemas. Mark only top-level empty JSON response schemas and the verified bodyless requests with `x-undefined`. Restore `undefined` for the 116 declared statuses and the derived reaction delete. Errors still reject with `HttpError`. Retire these corrections when the generated declarations agree with the native variants, keys, literal nulls and empty payloads without them.
 
 ## Checking parity
 

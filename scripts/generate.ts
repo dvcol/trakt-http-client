@@ -4,11 +4,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { defineOxfmtConfig } from '@dvcol/lint-config/oxfmt';
-import { generateClient } from '@dvcol/open-api-fetch-client/generate';
+import { generateClient } from '@dvcol/open-api-generator/generate';
 import { format } from 'oxfmt';
 
-import { correctRoutes, emptyBodies, emptyResponses, nativeUrls } from './corrections.ts';
-import { ALIASES } from './operations.ts';
+import { correctRoutes } from './corrections.ts';
+import { NAMING } from './operations.ts';
 import { loadContract } from './normalize.ts';
 
 const OUTPUT = 'src/generated/api.ts';
@@ -72,22 +72,19 @@ for (const [operationId, fields] of REQUEST_IDS) {
 }
 
 /** Render into a temporary directory so verification never overwrites the source being checked. */
-async function render(input: string, output: string): Promise<string> {
-  await generateClient({ input, output, aliases: ALIASES, naming: 'resource' });
+async function render(output: string): Promise<string> {
+  await generateClient({ input: contract, output, ...NAMING, nullQuery: 'empty' });
   const source = await readFile(output, 'utf8');
-  const corrected = nativeUrls(emptyResponses(emptyBodies(source)));
-  const { code, errors } = await format(OUTPUT, `${HEADER}\n${corrected}`, defineOxfmtConfig());
+  const { code, errors } = await format(OUTPUT, `${HEADER}\n${source}`, defineOxfmtConfig());
   if (errors.length > 0) throw new AggregateError(errors, 'Invalid generated Trakt client');
   return code;
 }
 
 await using directory = await mkdtempDisposable(path.join(tmpdir(), 'trakt-api-'));
-const input = path.join(directory.path, 'normalized.json');
 const output = path.join(directory.path, 'api.ts');
-await writeFile(input, JSON.stringify(contract));
-const generated = await render(input, output);
+const generated = await render(output);
 if (process.argv.includes('--check')) {
-  const repeated = await render(input, output);
+  const repeated = await render(output);
   if (repeated !== generated) throw new Error('Trakt client generation is not deterministic');
   const tracked = await readFile(OUTPUT, 'utf8');
   if (tracked !== generated) throw new Error('Stale src/generated/api.ts. Run pnpm run generate and commit the updated source.');

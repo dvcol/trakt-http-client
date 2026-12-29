@@ -1,13 +1,13 @@
 import type { loadContract } from './normalize.ts';
 import assert from 'node:assert/strict';
 import { z } from 'zod';
+import { PARAMETER } from './normalize.ts';
 import { correctResponses } from './responses.ts';
 import { correctInput } from './inputs.ts';
 
 type Paths = Awaited<ReturnType<typeof loadContract>>['paths'];
 type Operation = Paths[string][string];
 
-const PARAMETER = z.looseObject({ in: z.string(), name: z.string(), schema: z.looseObject({}) });
 const MIN_TYPES = 2;
 const MAX_TYPES = 5;
 const SEARCH_TYPES = z
@@ -78,8 +78,7 @@ function correctSearch(paths: Paths, path: string): void {
   assert.ok(type, `Review search type in ${path}`);
   const types = SEARCH_TYPES.parse(type.schema.enum);
   assert.equal(new Set(types).size, types.length, `Review repeated types in ${path}`);
-  type.schema.type = 'string';
-  type.schema.enum = combinations(types);
+  type.schema = { ...type.schema, type: 'string', 'x-preserve-commas': true, enum: combinations(types) };
   if (path === '/search/{type}') addFilter(parameters, 'fields');
   operation.parameters = parameters;
 }
@@ -212,6 +211,3 @@ function correctRoutes(paths: Paths): void {
 }
 
 export { correctRoutes };
-export { emptyResponses } from './responses.ts';
-export { nativeUrls } from './urls.ts';
-export { emptyBodies } from './inputs.ts';

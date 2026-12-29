@@ -1,22 +1,21 @@
 import type { Endpoint } from './native.ts';
-import { camel } from 'orval';
-import { ALIASES } from './operations.ts';
+import { operationName, operationSymbol } from '@dvcol/open-api-generator/generate';
+import { NAMING } from './operations.ts';
 
 const FULL = new Map([
   ['users.watched.movies', 'watchedMovies'],
   ['users.watched.shows', 'watchedShows'],
 ]);
-const HISTORY = new Map(Object.entries(ALIASES));
 
 /** Match the SDK names, including the public history aliases. Missing or renamed exports fail compilation. */
 function names(entry: Endpoint): { symbol: string; method: string } {
   const full = FULL.get(entry.name);
-  if (full !== undefined) return { symbol: camel(`api-users-${full}`), method: `Trakt['users']['${full}']` };
-  const alias = HISTORY.get(entry.id);
-  const suffix = entry.id.replace(/^[a-z]+/u, '');
-  const resource = alias?.resource ?? camel(entry.name.split('.')[0] ?? '');
-  const local = alias?.method ?? camel(camel(suffix).slice(resource.length));
-  return { symbol: camel(`api-${resource}-${local}`), method: `Api['${resource}']['${local}']` };
+  if (full !== undefined) {
+    const symbol = operationSymbol({ resource: 'users', method: full });
+    return { symbol, method: `Trakt['users']['${full}']` };
+  }
+  const operation = operationName(entry.id, entry.tags, NAMING);
+  return { symbol: operationSymbol(operation), method: `Api['${operation.resource}']['${operation.method}']` };
 }
 
 function assertion(label: string, expected: string, actual: string): string {
