@@ -109,7 +109,7 @@ Git tracks the [normalized contract](contracts/trakt.json) and the [generated cl
 
 ## Contract review
 
-This draft pins [the generator preview](https://github.com/dvcol/open-api-fetch-client/pull/14) as a build-only dependency. Before merging, pin the released package, switch the two build imports to `@dvcol/open-api-fetch-client/generate`, remove the preview dependency and its exact `allowBuilds` entry, then refresh the lockfile and rerun generation, parity and packed consumer checks.
+Generation and [native parity checks](contracts/README.md#checking-parity) use the same release of `@dvcol/open-api-fetch-client` as the transport. Only the build scripts import its `/generate` entry point. When upgrading it, run `pnpm run check:generated`, `pnpm run check:parity` and `pnpm run verify:package`.
 
 Run `pnpm run update:contract` to refresh all paths, security schemes and hosts. The generator groups operations by their first tag and shortens repeated prefixes. For example, `getShowsSeasonInfo` becomes `shows.seasonInfo`. Only the existing `history.list`, `history.add` and `history.remove` names need aliases. The OAuth facade owns the separate authentication host. The Fetch transport combines account and caller cancellation for every data method. A missing or duplicate operation ID requires manual review. Run `pnpm run generate` after a contract, alias or generator change. Review both diffs and commit them together. `pnpm run check:generated` regenerates twice in temporary storage and fails on inconsistent or stale output. It leaves the working tree unchanged.
 

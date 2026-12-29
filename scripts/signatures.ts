@@ -1,5 +1,5 @@
 import type { Endpoint } from './native.ts';
-import { operationName, operationSymbol } from '@dvcol/open-api-generator/generate';
+import { operationName, operationSymbol } from '@dvcol/open-api-fetch-client/generate';
 import { NAMING } from './operations.ts';
 
 const FULL = new Map([

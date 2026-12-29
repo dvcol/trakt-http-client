@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { defineOxfmtConfig } from '@dvcol/lint-config/oxfmt';
-import { generateClient } from '@dvcol/open-api-generator/generate';
+import { generateClient } from '@dvcol/open-api-fetch-client/generate';
 import { format } from 'oxfmt';
 
 import { correctRoutes } from './corrections.ts';

@@ -4,6 +4,8 @@
 
 ## Evidence and retirement
 
+Follow [trakt/trakt-api#1124](https://github.com/trakt/trakt-api/issues/1124) for differences between the public document and the native definitions. When a fix lands, update the snapshot and native revision together, remove the corresponding correction and rerun the parity check.
+
 The December 2026 audit compared the [native TypeScript contracts](https://github.com/trakt/trakt-api/tree/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts), the OpenAPI snapshot and [v1.7 endpoints](https://github.com/dvcol/trakt-http-client/tree/v1.7.0/lib/api/endpoints). The deployed v1 app returned both versions of Fargo in one search and displayed watchlist and history entries. The remaining variants are based on declarations and intercepted HTTP tests. They have not all been exercised against a live account.
 
 | Area | Evidence and correction | Remove when upstream provides |
