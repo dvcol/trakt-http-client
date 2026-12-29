@@ -57,7 +57,7 @@
     "release:changelog": "extract-changelog-release"
   },
   "dependencies": {
-    "@dvcol/open-api-fetch-client": "1.1.0",
+    "@dvcol/open-api-fetch-client": "1.2.0",
     "@noble/hashes": "2.5.1",
     "zod": "4.6.7"
   },
@@ -66,7 +66,6 @@
     "@commitlint/config-conventional": "21.3.0",
     "@commitlint/types": "21.3.0",
     "@dvcol/lint-config": "1.0.0",
-    "@dvcol/open-api-generator": "github:dvcol/open-api-fetch-client#d4136534a25b12ae8b1efae48d9d069c42dde95e",
     "@faker-js/faker": "10.3.0",
     "@modelcontextprotocol/server": "2.4.0",
     "@types/node": "26.6.12",
