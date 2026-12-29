@@ -88,6 +88,8 @@ Save, consume and clear the single attempt synchronously. Replace the old attemp
 
 Applications already coordinating refresh and sign-out can use `createTraktApi({ clientId, session })` for data methods only. Supply `getToken()`, `getSignal()` and `refresh()`. Abort the account signal on sign-out or replacement. Finish installing a rotated grant before resolving refresh. A custom `decode` must preserve the original numeric tokens of standalone IDs.
 
+For a host-managed session, call `refreshTraktGrant({ clientId, redirectUri, refreshToken, signal })` inside the account's refresh lock. Read the latest token after acquiring the lock. Save both returned tokens and their lifetime before releasing it. The operation makes one OAuth request and has no storage or retry policy. A response can omit `scope` or `token_type` in the returned `TraktRenewal`. Preserve the replacement pair without guessing missing fields. Both flows reject blank tokens and require positive integer seconds for `created_at` and `expires_in` before saving. The regular `client.oauth.refresh()` still requires a complete grant and shares in-flight work. Cancel individual waiters separately from the account exchange.
+
 Browser builds require Fetch, Web Crypto, `AbortSignal.any`, `AbortSignal.throwIfAborted`, `Promise.withResolvers`, JSON parse source context and `JSON.rawJSON` for exact IDs. Check these capabilities on older devices. Browser support does not change the provider's CORS or redirect policy.
 
 ## Removing history

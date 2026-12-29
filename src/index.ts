@@ -94,6 +94,8 @@ function createTrakt(options: TraktOptions): Trakt {
 }
 
 export { createTrakt, createTraktApi };
+export { refreshTraktGrant } from './oauth.ts';
+export type { RefreshOptions, TraktRenewal } from './oauth.ts';
 export { HttpError } from '@dvcol/open-api-fetch-client';
 export { OAuthError } from './error.ts';
 export { RateLimit } from './rate.ts';

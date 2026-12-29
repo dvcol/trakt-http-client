@@ -8,6 +8,7 @@ import { createClient } from './generated/api.ts';
 import { authorize, consume, memoryStore } from './authorization.ts';
 import { delay } from './delay.ts';
 import { decode } from './identifiers.ts';
+import { RENEWAL, TOKEN } from './session.ts';
 
 const ORIGIN = 'https://auth.trakt.tv';
 const SECOND = 1000;
@@ -22,12 +23,22 @@ const DEVICE = z.object({
   interval: z.number().positive(),
 });
 
-interface OAuthOptions extends GrantStore {
+interface Application {
   clientId: string;
   redirectUri: string;
   fetch?: typeof globalThis.fetch;
+}
+
+interface OAuthOptions extends Application, GrantStore {
   attempts?: OAuthAttemptStore;
 }
+
+interface RefreshOptions extends Application {
+  refreshToken: string;
+  signal?: AbortSignal;
+}
+
+type TraktRenewal = z.infer<typeof RENEWAL>;
 
 interface Device extends z.infer<typeof DEVICE> {
   expiresAt: number;
@@ -54,6 +65,29 @@ async function decodeGrant(response: Response): Promise<unknown> {
 }
 
 /** Token handling stays on the OAuth origin and never inherits an API bearer header. */
+function oauthEndpoints(request = globalThis.fetch): Endpoints {
+  return createClient({ baseUrl: ORIGIN, fetch: authorizedFetch(request), decode: decodeGrant }).oauth;
+}
+
+/** Use the same public client request for host-managed and SDK-managed rotations. */
+async function requestRefresh(api: Endpoints, options: RefreshOptions): Promise<{ data: unknown; status: number }> {
+  const { clientId, redirectUri, refreshToken, signal } = options;
+  signal?.throwIfAborted();
+  if (!TOKEN.safeParse(refreshToken).success) throw new OAuthError(PENDING, 'invalid_request');
+  return api.token(
+    { client_id: clientId, redirect_uri: redirectUri, refresh_token: refreshToken, grant_type: 'refresh_token' },
+    signal ? { signal } : undefined,
+  );
+}
+
+/** Exchange once. The caller owns serialization and must persist the new pair before releasing its lock. */
+async function refreshTraktGrant(options: RefreshOptions): Promise<TraktRenewal> {
+  const { data, status } = await requestRefresh(oauthEndpoints(options.fetch), options);
+  const grant = RENEWAL.safeParse(data);
+  if (grant.success) return grant.data;
+  throw new OAuthError(status, 'invalid_token_response');
+}
+
 class OAuth {
   readonly #options: OAuthOptions;
   readonly #api: Endpoints;
@@ -65,7 +99,7 @@ class OAuth {
     this.#options = options;
     this.#attempts = options.attempts ?? memoryStore();
     this.#session = session;
-    this.#api = createClient({ baseUrl: ORIGIN, fetch: authorizedFetch(options.fetch ?? globalThis.fetch), decode: decodeGrant }).oauth;
+    this.#api = oauthEndpoints(options.fetch);
   }
 
   public authorize(): string {
@@ -80,24 +114,21 @@ class OAuth {
     if (!code || !state) throw new OAuthError(PENDING, 'invalid_callback');
     const lifetime = this.#session.loginSignal(signal);
     const verifier = consume(this.#options, this.#attempts, state);
-    await this.#token({ code, code_verifier: verifier, grant_type: 'authorization_code' }, lifetime);
+    const { clientId, redirectUri } = this.#options;
+    const result = await this.#api.token(
+      { client_id: clientId, redirect_uri: redirectUri, code, code_verifier: verifier, grant_type: 'authorization_code' },
+      { signal: lifetime },
+    );
+    await this.#session.signIn(result.data, lifetime);
   }
 
   public async refresh(signal?: AbortSignal): Promise<void> {
-    await this.#session.refresh(async (token, lifetime) => {
-      await this.#token({ refresh_token: token, grant_type: 'refresh_token' }, lifetime);
+    await this.#session.refresh(async (refreshToken, lifetime) => {
+      const { clientId, redirectUri } = this.#options;
+      const { data } = await requestRefresh(this.#api, { clientId, redirectUri, refreshToken, signal: lifetime });
+      if (refreshToken !== this.#options.current()?.refresh_token) throw new OAuthError(PENDING, 'session_changed');
+      await this.#session.save(data, lifetime);
     }, signal);
-  }
-
-  async #token(
-    grant: { code: string; code_verifier: string; grant_type: 'authorization_code' } | { refresh_token: string; grant_type: 'refresh_token' },
-    signal: AbortSignal,
-  ): Promise<void> {
-    const { clientId, redirectUri } = this.#options;
-    const result = await this.#api.token({ client_id: clientId, redirect_uri: redirectUri, ...grant }, { signal });
-    if (grant.grant_type === 'authorization_code') return this.#session.signIn(result.data, signal);
-    if (grant.refresh_token !== this.#options.current()?.refresh_token) throw new OAuthError(PENDING, 'session_changed');
-    return this.#session.save(result.data, signal);
   }
 
   public async startDevice(signal?: AbortSignal): Promise<Device> {
@@ -151,5 +182,5 @@ class OAuth {
   }
 }
 
-export { OAuth };
-export type { OAuthOptions };
+export { OAuth, refreshTraktGrant };
+export type { OAuthOptions, RefreshOptions, TraktRenewal };
