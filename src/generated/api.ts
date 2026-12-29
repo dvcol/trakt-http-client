@@ -40,7 +40,8 @@ export type ApiAwardsCeremonies200Item = {
 };
 
 export type ApiCalendarsDvdReleasesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsDvdReleasesExtended;
   /** @nullable */
   watchnow?: ApiCalendarsDvdReleasesWatchnow;
   /** @nullable */
@@ -82,6 +83,26 @@ export type ApiCalendarsDvdReleasesParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiCalendarsDvdReleasesExtended = (typeof ApiCalendarsDvdReleasesExtended)[keyof typeof ApiCalendarsDvdReleasesExtended] | null;
+
+export const ApiCalendarsDvdReleasesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsDvdReleasesWatchnow = (typeof ApiCalendarsDvdReleasesWatchnow)[keyof typeof ApiCalendarsDvdReleasesWatchnow] | null;
 
@@ -211,7 +232,8 @@ export type ApiCalendarsDvdReleases200Item = {
 };
 
 export type ApiCalendarsMediaParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsMediaExtended;
   /** @nullable */
   watchnow?: ApiCalendarsMediaWatchnow;
   /** @nullable */
@@ -249,6 +271,26 @@ export type ApiCalendarsMediaParams = {
   type?: ApiCalendarsMediaType;
   group?: ApiCalendarsMediaGroup;
 };
+
+export type ApiCalendarsMediaExtended = (typeof ApiCalendarsMediaExtended)[keyof typeof ApiCalendarsMediaExtended] | null;
+
+export const ApiCalendarsMediaExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsMediaWatchnow = (typeof ApiCalendarsMediaWatchnow)[keyof typeof ApiCalendarsMediaWatchnow] | null;
 
@@ -716,7 +758,8 @@ export type ApiCalendarsMedia200Item = {
 };
 
 export type ApiCalendarsMoviesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsMoviesExtended;
   /** @nullable */
   watchnow?: ApiCalendarsMoviesWatchnow;
   /** @nullable */
@@ -758,6 +801,26 @@ export type ApiCalendarsMoviesParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiCalendarsMoviesExtended = (typeof ApiCalendarsMoviesExtended)[keyof typeof ApiCalendarsMoviesExtended] | null;
+
+export const ApiCalendarsMoviesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsMoviesWatchnow = (typeof ApiCalendarsMoviesWatchnow)[keyof typeof ApiCalendarsMoviesWatchnow] | null;
 
@@ -887,7 +950,8 @@ export type ApiCalendarsMovies200Item = {
 };
 
 export type ApiCalendarsShowsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsShowsExtended;
   /** @nullable */
   watchnow?: ApiCalendarsShowsWatchnow;
   /** @nullable */
@@ -930,6 +994,26 @@ export type ApiCalendarsShowsParams = {
   ignore_watchlisted?: boolean | null;
   group?: ApiCalendarsShowsGroup;
 };
+
+export type ApiCalendarsShowsExtended = (typeof ApiCalendarsShowsExtended)[keyof typeof ApiCalendarsShowsExtended] | null;
+
+export const ApiCalendarsShowsExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsShowsWatchnow = (typeof ApiCalendarsShowsWatchnow)[keyof typeof ApiCalendarsShowsWatchnow] | null;
 
@@ -1264,7 +1348,8 @@ export type ApiCalendarsShows200Item = {
 };
 
 export type ApiCalendarsFinalesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsFinalesExtended;
   /** @nullable */
   watchnow?: ApiCalendarsFinalesWatchnow;
   /** @nullable */
@@ -1306,6 +1391,26 @@ export type ApiCalendarsFinalesParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiCalendarsFinalesExtended = (typeof ApiCalendarsFinalesExtended)[keyof typeof ApiCalendarsFinalesExtended] | null;
+
+export const ApiCalendarsFinalesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsFinalesWatchnow = (typeof ApiCalendarsFinalesWatchnow)[keyof typeof ApiCalendarsFinalesWatchnow] | null;
 
@@ -1634,7 +1739,8 @@ export type ApiCalendarsFinales200Item = {
 };
 
 export type ApiCalendarsNewShowsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsNewShowsExtended;
   /** @nullable */
   watchnow?: ApiCalendarsNewShowsWatchnow;
   /** @nullable */
@@ -1676,6 +1782,26 @@ export type ApiCalendarsNewShowsParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiCalendarsNewShowsExtended = (typeof ApiCalendarsNewShowsExtended)[keyof typeof ApiCalendarsNewShowsExtended] | null;
+
+export const ApiCalendarsNewShowsExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsNewShowsWatchnow = (typeof ApiCalendarsNewShowsWatchnow)[keyof typeof ApiCalendarsNewShowsWatchnow] | null;
 
@@ -2004,7 +2130,8 @@ export type ApiCalendarsNewShows200Item = {
 };
 
 export type ApiCalendarsSeasonPremieresParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsSeasonPremieresExtended;
   /** @nullable */
   watchnow?: ApiCalendarsSeasonPremieresWatchnow;
   /** @nullable */
@@ -2046,6 +2173,28 @@ export type ApiCalendarsSeasonPremieresParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiCalendarsSeasonPremieresExtended =
+  | (typeof ApiCalendarsSeasonPremieresExtended)[keyof typeof ApiCalendarsSeasonPremieresExtended]
+  | null;
+
+export const ApiCalendarsSeasonPremieresExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsSeasonPremieresWatchnow =
   | (typeof ApiCalendarsSeasonPremieresWatchnow)[keyof typeof ApiCalendarsSeasonPremieresWatchnow]
@@ -2376,7 +2525,8 @@ export type ApiCalendarsSeasonPremieres200Item = {
 };
 
 export type ApiCalendarsStreamingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsStreamingExtended;
   /** @nullable */
   watchnow?: ApiCalendarsStreamingWatchnow;
   /** @nullable */
@@ -2418,6 +2568,26 @@ export type ApiCalendarsStreamingParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiCalendarsStreamingExtended = (typeof ApiCalendarsStreamingExtended)[keyof typeof ApiCalendarsStreamingExtended] | null;
+
+export const ApiCalendarsStreamingExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsStreamingWatchnow = (typeof ApiCalendarsStreamingWatchnow)[keyof typeof ApiCalendarsStreamingWatchnow] | null;
 
@@ -2547,7 +2717,8 @@ export type ApiCalendarsStreaming200Item = {
 };
 
 export type ApiCalendarsReleasesHotParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsReleasesHotExtended;
   /** @nullable */
   watchnow?: ApiCalendarsReleasesHotWatchnow;
   /** @nullable */
@@ -2585,6 +2756,26 @@ export type ApiCalendarsReleasesHotParams = {
   type?: ApiCalendarsReleasesHotType;
   group?: ApiCalendarsReleasesHotGroup;
 };
+
+export type ApiCalendarsReleasesHotExtended = (typeof ApiCalendarsReleasesHotExtended)[keyof typeof ApiCalendarsReleasesHotExtended] | null;
+
+export const ApiCalendarsReleasesHotExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsReleasesHotWatchnow = (typeof ApiCalendarsReleasesHotWatchnow)[keyof typeof ApiCalendarsReleasesHotWatchnow] | null;
 
@@ -3052,7 +3243,8 @@ export type ApiCalendarsReleasesHot200Item = {
 };
 
 export type ApiCalendarsReleasesHotFinalesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsReleasesHotFinalesExtended;
   /** @nullable */
   watchnow?: ApiCalendarsReleasesHotFinalesWatchnow;
   /** @nullable */
@@ -3088,6 +3280,28 @@ export type ApiCalendarsReleasesHotFinalesParams = {
   /** @nullable */
   parental_include_unrated?: boolean | null;
 };
+
+export type ApiCalendarsReleasesHotFinalesExtended =
+  | (typeof ApiCalendarsReleasesHotFinalesExtended)[keyof typeof ApiCalendarsReleasesHotFinalesExtended]
+  | null;
+
+export const ApiCalendarsReleasesHotFinalesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsReleasesHotFinalesWatchnow =
   | (typeof ApiCalendarsReleasesHotFinalesWatchnow)[keyof typeof ApiCalendarsReleasesHotFinalesWatchnow]
@@ -3418,7 +3632,8 @@ export type ApiCalendarsReleasesHotFinales200Item = {
 };
 
 export type ApiCalendarsReleasesHotNewParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsReleasesHotNewExtended;
   /** @nullable */
   watchnow?: ApiCalendarsReleasesHotNewWatchnow;
   /** @nullable */
@@ -3454,6 +3669,26 @@ export type ApiCalendarsReleasesHotNewParams = {
   /** @nullable */
   parental_include_unrated?: boolean | null;
 };
+
+export type ApiCalendarsReleasesHotNewExtended = (typeof ApiCalendarsReleasesHotNewExtended)[keyof typeof ApiCalendarsReleasesHotNewExtended] | null;
+
+export const ApiCalendarsReleasesHotNewExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsReleasesHotNewWatchnow = (typeof ApiCalendarsReleasesHotNewWatchnow)[keyof typeof ApiCalendarsReleasesHotNewWatchnow] | null;
 
@@ -3782,7 +4017,8 @@ export type ApiCalendarsReleasesHotNew200Item = {
 };
 
 export type ApiCalendarsReleasesHotPremieresParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCalendarsReleasesHotPremieresExtended;
   /** @nullable */
   watchnow?: ApiCalendarsReleasesHotPremieresWatchnow;
   /** @nullable */
@@ -3818,6 +4054,28 @@ export type ApiCalendarsReleasesHotPremieresParams = {
   /** @nullable */
   parental_include_unrated?: boolean | null;
 };
+
+export type ApiCalendarsReleasesHotPremieresExtended =
+  | (typeof ApiCalendarsReleasesHotPremieresExtended)[keyof typeof ApiCalendarsReleasesHotPremieresExtended]
+  | null;
+
+export const ApiCalendarsReleasesHotPremieresExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiCalendarsReleasesHotPremieresWatchnow =
   | (typeof ApiCalendarsReleasesHotPremieresWatchnow)[keyof typeof ApiCalendarsReleasesHotPremieresWatchnow]
@@ -4923,8 +5181,17 @@ export type ApiCommentsEdit200 = {
 };
 
 export type ApiCommentsItemParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCommentsItemExtended;
 };
+
+export type ApiCommentsItemExtended = (typeof ApiCommentsItemExtended)[keyof typeof ApiCommentsItemExtended] | null;
+
+export const ApiCommentsItemExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 /**
  * @nullable
@@ -5769,11 +6036,20 @@ export type ApiCommentsLikes200Item = {
 };
 
 export type ApiCommentsReactionsAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCommentsReactionsAllExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiCommentsReactionsAllExtended = (typeof ApiCommentsReactionsAllExtended)[keyof typeof ApiCommentsReactionsAllExtended] | null;
+
+export const ApiCommentsReactionsAllExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiCommentsReactionsAll200ItemReactionType =
   (typeof ApiCommentsReactionsAll200ItemReactionType)[keyof typeof ApiCommentsReactionsAll200ItemReactionType];
@@ -5867,12 +6143,25 @@ export type ApiCommentsReactionsSummary200 = {
 };
 
 export type ApiCommentsRepliesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCommentsRepliesExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiCommentsRepliesExtended = (typeof ApiCommentsRepliesExtended)[keyof typeof ApiCommentsRepliesExtended] | null;
+
+export const ApiCommentsRepliesExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -6104,12 +6393,25 @@ export type ApiCommentsReportBody = {
 };
 
 export type ApiCommentsRecentParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCommentsRecentExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
   include_replies?: boolean;
 };
+
+export type ApiCommentsRecentExtended = (typeof ApiCommentsRecentExtended)[keyof typeof ApiCommentsRecentExtended] | null;
+
+export const ApiCommentsRecentExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -6746,12 +7048,25 @@ export type ApiCommentsRecent200Item = {
 };
 
 export type ApiCommentsTrendingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCommentsTrendingExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
   include_replies?: boolean;
 };
+
+export type ApiCommentsTrendingExtended = (typeof ApiCommentsTrendingExtended)[keyof typeof ApiCommentsTrendingExtended] | null;
+
+export const ApiCommentsTrendingExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -7389,12 +7704,25 @@ export type ApiCommentsTrending200Item = {
 };
 
 export type ApiCommentsUpdatesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiCommentsUpdatesExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
   include_replies?: boolean;
 };
+
+export type ApiCommentsUpdatesExtended = (typeof ApiCommentsUpdatesExtended)[keyof typeof ApiCommentsUpdatesExtended] | null;
+
+export const ApiCommentsUpdatesExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -8056,9 +8384,37 @@ export type ApiEpisodesReportBody = {
 };
 
 export type ApiEpisodesWatchnowParams = {
-  links?: unknown;
-  extended?: unknown;
+  /** @nullable */
+  links?: ApiEpisodesWatchnowLinks;
+  /** @nullable */
+  extended?: ApiEpisodesWatchnowExtended;
 };
+
+export type ApiEpisodesWatchnowLinks = (typeof ApiEpisodesWatchnowLinks)[keyof typeof ApiEpisodesWatchnowLinks] | null;
+
+export const ApiEpisodesWatchnowLinks = {
+  tvos: 'tvos',
+  direct: 'direct',
+  android: 'android',
+  webos: 'webos',
+  'android,webos': 'android,webos',
+  'direct,android': 'direct,android',
+  'direct,webos': 'direct,webos',
+  'direct,android,webos': 'direct,android,webos',
+  'tvos,direct': 'tvos,direct',
+  'tvos,android': 'tvos,android',
+  'tvos,webos': 'tvos,webos',
+  'tvos,android,webos': 'tvos,android,webos',
+  'tvos,direct,android': 'tvos,direct,android',
+  'tvos,direct,webos': 'tvos,direct,webos',
+  'tvos,direct,android,webos': 'tvos,direct,android,webos',
+} as const;
+
+export type ApiEpisodesWatchnowExtended = (typeof ApiEpisodesWatchnowExtended)[keyof typeof ApiEpisodesWatchnowExtended] | null;
+
+export const ApiEpisodesWatchnowExtended = {
+  streaming_ranks: 'streaming_ranks',
+} as const;
 
 export type ApiEpisodesWatchnow200CableItemLinkWebosParams = {
   contentTarget: string;
@@ -8265,8 +8621,15 @@ export type ApiEpisodesWatchnow200 = {
 };
 
 export type ApiGenresListParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiGenresListExtended;
 };
+
+export type ApiGenresListExtended = (typeof ApiGenresListExtended)[keyof typeof ApiGenresListExtended] | null;
+
+export const ApiGenresListExtended = {
+  subgenres: 'subgenres',
+} as const;
 
 export type ApiGenresList200ItemSubgenresItem = {
   name: string;
@@ -8285,7 +8648,8 @@ export type ApiLanguagesList200Item = {
 };
 
 export type ApiListsSummaryParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsSummaryExtended;
   /** @nullable */
   watchnow?: ApiListsSummaryWatchnow;
   /** @nullable */
@@ -8327,6 +8691,18 @@ export type ApiListsSummaryParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiListsSummaryExtended = (typeof ApiListsSummaryExtended)[keyof typeof ApiListsSummaryExtended] | null;
+
+export const ApiListsSummaryExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 export type ApiListsSummaryWatchnow = (typeof ApiListsSummaryWatchnow)[keyof typeof ApiListsSummaryWatchnow] | null;
 
@@ -8469,11 +8845,24 @@ export type ApiListsSummary200 = {
 };
 
 export type ApiListsCommentsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsCommentsExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiListsCommentsExtended = (typeof ApiListsCommentsExtended)[keyof typeof ApiListsCommentsExtended] | null;
+
+export const ApiListsCommentsExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -8572,7 +8961,8 @@ export type ApiListsComments200Item = {
 };
 
 export type ApiListsItemsTypedSortedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsItemsTypedSortedExtended;
   /** @nullable */
   watchnow?: ApiListsItemsTypedSortedWatchnow;
   /** @nullable */
@@ -8617,6 +9007,26 @@ export type ApiListsItemsTypedSortedParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiListsItemsTypedSortedExtended = (typeof ApiListsItemsTypedSortedExtended)[keyof typeof ApiListsItemsTypedSortedExtended] | null;
+
+export const ApiListsItemsTypedSortedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiListsItemsTypedSortedWatchnow = (typeof ApiListsItemsTypedSortedWatchnow)[keyof typeof ApiListsItemsTypedSortedWatchnow] | null;
 
@@ -9240,7 +9650,8 @@ export type ApiListsItemsTypedSorted200Item =
     };
 
 export type ApiListsItemsMovieParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsItemsMovieExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -9289,6 +9700,26 @@ export type ApiListsItemsMovieParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiListsItemsMovieExtended = (typeof ApiListsItemsMovieExtended)[keyof typeof ApiListsItemsMovieExtended] | null;
+
+export const ApiListsItemsMovieExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiListsItemsMovieSortHow = (typeof ApiListsItemsMovieSortHow)[keyof typeof ApiListsItemsMovieSortHow] | null;
 
@@ -9454,7 +9885,8 @@ export type ApiListsItemsMovie200Item = {
 };
 
 export type ApiListsItemsMediaParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsItemsMediaExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -9503,6 +9935,26 @@ export type ApiListsItemsMediaParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiListsItemsMediaExtended = (typeof ApiListsItemsMediaExtended)[keyof typeof ApiListsItemsMediaExtended] | null;
+
+export const ApiListsItemsMediaExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiListsItemsMediaSortHow = (typeof ApiListsItemsMediaSortHow)[keyof typeof ApiListsItemsMediaSortHow] | null;
 
@@ -9771,7 +10223,8 @@ export type ApiListsItemsMedia200Item =
     };
 
 export type ApiListsItemsAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsItemsAllExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -9820,6 +10273,26 @@ export type ApiListsItemsAllParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiListsItemsAllExtended = (typeof ApiListsItemsAllExtended)[keyof typeof ApiListsItemsAllExtended] | null;
+
+export const ApiListsItemsAllExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiListsItemsAllSortHow = (typeof ApiListsItemsAllSortHow)[keyof typeof ApiListsItemsAllSortHow] | null;
 
@@ -10450,7 +10923,8 @@ export type ApiListsItemsAll200Item =
     };
 
 export type ApiListsItemsShowParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsItemsShowExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -10499,6 +10973,26 @@ export type ApiListsItemsShowParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiListsItemsShowExtended = (typeof ApiListsItemsShowExtended)[keyof typeof ApiListsItemsShowExtended] | null;
+
+export const ApiListsItemsShowExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiListsItemsShowSortHow = (typeof ApiListsItemsShowSortHow)[keyof typeof ApiListsItemsShowSortHow] | null;
 
@@ -10686,12 +11180,19 @@ export type ApiListsItemsShow200Item = {
 };
 
 export type ApiListsLikesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsLikesExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiListsLikesExtended = (typeof ApiListsLikesExtended)[keyof typeof ApiListsLikesExtended] | null;
+
+export const ApiListsLikesExtended = {
+  full: 'full',
+} as const;
 
 export type ApiListsLikes200ItemUserIds = {
   /** @nullable */
@@ -10776,7 +11277,8 @@ export type ApiListsReportBody = {
 };
 
 export type ApiListsPopularParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsPopularExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -10816,6 +11318,12 @@ export type ApiListsPopularParams = {
   /** @nullable */
   parental_include_unrated?: boolean | null;
 };
+
+export type ApiListsPopularExtended = (typeof ApiListsPopularExtended)[keyof typeof ApiListsPopularExtended] | null;
+
+export const ApiListsPopularExtended = {
+  full: 'full',
+} as const;
 
 export type ApiListsPopularWatchnow = (typeof ApiListsPopularWatchnow)[keyof typeof ApiListsPopularWatchnow] | null;
 
@@ -10964,7 +11472,8 @@ export type ApiListsPopular200Item = {
 };
 
 export type ApiListsPopularByTypeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsPopularByTypeExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -11004,6 +11513,12 @@ export type ApiListsPopularByTypeParams = {
   /** @nullable */
   parental_include_unrated?: boolean | null;
 };
+
+export type ApiListsPopularByTypeExtended = (typeof ApiListsPopularByTypeExtended)[keyof typeof ApiListsPopularByTypeExtended] | null;
+
+export const ApiListsPopularByTypeExtended = {
+  full: 'full',
+} as const;
 
 export type ApiListsPopularByTypeWatchnow = (typeof ApiListsPopularByTypeWatchnow)[keyof typeof ApiListsPopularByTypeWatchnow] | null;
 
@@ -11153,7 +11668,8 @@ export type ApiListsPopularByType200Item = {
 };
 
 export type ApiListsTrendingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsTrendingExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -11193,6 +11709,12 @@ export type ApiListsTrendingParams = {
   /** @nullable */
   parental_include_unrated?: boolean | null;
 };
+
+export type ApiListsTrendingExtended = (typeof ApiListsTrendingExtended)[keyof typeof ApiListsTrendingExtended] | null;
+
+export const ApiListsTrendingExtended = {
+  full: 'full',
+} as const;
 
 export type ApiListsTrendingWatchnow = (typeof ApiListsTrendingWatchnow)[keyof typeof ApiListsTrendingWatchnow] | null;
 
@@ -11341,7 +11863,8 @@ export type ApiListsTrending200Item = {
 };
 
 export type ApiListsTrendingByTypeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsTrendingByTypeExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -11381,6 +11904,12 @@ export type ApiListsTrendingByTypeParams = {
   /** @nullable */
   parental_include_unrated?: boolean | null;
 };
+
+export type ApiListsTrendingByTypeExtended = (typeof ApiListsTrendingByTypeExtended)[keyof typeof ApiListsTrendingByTypeExtended] | null;
+
+export const ApiListsTrendingByTypeExtended = {
+  full: 'full',
+} as const;
 
 export type ApiListsTrendingByTypeWatchnow = (typeof ApiListsTrendingByTypeWatchnow)[keyof typeof ApiListsTrendingByTypeWatchnow] | null;
 
@@ -11530,7 +12059,8 @@ export type ApiListsTrendingByType200Item = {
 };
 
 export type ApiMediaAnticipatedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMediaAnticipatedExtended;
   /** @nullable */
   watchnow?: ApiMediaAnticipatedWatchnow;
   /** @nullable */
@@ -11578,6 +12108,26 @@ export type ApiMediaAnticipatedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiMediaAnticipatedExtended = (typeof ApiMediaAnticipatedExtended)[keyof typeof ApiMediaAnticipatedExtended] | null;
+
+export const ApiMediaAnticipatedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiMediaAnticipatedWatchnow = (typeof ApiMediaAnticipatedWatchnow)[keyof typeof ApiMediaAnticipatedWatchnow] | null;
 
@@ -11848,7 +12398,8 @@ export type ApiMediaAnticipated200Item = {
 };
 
 export type ApiMediaPopularParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMediaPopularExtended;
   /** @nullable */
   watchnow?: ApiMediaPopularWatchnow;
   /** @nullable */
@@ -11896,6 +12447,26 @@ export type ApiMediaPopularParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiMediaPopularExtended = (typeof ApiMediaPopularExtended)[keyof typeof ApiMediaPopularExtended] | null;
+
+export const ApiMediaPopularExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiMediaPopularWatchnow = (typeof ApiMediaPopularWatchnow)[keyof typeof ApiMediaPopularWatchnow] | null;
 
@@ -12372,7 +12943,8 @@ export type ApiMediaAnticipatedRecommendations401 = {
 };
 
 export type ApiMediaTrendingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMediaTrendingExtended;
   /** @nullable */
   watchnow?: ApiMediaTrendingWatchnow;
   /** @nullable */
@@ -12420,6 +12992,26 @@ export type ApiMediaTrendingParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiMediaTrendingExtended = (typeof ApiMediaTrendingExtended)[keyof typeof ApiMediaTrendingExtended] | null;
+
+export const ApiMediaTrendingExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiMediaTrendingWatchnow = (typeof ApiMediaTrendingWatchnow)[keyof typeof ApiMediaTrendingWatchnow] | null;
 
@@ -12690,8 +13282,29 @@ export type ApiMediaTrending200Item = {
 };
 
 export type ApiMoviesSummaryParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesSummaryExtended;
 };
+
+export type ApiMoviesSummaryExtended = (typeof ApiMoviesSummaryExtended)[keyof typeof ApiMoviesSummaryExtended] | null;
+
+export const ApiMoviesSummaryExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -12851,13 +13464,26 @@ export type ApiMoviesAwards200Item = {
 };
 
 export type ApiMoviesCommentsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesCommentsExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
+
+export type ApiMoviesCommentsExtended = (typeof ApiMoviesCommentsExtended)[keyof typeof ApiMoviesCommentsExtended] | null;
+
+export const ApiMoviesCommentsExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -12956,12 +13582,25 @@ export type ApiMoviesComments200Item = {
 };
 
 export type ApiMoviesListsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesListsExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiMoviesListsExtended = (typeof ApiMoviesListsExtended)[keyof typeof ApiMoviesListsExtended] | null;
+
+export const ApiMoviesListsExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 export type ApiMoviesLists200ItemConvertedToIds = {
   slug: string;
@@ -13092,8 +13731,18 @@ export type ApiMoviesLists200Item = {
 };
 
 export type ApiMoviesPeopleParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesPeopleExtended;
 };
+
+export type ApiMoviesPeopleExtended = (typeof ApiMoviesPeopleExtended)[keyof typeof ApiMoviesPeopleExtended] | null;
+
+export const ApiMoviesPeopleExtended = {
+  images: 'images',
+  markdown: 'markdown',
+  'images,markdown': 'images,markdown',
+  full: 'full',
+} as const;
 
 /**
  * @nullable
@@ -13504,13 +14153,34 @@ export type ApiMoviesRatings200 = {
 };
 
 export type ApiMoviesRelatedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesRelatedExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
   personalized?: boolean;
 };
+
+export type ApiMoviesRelatedExtended = (typeof ApiMoviesRelatedExtended)[keyof typeof ApiMoviesRelatedExtended] | null;
+
+export const ApiMoviesRelatedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -13727,8 +14397,15 @@ export type ApiMoviesVideos200Item = {
 };
 
 export type ApiMoviesWatchingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesWatchingExtended;
 };
+
+export type ApiMoviesWatchingExtended = (typeof ApiMoviesWatchingExtended)[keyof typeof ApiMoviesWatchingExtended] | null;
+
+export const ApiMoviesWatchingExtended = {
+  full: 'full',
+} as const;
 
 export type ApiMoviesWatching200ItemIds = {
   /** @nullable */
@@ -13791,9 +14468,37 @@ export type ApiMoviesWatching200Item = {
 };
 
 export type ApiMoviesWatchnowParams = {
-  links?: unknown;
-  extended?: unknown;
+  /** @nullable */
+  links?: ApiMoviesWatchnowLinks;
+  /** @nullable */
+  extended?: ApiMoviesWatchnowExtended;
 };
+
+export type ApiMoviesWatchnowLinks = (typeof ApiMoviesWatchnowLinks)[keyof typeof ApiMoviesWatchnowLinks] | null;
+
+export const ApiMoviesWatchnowLinks = {
+  tvos: 'tvos',
+  direct: 'direct',
+  android: 'android',
+  webos: 'webos',
+  'android,webos': 'android,webos',
+  'direct,android': 'direct,android',
+  'direct,webos': 'direct,webos',
+  'direct,android,webos': 'direct,android,webos',
+  'tvos,direct': 'tvos,direct',
+  'tvos,android': 'tvos,android',
+  'tvos,webos': 'tvos,webos',
+  'tvos,android,webos': 'tvos,android,webos',
+  'tvos,direct,android': 'tvos,direct,android',
+  'tvos,direct,webos': 'tvos,direct,webos',
+  'tvos,direct,android,webos': 'tvos,direct,android,webos',
+} as const;
+
+export type ApiMoviesWatchnowExtended = (typeof ApiMoviesWatchnowExtended)[keyof typeof ApiMoviesWatchnowExtended] | null;
+
+export const ApiMoviesWatchnowExtended = {
+  streaming_ranks: 'streaming_ranks',
+} as const;
 
 export type ApiMoviesWatchnow200CableItemLinkWebosParams = {
   contentTarget: string;
@@ -14002,7 +14707,8 @@ export type ApiMoviesWatchnow200 = {
 export type ApiMoviesJustwatchLink200 = { [key: string]: string };
 
 export type ApiMoviesAnticipatedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesAnticipatedExtended;
   /** @nullable */
   watchnow?: ApiMoviesAnticipatedWatchnow;
   /** @nullable */
@@ -14050,6 +14756,26 @@ export type ApiMoviesAnticipatedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiMoviesAnticipatedExtended = (typeof ApiMoviesAnticipatedExtended)[keyof typeof ApiMoviesAnticipatedExtended] | null;
+
+export const ApiMoviesAnticipatedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiMoviesAnticipatedWatchnow = (typeof ApiMoviesAnticipatedWatchnow)[keyof typeof ApiMoviesAnticipatedWatchnow] | null;
 
@@ -14179,8 +14905,29 @@ export type ApiMoviesAnticipated200Item = {
 };
 
 export type ApiMoviesBoxofficeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesBoxofficeExtended;
 };
+
+export type ApiMoviesBoxofficeExtended = (typeof ApiMoviesBoxofficeExtended)[keyof typeof ApiMoviesBoxofficeExtended] | null;
+
+export const ApiMoviesBoxofficeExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -14298,7 +15045,8 @@ export type ApiMoviesBoxoffice200Item = {
 };
 
 export type ApiMoviesCollectedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesCollectedExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -14310,6 +15058,26 @@ export type ApiMoviesCollectedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiMoviesCollectedExtended = (typeof ApiMoviesCollectedExtended)[keyof typeof ApiMoviesCollectedExtended] | null;
+
+export const ApiMoviesCollectedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -14429,7 +15197,8 @@ export type ApiMoviesCollected200Item = {
 };
 
 export type ApiMoviesFavoritedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesFavoritedExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -14441,6 +15210,26 @@ export type ApiMoviesFavoritedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiMoviesFavoritedExtended = (typeof ApiMoviesFavoritedExtended)[keyof typeof ApiMoviesFavoritedExtended] | null;
+
+export const ApiMoviesFavoritedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -14558,7 +15347,8 @@ export type ApiMoviesFavorited200Item = {
 };
 
 export type ApiMoviesPlayedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesPlayedExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -14570,6 +15360,26 @@ export type ApiMoviesPlayedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiMoviesPlayedExtended = (typeof ApiMoviesPlayedExtended)[keyof typeof ApiMoviesPlayedExtended] | null;
+
+export const ApiMoviesPlayedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -14689,7 +15499,8 @@ export type ApiMoviesPlayed200Item = {
 };
 
 export type ApiMoviesPopularParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesPopularExtended;
   /** @nullable */
   watchnow?: ApiMoviesPopularWatchnow;
   /** @nullable */
@@ -14737,6 +15548,26 @@ export type ApiMoviesPopularParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiMoviesPopularExtended = (typeof ApiMoviesPopularExtended)[keyof typeof ApiMoviesPopularExtended] | null;
+
+export const ApiMoviesPopularExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiMoviesPopularWatchnow = (typeof ApiMoviesPopularWatchnow)[keyof typeof ApiMoviesPopularWatchnow] | null;
 
@@ -14989,7 +15820,8 @@ export type ApiMoviesAnticipatedRecommendations401 = {
 };
 
 export type ApiMoviesTrendingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesTrendingExtended;
   /** @nullable */
   watchnow?: ApiMoviesTrendingWatchnow;
   /** @nullable */
@@ -15037,6 +15869,26 @@ export type ApiMoviesTrendingParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiMoviesTrendingExtended = (typeof ApiMoviesTrendingExtended)[keyof typeof ApiMoviesTrendingExtended] | null;
+
+export const ApiMoviesTrendingExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiMoviesTrendingWatchnow = (typeof ApiMoviesTrendingWatchnow)[keyof typeof ApiMoviesTrendingWatchnow] | null;
 
@@ -15166,12 +16018,33 @@ export type ApiMoviesTrending200Item = {
 };
 
 export type ApiMoviesUpdatesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesUpdatesExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiMoviesUpdatesExtended = (typeof ApiMoviesUpdatesExtended)[keyof typeof ApiMoviesUpdatesExtended] | null;
+
+export const ApiMoviesUpdatesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -15296,7 +16169,8 @@ export type ApiMoviesUpdatedIdsParams = {
 };
 
 export type ApiMoviesWatchedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesWatchedExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -15308,6 +16182,26 @@ export type ApiMoviesWatchedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiMoviesWatchedExtended = (typeof ApiMoviesWatchedExtended)[keyof typeof ApiMoviesWatchedExtended] | null;
+
+export const ApiMoviesWatchedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -15688,10 +16582,23 @@ export type ApiOauthToken400 = {
 };
 
 export type ApiPeopleSummaryParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiPeopleSummaryExtended;
   /** @nullable */
   language?: string | null;
 };
+
+export type ApiPeopleSummaryExtended = (typeof ApiPeopleSummaryExtended)[keyof typeof ApiPeopleSummaryExtended] | null;
+
+export const ApiPeopleSummaryExtended = {
+  full: 'full',
+  images: 'images',
+  markdown: 'markdown',
+  'images,markdown': 'images,markdown',
+  'full,images': 'full,images',
+  'full,markdown': 'full,markdown',
+  'full,images,markdown': 'full,images,markdown',
+} as const;
 
 export type ApiPeopleSummary200Ids = {
   /** @nullable */
@@ -16052,12 +16959,25 @@ export type ApiPeopleFollow420 = {
 };
 
 export type ApiPeopleListsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiPeopleListsExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiPeopleListsExtended = (typeof ApiPeopleListsExtended)[keyof typeof ApiPeopleListsExtended] | null;
+
+export const ApiPeopleListsExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 export type ApiPeopleLists200ItemConvertedToIds = {
   slug: string;
@@ -16188,8 +17108,29 @@ export type ApiPeopleLists200Item = {
 };
 
 export type ApiPeopleMoviesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiPeopleMoviesExtended;
 };
+
+export type ApiPeopleMoviesExtended = (typeof ApiPeopleMoviesExtended)[keyof typeof ApiPeopleMoviesExtended] | null;
+
+export const ApiPeopleMoviesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -16431,8 +17372,29 @@ export type ApiPeopleReportBody = {
 };
 
 export type ApiPeopleShowsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiPeopleShowsExtended;
 };
+
+export type ApiPeopleShowsExtended = (typeof ApiPeopleShowsExtended)[keyof typeof ApiPeopleShowsExtended] | null;
+
+export const ApiPeopleShowsExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -16699,12 +17661,33 @@ export type ApiPeopleShows200 = {
 };
 
 export type ApiPeopleShowEpisodesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiPeopleShowEpisodesExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiPeopleShowEpisodesExtended = (typeof ApiPeopleShowEpisodesExtended)[keyof typeof ApiPeopleShowEpisodesExtended] | null;
+
+export const ApiPeopleShowEpisodesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -16801,12 +17784,21 @@ export type ApiPeopleShowEpisodes200Item = {
 };
 
 export type ApiPeopleUpdatesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiPeopleUpdatesExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiPeopleUpdatesExtended = (typeof ApiPeopleUpdatesExtended)[keyof typeof ApiPeopleUpdatesExtended] | null;
+
+export const ApiPeopleUpdatesExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiPeopleUpdates200ItemPersonIds = {
   /** @nullable */
@@ -16893,7 +17885,8 @@ export type ApiPeopleUpdatedIdsParams = {
 };
 
 export type ApiRecommendationsMoviesRecommendParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiRecommendationsMoviesRecommendExtended;
   limit: number;
   /** @nullable */
   watch_window?: number | null;
@@ -16940,6 +17933,28 @@ export type ApiRecommendationsMoviesRecommendParams = {
   /** @nullable */
   theme?: string | null;
 };
+
+export type ApiRecommendationsMoviesRecommendExtended =
+  | (typeof ApiRecommendationsMoviesRecommendExtended)[keyof typeof ApiRecommendationsMoviesRecommendExtended]
+  | null;
+
+export const ApiRecommendationsMoviesRecommendExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiRecommendationsMoviesRecommendWatchnow =
   | (typeof ApiRecommendationsMoviesRecommendWatchnow)[keyof typeof ApiRecommendationsMoviesRecommendWatchnow]
@@ -17585,7 +18600,8 @@ export type ApiRecommendationsPeopleHide404 = {
 };
 
 export type ApiRecommendationsShowsRecommendParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiRecommendationsShowsRecommendExtended;
   limit: number;
   /** @nullable */
   watch_window?: number | null;
@@ -17632,6 +18648,28 @@ export type ApiRecommendationsShowsRecommendParams = {
   /** @nullable */
   theme?: string | null;
 };
+
+export type ApiRecommendationsShowsRecommendExtended =
+  | (typeof ApiRecommendationsShowsRecommendExtended)[keyof typeof ApiRecommendationsShowsRecommendExtended]
+  | null;
+
+export const ApiRecommendationsShowsRecommendExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiRecommendationsShowsRecommendWatchnow =
   | (typeof ApiRecommendationsShowsRecommendWatchnow)[keyof typeof ApiRecommendationsShowsRecommendWatchnow]
@@ -18991,8 +20029,17 @@ export type ApiSearchLookupParams = {
   page?: number | null;
   /** @nullable */
   limit?: number | null;
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSearchLookupExtended;
 };
+
+export type ApiSearchLookupExtended = (typeof ApiSearchLookupExtended)[keyof typeof ApiSearchLookupExtended] | null;
+
+export const ApiSearchLookupExtended = {
+  'full,images': 'full,images',
+  full: 'full',
+  images: 'images',
+} as const;
 
 /**
  * @nullable
@@ -19569,9 +20616,20 @@ export type ApiSearchQueryParams = {
   page?: number | null;
   /** @nullable */
   limit?: number | null;
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSearchQueryExtended;
   fields?: string;
 };
+
+export type ApiSearchQueryExtended = (typeof ApiSearchQueryExtended)[keyof typeof ApiSearchQueryExtended] | null;
+
+export const ApiSearchQueryExtended = {
+  'full,images': 'full,images',
+  markdown: 'markdown',
+  'full,images,markdown': 'full,images,markdown',
+  full: 'full',
+  images: 'images',
+} as const;
 
 /**
  * @nullable
@@ -20148,8 +21206,17 @@ export type ApiSearchExactParams = {
   page?: number | null;
   /** @nullable */
   limit?: number | null;
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSearchExactExtended;
 };
+
+export type ApiSearchExactExtended = (typeof ApiSearchExactExtended)[keyof typeof ApiSearchExactExtended] | null;
+
+export const ApiSearchExactExtended = {
+  'full,images': 'full,images',
+  full: 'full',
+  images: 'images',
+} as const;
 
 /**
  * @nullable
@@ -20726,8 +21793,17 @@ export type ApiSearchTrendingParams = {
   limit?: number | null;
   /** @nullable */
   query?: string | null;
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSearchTrendingExtended;
 };
+
+export type ApiSearchTrendingExtended = (typeof ApiSearchTrendingExtended)[keyof typeof ApiSearchTrendingExtended] | null;
+
+export const ApiSearchTrendingExtended = {
+  'full,images': 'full,images',
+  full: 'full',
+  images: 'images',
+} as const;
 
 export type ApiSearchTrending200Item =
   | {
@@ -21035,8 +22111,29 @@ export type ApiSeasonsReportBody = {
 };
 
 export type ApiShowsSummaryParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsSummaryExtended;
 };
+
+export type ApiShowsSummaryExtended = (typeof ApiShowsSummaryExtended)[keyof typeof ApiShowsSummaryExtended] | null;
+
+export const ApiShowsSummaryExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -21223,13 +22320,26 @@ export type ApiShowsCertifications200Item = {
 };
 
 export type ApiShowsCommentsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsCommentsExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
+
+export type ApiShowsCommentsExtended = (typeof ApiShowsCommentsExtended)[keyof typeof ApiShowsCommentsExtended] | null;
+
+export const ApiShowsCommentsExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -21328,8 +22438,29 @@ export type ApiShowsComments200Item = {
 };
 
 export type ApiShowsLastEpisodeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsLastEpisodeExtended;
 };
+
+export type ApiShowsLastEpisodeExtended = (typeof ApiShowsLastEpisodeExtended)[keyof typeof ApiShowsLastEpisodeExtended] | null;
+
+export const ApiShowsLastEpisodeExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -21416,12 +22547,19 @@ export type ApiShowsLastEpisode200 = {
 };
 
 export type ApiShowsListsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsListsExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiShowsListsExtended = (typeof ApiShowsListsExtended)[keyof typeof ApiShowsListsExtended] | null;
+
+export const ApiShowsListsExtended = {
+  images: 'images',
+} as const;
 
 export type ApiShowsLists200ItemConvertedToIds = {
   slug: string;
@@ -21552,8 +22690,29 @@ export type ApiShowsLists200Item = {
 };
 
 export type ApiShowsNextEpisodeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsNextEpisodeExtended;
 };
+
+export type ApiShowsNextEpisodeExtended = (typeof ApiShowsNextEpisodeExtended)[keyof typeof ApiShowsNextEpisodeExtended] | null;
+
+export const ApiShowsNextEpisodeExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -21640,8 +22799,22 @@ export type ApiShowsNextEpisode200 = {
 };
 
 export type ApiShowsPeopleParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsPeopleExtended;
 };
+
+export type ApiShowsPeopleExtended = (typeof ApiShowsPeopleExtended)[keyof typeof ApiShowsPeopleExtended] | null;
+
+export const ApiShowsPeopleExtended = {
+  images: 'images',
+  guest_stars: 'guest_stars',
+  markdown: 'markdown',
+  'guest_stars,markdown': 'guest_stars,markdown',
+  'images,guest_stars': 'images,guest_stars',
+  'images,markdown': 'images,markdown',
+  'images,guest_stars,markdown': 'images,guest_stars,markdown',
+  full: 'full',
+} as const;
 
 /**
  * @nullable
@@ -21906,7 +23079,8 @@ export type ApiShowsPeople200 = {
 };
 
 export type ApiShowsProgressCollectionParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsProgressCollectionExtended;
   /** @nullable */
   hidden?: boolean | null;
   /** @nullable */
@@ -21916,6 +23090,26 @@ export type ApiShowsProgressCollectionParams = {
   /** @nullable */
   last_activity?: ApiShowsProgressCollectionLastActivity;
 };
+
+export type ApiShowsProgressCollectionExtended = (typeof ApiShowsProgressCollectionExtended)[keyof typeof ApiShowsProgressCollectionExtended] | null;
+
+export const ApiShowsProgressCollectionExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiShowsProgressCollectionLastActivity =
   | (typeof ApiShowsProgressCollectionLastActivity)[keyof typeof ApiShowsProgressCollectionLastActivity]
@@ -22103,7 +23297,8 @@ export type ApiShowsProgressCollection200 = {
 };
 
 export type ApiShowsProgressWatchedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsProgressWatchedExtended;
   /** @nullable */
   hidden?: boolean | null;
   /** @nullable */
@@ -22113,6 +23308,26 @@ export type ApiShowsProgressWatchedParams = {
   /** @nullable */
   include_stats?: boolean | null;
 };
+
+export type ApiShowsProgressWatchedExtended = (typeof ApiShowsProgressWatchedExtended)[keyof typeof ApiShowsProgressWatchedExtended] | null;
+
+export const ApiShowsProgressWatchedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiShowsProgressWatched200HiddenSeasonsItemIds = {
   /** @nullable */
@@ -22470,13 +23685,34 @@ export type ApiShowsRatings200 = {
 };
 
 export type ApiShowsRelatedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsRelatedExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
   personalized?: boolean;
 };
+
+export type ApiShowsRelatedExtended = (typeof ApiShowsRelatedExtended)[keyof typeof ApiShowsRelatedExtended] | null;
+
+export const ApiShowsRelatedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -22631,8 +23867,29 @@ export type ApiShowsReportBody = {
 };
 
 export type ApiShowsSeasonsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsSeasonsExtended;
 };
+
+export type ApiShowsSeasonsExtended = (typeof ApiShowsSeasonsExtended)[keyof typeof ApiShowsSeasonsExtended] | null;
+
+export const ApiShowsSeasonsExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiShowsSeasons200ItemIds = {
   /** @nullable */
@@ -22677,8 +23934,29 @@ export type ApiShowsSeasons200Item = {
 };
 
 export type ApiShowsSeasonEpisodesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsSeasonEpisodesExtended;
 };
+
+export type ApiShowsSeasonEpisodesExtended = (typeof ApiShowsSeasonEpisodesExtended)[keyof typeof ApiShowsSeasonEpisodesExtended] | null;
+
+export const ApiShowsSeasonEpisodesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -22767,13 +24045,26 @@ export type ApiShowsSeasonEpisodes200Item = {
 };
 
 export type ApiShowsSeasonCommentsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsSeasonCommentsExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
+
+export type ApiShowsSeasonCommentsExtended = (typeof ApiShowsSeasonCommentsExtended)[keyof typeof ApiShowsSeasonCommentsExtended] | null;
+
+export const ApiShowsSeasonCommentsExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -22872,8 +24163,29 @@ export type ApiShowsSeasonComments200Item = {
 };
 
 export type ApiShowsEpisodeSummaryParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsEpisodeSummaryExtended;
 };
+
+export type ApiShowsEpisodeSummaryExtended = (typeof ApiShowsEpisodeSummaryExtended)[keyof typeof ApiShowsEpisodeSummaryExtended] | null;
+
+export const ApiShowsEpisodeSummaryExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -22962,13 +24274,26 @@ export type ApiShowsEpisodeSummary200 = {
 };
 
 export type ApiShowsEpisodeCommentsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsEpisodeCommentsExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
+
+export type ApiShowsEpisodeCommentsExtended = (typeof ApiShowsEpisodeCommentsExtended)[keyof typeof ApiShowsEpisodeCommentsExtended] | null;
+
+export const ApiShowsEpisodeCommentsExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -23067,12 +24392,25 @@ export type ApiShowsEpisodeComments200Item = {
 };
 
 export type ApiShowsEpisodeListsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsEpisodeListsExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiShowsEpisodeListsExtended = (typeof ApiShowsEpisodeListsExtended)[keyof typeof ApiShowsEpisodeListsExtended] | null;
+
+export const ApiShowsEpisodeListsExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 export type ApiShowsEpisodeLists200ItemConvertedToIds = {
   slug: string;
@@ -23203,8 +24541,22 @@ export type ApiShowsEpisodeLists200Item = {
 };
 
 export type ApiShowsEpisodePeopleParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsEpisodePeopleExtended;
 };
+
+export type ApiShowsEpisodePeopleExtended = (typeof ApiShowsEpisodePeopleExtended)[keyof typeof ApiShowsEpisodePeopleExtended] | null;
+
+export const ApiShowsEpisodePeopleExtended = {
+  images: 'images',
+  guest_stars: 'guest_stars',
+  markdown: 'markdown',
+  'guest_stars,markdown': 'guest_stars,markdown',
+  'images,guest_stars': 'images,guest_stars',
+  'images,markdown': 'images,markdown',
+  'images,guest_stars,markdown': 'images,guest_stars,markdown',
+  full: 'full',
+} as const;
 
 /**
  * @nullable
@@ -23643,8 +24995,15 @@ export type ApiShowsEpisodeVideos200Item = {
 };
 
 export type ApiShowsEpisodeWatchingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsEpisodeWatchingExtended;
 };
+
+export type ApiShowsEpisodeWatchingExtended = (typeof ApiShowsEpisodeWatchingExtended)[keyof typeof ApiShowsEpisodeWatchingExtended] | null;
+
+export const ApiShowsEpisodeWatchingExtended = {
+  full: 'full',
+} as const;
 
 export type ApiShowsEpisodeWatching200ItemIds = {
   /** @nullable */
@@ -23707,9 +25066,37 @@ export type ApiShowsEpisodeWatching200Item = {
 };
 
 export type ApiShowsEpisodeWatchnowParams = {
-  links?: unknown;
-  extended?: unknown;
+  /** @nullable */
+  links?: ApiShowsEpisodeWatchnowLinks;
+  /** @nullable */
+  extended?: ApiShowsEpisodeWatchnowExtended;
 };
+
+export type ApiShowsEpisodeWatchnowLinks = (typeof ApiShowsEpisodeWatchnowLinks)[keyof typeof ApiShowsEpisodeWatchnowLinks] | null;
+
+export const ApiShowsEpisodeWatchnowLinks = {
+  tvos: 'tvos',
+  direct: 'direct',
+  android: 'android',
+  webos: 'webos',
+  'android,webos': 'android,webos',
+  'direct,android': 'direct,android',
+  'direct,webos': 'direct,webos',
+  'direct,android,webos': 'direct,android,webos',
+  'tvos,direct': 'tvos,direct',
+  'tvos,android': 'tvos,android',
+  'tvos,webos': 'tvos,webos',
+  'tvos,android,webos': 'tvos,android,webos',
+  'tvos,direct,android': 'tvos,direct,android',
+  'tvos,direct,webos': 'tvos,direct,webos',
+  'tvos,direct,android,webos': 'tvos,direct,android,webos',
+} as const;
+
+export type ApiShowsEpisodeWatchnowExtended = (typeof ApiShowsEpisodeWatchnowExtended)[keyof typeof ApiShowsEpisodeWatchnowExtended] | null;
+
+export const ApiShowsEpisodeWatchnowExtended = {
+  streaming_ranks: 'streaming_ranks',
+} as const;
 
 export type ApiShowsEpisodeWatchnow200CableItemLinkWebosParams = {
   contentTarget: string;
@@ -23916,8 +25303,29 @@ export type ApiShowsEpisodeWatchnow200 = {
 };
 
 export type ApiShowsSeasonInfoParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsSeasonInfoExtended;
 };
+
+export type ApiShowsSeasonInfoExtended = (typeof ApiShowsSeasonInfoExtended)[keyof typeof ApiShowsSeasonInfoExtended] | null;
+
+export const ApiShowsSeasonInfoExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiShowsSeasonInfo200Ids = {
   /** @nullable */
@@ -23962,12 +25370,25 @@ export type ApiShowsSeasonInfo200 = {
 };
 
 export type ApiShowsSeasonListsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsSeasonListsExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiShowsSeasonListsExtended = (typeof ApiShowsSeasonListsExtended)[keyof typeof ApiShowsSeasonListsExtended] | null;
+
+export const ApiShowsSeasonListsExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 export type ApiShowsSeasonLists200ItemConvertedToIds = {
   slug: string;
@@ -24098,8 +25519,18 @@ export type ApiShowsSeasonLists200Item = {
 };
 
 export type ApiShowsSeasonPeopleParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsSeasonPeopleExtended;
 };
+
+export type ApiShowsSeasonPeopleExtended = (typeof ApiShowsSeasonPeopleExtended)[keyof typeof ApiShowsSeasonPeopleExtended] | null;
+
+export const ApiShowsSeasonPeopleExtended = {
+  images: 'images',
+  markdown: 'markdown',
+  'images,markdown': 'images,markdown',
+  full: 'full',
+} as const;
 
 /**
  * @nullable
@@ -24540,8 +25971,15 @@ export type ApiShowsSeasonVideos200Item = {
 };
 
 export type ApiShowsSeasonWatchingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsSeasonWatchingExtended;
 };
+
+export type ApiShowsSeasonWatchingExtended = (typeof ApiShowsSeasonWatchingExtended)[keyof typeof ApiShowsSeasonWatchingExtended] | null;
+
+export const ApiShowsSeasonWatchingExtended = {
+  full: 'full',
+} as const;
 
 export type ApiShowsSeasonWatching200ItemIds = {
   /** @nullable */
@@ -24679,8 +26117,15 @@ export type ApiShowsVideos200Item = {
 };
 
 export type ApiShowsWatchingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsWatchingExtended;
 };
+
+export type ApiShowsWatchingExtended = (typeof ApiShowsWatchingExtended)[keyof typeof ApiShowsWatchingExtended] | null;
+
+export const ApiShowsWatchingExtended = {
+  full: 'full',
+} as const;
 
 export type ApiShowsWatching200ItemIds = {
   /** @nullable */
@@ -24743,9 +26188,37 @@ export type ApiShowsWatching200Item = {
 };
 
 export type ApiShowsWatchnowParams = {
-  links?: unknown;
-  extended?: unknown;
+  /** @nullable */
+  links?: ApiShowsWatchnowLinks;
+  /** @nullable */
+  extended?: ApiShowsWatchnowExtended;
 };
+
+export type ApiShowsWatchnowLinks = (typeof ApiShowsWatchnowLinks)[keyof typeof ApiShowsWatchnowLinks] | null;
+
+export const ApiShowsWatchnowLinks = {
+  tvos: 'tvos',
+  direct: 'direct',
+  android: 'android',
+  webos: 'webos',
+  'android,webos': 'android,webos',
+  'direct,android': 'direct,android',
+  'direct,webos': 'direct,webos',
+  'direct,android,webos': 'direct,android,webos',
+  'tvos,direct': 'tvos,direct',
+  'tvos,android': 'tvos,android',
+  'tvos,webos': 'tvos,webos',
+  'tvos,android,webos': 'tvos,android,webos',
+  'tvos,direct,android': 'tvos,direct,android',
+  'tvos,direct,webos': 'tvos,direct,webos',
+  'tvos,direct,android,webos': 'tvos,direct,android,webos',
+} as const;
+
+export type ApiShowsWatchnowExtended = (typeof ApiShowsWatchnowExtended)[keyof typeof ApiShowsWatchnowExtended] | null;
+
+export const ApiShowsWatchnowExtended = {
+  streaming_ranks: 'streaming_ranks',
+} as const;
 
 export type ApiShowsWatchnow200CableItemLinkWebosParams = {
   contentTarget: string;
@@ -24954,7 +26427,8 @@ export type ApiShowsWatchnow200 = {
 export type ApiShowsJustwatchLink200 = { [key: string]: string };
 
 export type ApiShowsAnticipatedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsAnticipatedExtended;
   /** @nullable */
   watchnow?: ApiShowsAnticipatedWatchnow;
   /** @nullable */
@@ -25002,6 +26476,26 @@ export type ApiShowsAnticipatedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiShowsAnticipatedExtended = (typeof ApiShowsAnticipatedExtended)[keyof typeof ApiShowsAnticipatedExtended] | null;
+
+export const ApiShowsAnticipatedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiShowsAnticipatedWatchnow = (typeof ApiShowsAnticipatedWatchnow)[keyof typeof ApiShowsAnticipatedWatchnow] | null;
 
@@ -25153,7 +26647,8 @@ export type ApiShowsAnticipated200Item = {
 };
 
 export type ApiShowsCollectedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsCollectedExtended;
   /** @nullable */
   watchnow?: ApiShowsCollectedWatchnow;
   /** @nullable */
@@ -25199,6 +26694,26 @@ export type ApiShowsCollectedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiShowsCollectedExtended = (typeof ApiShowsCollectedExtended)[keyof typeof ApiShowsCollectedExtended] | null;
+
+export const ApiShowsCollectedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiShowsCollectedWatchnow = (typeof ApiShowsCollectedWatchnow)[keyof typeof ApiShowsCollectedWatchnow] | null;
 
@@ -25353,7 +26868,8 @@ export type ApiShowsCollected200Item = {
 };
 
 export type ApiShowsFavoritedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsFavoritedExtended;
   /** @nullable */
   watchnow?: ApiShowsFavoritedWatchnow;
   /** @nullable */
@@ -25399,6 +26915,26 @@ export type ApiShowsFavoritedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiShowsFavoritedExtended = (typeof ApiShowsFavoritedExtended)[keyof typeof ApiShowsFavoritedExtended] | null;
+
+export const ApiShowsFavoritedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiShowsFavoritedWatchnow = (typeof ApiShowsFavoritedWatchnow)[keyof typeof ApiShowsFavoritedWatchnow] | null;
 
@@ -25550,7 +27086,8 @@ export type ApiShowsFavorited200Item = {
 };
 
 export type ApiShowsPlayedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsPlayedExtended;
   /** @nullable */
   watchnow?: ApiShowsPlayedWatchnow;
   /** @nullable */
@@ -25596,6 +27133,26 @@ export type ApiShowsPlayedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiShowsPlayedExtended = (typeof ApiShowsPlayedExtended)[keyof typeof ApiShowsPlayedExtended] | null;
+
+export const ApiShowsPlayedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiShowsPlayedWatchnow = (typeof ApiShowsPlayedWatchnow)[keyof typeof ApiShowsPlayedWatchnow] | null;
 
@@ -25750,7 +27307,8 @@ export type ApiShowsPlayed200Item = {
 };
 
 export type ApiShowsPopularParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsPopularExtended;
   /** @nullable */
   watchnow?: ApiShowsPopularWatchnow;
   /** @nullable */
@@ -25798,6 +27356,26 @@ export type ApiShowsPopularParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiShowsPopularExtended = (typeof ApiShowsPopularExtended)[keyof typeof ApiShowsPopularExtended] | null;
+
+export const ApiShowsPopularExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiShowsPopularWatchnow = (typeof ApiShowsPopularWatchnow)[keyof typeof ApiShowsPopularWatchnow] | null;
 
@@ -26094,7 +27672,8 @@ export type ApiShowsAnticipatedRecommendations401 = {
 };
 
 export type ApiShowsTrendingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsTrendingExtended;
   /** @nullable */
   watchnow?: ApiShowsTrendingWatchnow;
   /** @nullable */
@@ -26142,6 +27721,26 @@ export type ApiShowsTrendingParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiShowsTrendingExtended = (typeof ApiShowsTrendingExtended)[keyof typeof ApiShowsTrendingExtended] | null;
+
+export const ApiShowsTrendingExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiShowsTrendingWatchnow = (typeof ApiShowsTrendingWatchnow)[keyof typeof ApiShowsTrendingWatchnow] | null;
 
@@ -26293,12 +27892,33 @@ export type ApiShowsTrending200Item = {
 };
 
 export type ApiShowsUpdatesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsUpdatesExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiShowsUpdatesExtended = (typeof ApiShowsUpdatesExtended)[keyof typeof ApiShowsUpdatesExtended] | null;
+
+export const ApiShowsUpdatesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 /**
  * @nullable
@@ -26445,7 +28065,8 @@ export type ApiShowsUpdatedIdsParams = {
 };
 
 export type ApiShowsWatchedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsWatchedExtended;
   /** @nullable */
   watchnow?: ApiShowsWatchedWatchnow;
   /** @nullable */
@@ -26491,6 +28112,26 @@ export type ApiShowsWatchedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiShowsWatchedExtended = (typeof ApiShowsWatchedExtended)[keyof typeof ApiShowsWatchedExtended] | null;
+
+export const ApiShowsWatchedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiShowsWatchedWatchnow = (typeof ApiShowsWatchedWatchnow)[keyof typeof ApiShowsWatchedWatchnow] | null;
 
@@ -26793,7 +28434,8 @@ export type ApiSmartListsSummary200 = {
 };
 
 export type ApiSmartListsItemsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSmartListsItemsExtended;
   /** @nullable */
   watchnow?: string | null;
   /** @nullable */
@@ -26843,6 +28485,26 @@ export type ApiSmartListsItemsParams = {
   award_won?: boolean;
   watchnow_country?: string;
 };
+
+export type ApiSmartListsItemsExtended = (typeof ApiSmartListsItemsExtended)[keyof typeof ApiSmartListsItemsExtended] | null;
+
+export const ApiSmartListsItemsExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiSmartListsItemsPeopleOperator = (typeof ApiSmartListsItemsPeopleOperator)[keyof typeof ApiSmartListsItemsPeopleOperator];
 
@@ -27119,7 +28781,8 @@ export type ApiSmartListsItems200Item = {
 };
 
 export type ApiSmartListsTypedSortedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSmartListsTypedSortedExtended;
   /** @nullable */
   watchnow?: string | null;
   /** @nullable */
@@ -27169,6 +28832,26 @@ export type ApiSmartListsTypedSortedParams = {
   award_won?: boolean;
   watchnow_country?: string;
 };
+
+export type ApiSmartListsTypedSortedExtended = (typeof ApiSmartListsTypedSortedExtended)[keyof typeof ApiSmartListsTypedSortedExtended] | null;
+
+export const ApiSmartListsTypedSortedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiSmartListsTypedSortedPeopleOperator =
   (typeof ApiSmartListsTypedSortedPeopleOperator)[keyof typeof ApiSmartListsTypedSortedPeopleOperator];
@@ -27446,8 +29129,29 @@ export type ApiSmartListsTypedSorted200Item = {
 };
 
 export type ApiSmartListsTemplatesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSmartListsTemplatesExtended;
 };
+
+export type ApiSmartListsTemplatesExtended = (typeof ApiSmartListsTemplatesExtended)[keyof typeof ApiSmartListsTemplatesExtended] | null;
+
+export const ApiSmartListsTemplatesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiSmartListsTemplates200ItemFiltersGenresOperator =
   (typeof ApiSmartListsTemplates200ItemFiltersGenresOperator)[keyof typeof ApiSmartListsTemplates200ItemFiltersGenresOperator];
@@ -30284,7 +31988,8 @@ export type ApiSyncCollectionAdd201 = {
 };
 
 export type ApiSyncCollectionAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncCollectionAllExtended;
   /** @nullable */
   available_on?: string | null;
   /** @nullable */
@@ -30292,6 +31997,18 @@ export type ApiSyncCollectionAllParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncCollectionAllExtended = (typeof ApiSyncCollectionAllExtended)[keyof typeof ApiSyncCollectionAllExtended] | null;
+
+export const ApiSyncCollectionAllExtended = {
+  full: 'full',
+  images: 'images',
+  available_on: 'available_on',
+  'images,available_on': 'images,available_on',
+  'full,images': 'full,images',
+  'full,available_on': 'full,available_on',
+  'full,images,available_on': 'full,images,available_on',
+} as const;
 
 export type ApiSyncCollectionAll200Item =
   | {
@@ -30704,7 +32421,8 @@ export type ApiSyncCollectionAll200Item =
     };
 
 export type ApiSyncCollectionEpisodesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncCollectionEpisodesExtended;
   /** @nullable */
   available_on?: string | null;
   /** @nullable */
@@ -30712,6 +32430,18 @@ export type ApiSyncCollectionEpisodesParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncCollectionEpisodesExtended = (typeof ApiSyncCollectionEpisodesExtended)[keyof typeof ApiSyncCollectionEpisodesExtended] | null;
+
+export const ApiSyncCollectionEpisodesExtended = {
+  full: 'full',
+  images: 'images',
+  available_on: 'available_on',
+  'images,available_on': 'images,available_on',
+  'full,images': 'full,images',
+  'full,available_on': 'full,available_on',
+  'full,images,available_on': 'full,images,available_on',
+} as const;
 
 export type ApiSyncCollectionEpisodes200ItemAvailableOnItem = {
   name: string;
@@ -30960,7 +32690,8 @@ export type ApiSyncCollectionEpisodes200Item = {
 };
 
 export type ApiSyncCollectionMediaParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncCollectionMediaExtended;
   /** @nullable */
   available_on?: string | null;
   /** @nullable */
@@ -30968,6 +32699,18 @@ export type ApiSyncCollectionMediaParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncCollectionMediaExtended = (typeof ApiSyncCollectionMediaExtended)[keyof typeof ApiSyncCollectionMediaExtended] | null;
+
+export const ApiSyncCollectionMediaExtended = {
+  full: 'full',
+  images: 'images',
+  available_on: 'available_on',
+  'images,available_on': 'images,available_on',
+  'full,images': 'full,images',
+  'full,available_on': 'full,available_on',
+  'full,images,available_on': 'full,images,available_on',
+} as const;
 
 export type ApiSyncCollectionMedia200Item =
   | {
@@ -31401,7 +33144,8 @@ export type ApiSyncCollectionMinimalShowsParams = {
 export type ApiSyncCollectionMinimalShows200 = { [key: string]: { [key: string]: { [key: string]: string } } };
 
 export type ApiSyncCollectionMoviesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncCollectionMoviesExtended;
   /** @nullable */
   available_on?: string | null;
   /** @nullable */
@@ -31409,6 +33153,18 @@ export type ApiSyncCollectionMoviesParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncCollectionMoviesExtended = (typeof ApiSyncCollectionMoviesExtended)[keyof typeof ApiSyncCollectionMoviesExtended] | null;
+
+export const ApiSyncCollectionMoviesExtended = {
+  full: 'full',
+  images: 'images',
+  available_on: 'available_on',
+  'images,available_on': 'images,available_on',
+  'full,images': 'full,images',
+  'full,available_on': 'full,available_on',
+  'full,images,available_on': 'full,images,available_on',
+} as const;
 
 export type ApiSyncCollectionMovies200ItemAvailableOnItem = {
   name: string;
@@ -32051,10 +33807,23 @@ export type ApiSyncCollectionRemove200 = {
 };
 
 export type ApiSyncCollectionShowsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncCollectionShowsExtended;
   /** @nullable */
   available_on?: string | null;
 };
+
+export type ApiSyncCollectionShowsExtended = (typeof ApiSyncCollectionShowsExtended)[keyof typeof ApiSyncCollectionShowsExtended] | null;
+
+export const ApiSyncCollectionShowsExtended = {
+  full: 'full',
+  images: 'images',
+  available_on: 'available_on',
+  'images,available_on': 'images,available_on',
+  'full,images': 'full,images',
+  'full,available_on': 'full,available_on',
+  'full,images,available_on': 'full,images,available_on',
+} as const;
 
 export type ApiSyncCollectionShows200ItemSeasonsItemEpisodesItemAvailableOnItem = {
   name: string;
@@ -32476,12 +34245,21 @@ export type ApiSyncFavoritesAdd201 = {
 };
 
 export type ApiSyncFavoritesAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncFavoritesAllExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncFavoritesAllExtended = (typeof ApiSyncFavoritesAllExtended)[keyof typeof ApiSyncFavoritesAllExtended] | null;
+
+export const ApiSyncFavoritesAllExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncFavoritesAll200Item = {
   id?: string;
@@ -32499,12 +34277,21 @@ export type ApiSyncFavoritesUpdateItemBody = {
 };
 
 export type ApiSyncFavoritesGetParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncFavoritesGetExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncFavoritesGetExtended = (typeof ApiSyncFavoritesGetExtended)[keyof typeof ApiSyncFavoritesGetExtended] | null;
+
+export const ApiSyncFavoritesGetExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncFavoritesGet200Item = {
   id?: string;
@@ -33315,7 +35102,8 @@ export type ApiHistoryAdd200 = {
 };
 
 export type ApiSyncHistoryAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncHistoryAllExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -33323,6 +35111,14 @@ export type ApiSyncHistoryAllParams = {
   start_at?: string;
   end_at?: string;
 };
+
+export type ApiSyncHistoryAllExtended = (typeof ApiSyncHistoryAllExtended)[keyof typeof ApiSyncHistoryAllExtended] | null;
+
+export const ApiSyncHistoryAllExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncHistoryAll200Item = {
   action: string;
@@ -33333,7 +35129,8 @@ export type ApiSyncHistoryAll200Item = {
 };
 
 export type ApiHistoryListParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiHistoryListExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -33341,6 +35138,14 @@ export type ApiHistoryListParams = {
   start_at?: string;
   end_at?: string;
 };
+
+export type ApiHistoryListExtended = (typeof ApiHistoryListExtended)[keyof typeof ApiHistoryListExtended] | null;
+
+export const ApiHistoryListExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiHistoryList200Item = {
   action: string;
@@ -33991,7 +35796,8 @@ export type ApiSyncLastActivities200 = {
 };
 
 export type ApiSyncProgressPlaybackParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncProgressPlaybackExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -33999,6 +35805,14 @@ export type ApiSyncProgressPlaybackParams = {
   start_at?: string;
   end_at?: string;
 };
+
+export type ApiSyncProgressPlaybackExtended = (typeof ApiSyncProgressPlaybackExtended)[keyof typeof ApiSyncProgressPlaybackExtended] | null;
+
+export const ApiSyncProgressPlaybackExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 /**
  * @nullable
@@ -34362,7 +36176,8 @@ export type ApiSyncProgressPlayback200Item = {
 };
 
 export type ApiSyncProgressEpisodesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncProgressEpisodesExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -34370,6 +36185,14 @@ export type ApiSyncProgressEpisodesParams = {
   start_at?: string;
   end_at?: string;
 };
+
+export type ApiSyncProgressEpisodesExtended = (typeof ApiSyncProgressEpisodesExtended)[keyof typeof ApiSyncProgressEpisodesExtended] | null;
+
+export const ApiSyncProgressEpisodesExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 /**
  * @nullable
@@ -34609,7 +36432,8 @@ export type ApiSyncProgressEpisodes200Item = {
 };
 
 export type ApiSyncProgressMoviesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncProgressMoviesExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -34617,6 +36441,14 @@ export type ApiSyncProgressMoviesParams = {
   start_at?: string;
   end_at?: string;
 };
+
+export type ApiSyncProgressMoviesExtended = (typeof ApiSyncProgressMoviesExtended)[keyof typeof ApiSyncProgressMoviesExtended] | null;
+
+export const ApiSyncProgressMoviesExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 /**
  * @nullable
@@ -34747,7 +36579,8 @@ export type ApiSyncProgressMovies200Item = {
 };
 
 export type ApiSyncProgressUpNextStandardParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncProgressUpNextStandardExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -34760,6 +36593,16 @@ export type ApiSyncProgressUpNextStandardParams = {
   include_stats?: boolean | null;
   lifetime_stats?: boolean;
 };
+
+export type ApiSyncProgressUpNextStandardExtended =
+  | (typeof ApiSyncProgressUpNextStandardExtended)[keyof typeof ApiSyncProgressUpNextStandardExtended]
+  | null;
+
+export const ApiSyncProgressUpNextStandardExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncProgressUpNextStandardSortHow =
   | (typeof ApiSyncProgressUpNextStandardSortHow)[keyof typeof ApiSyncProgressUpNextStandardSortHow]
@@ -35437,7 +37280,8 @@ export type ApiSyncProgressUpNextNitro200Item = {
 };
 
 export type ApiSyncProgressWatchedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncProgressWatchedExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -35451,6 +37295,14 @@ export type ApiSyncProgressWatchedParams = {
   hide_not_completed?: boolean;
   only_rewatching?: boolean;
 };
+
+export type ApiSyncProgressWatchedExtended = (typeof ApiSyncProgressWatchedExtended)[keyof typeof ApiSyncProgressWatchedExtended] | null;
+
+export const ApiSyncProgressWatchedExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncProgressWatchedSortHow = (typeof ApiSyncProgressWatchedSortHow)[keyof typeof ApiSyncProgressWatchedSortHow] | null;
 
@@ -36355,12 +38207,21 @@ export type ApiSyncRatingsAdd201 = {
 };
 
 export type ApiSyncRatingsAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncRatingsAllExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncRatingsAllExtended = (typeof ApiSyncRatingsAllExtended)[keyof typeof ApiSyncRatingsAllExtended] | null;
+
+export const ApiSyncRatingsAllExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncRatingsAll200Item = {
   rated_at: string;
@@ -36370,12 +38231,21 @@ export type ApiSyncRatingsAll200Item = {
 };
 
 export type ApiSyncRatingsGetParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncRatingsGetExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncRatingsGetExtended = (typeof ApiSyncRatingsGetExtended)[keyof typeof ApiSyncRatingsGetExtended] | null;
+
+export const ApiSyncRatingsGetExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncRatingsGet200Item = {
   rated_at: string;
@@ -36928,8 +38798,17 @@ export type ApiSyncRatingsRemove200 = {
 };
 
 export type ApiSyncWatchedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncWatchedExtended;
 };
+
+export type ApiSyncWatchedExtended = (typeof ApiSyncWatchedExtended)[keyof typeof ApiSyncWatchedExtended] | null;
+
+export const ApiSyncWatchedExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncWatched200Item = {
   last_watched_at?: string;
@@ -37474,8 +39353,15 @@ export type ApiSyncWatchlistAdd201 = {
 };
 
 export type ApiSyncWatchlistUpdateParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncWatchlistUpdateExtended;
 };
+
+export type ApiSyncWatchlistUpdateExtended = (typeof ApiSyncWatchlistUpdateExtended)[keyof typeof ApiSyncWatchlistUpdateExtended] | null;
+
+export const ApiSyncWatchlistUpdateExtended = {
+  images: 'images',
+} as const;
 
 /**
  * @nullable
@@ -37625,12 +39511,21 @@ export type ApiSyncWatchlistUpdate200 = {
 };
 
 export type ApiSyncWatchlistAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncWatchlistAllExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncWatchlistAllExtended = (typeof ApiSyncWatchlistAllExtended)[keyof typeof ApiSyncWatchlistAllExtended] | null;
+
+export const ApiSyncWatchlistAllExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncWatchlistAll200Item = {
   id?: string;
@@ -37648,12 +39543,21 @@ export type ApiSyncWatchlistUpdateItemBody = {
 };
 
 export type ApiSyncWatchlistGetParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncWatchlistGetExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncWatchlistGetExtended = (typeof ApiSyncWatchlistGetExtended)[keyof typeof ApiSyncWatchlistGetExtended] | null;
+
+export const ApiSyncWatchlistGetExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncWatchlistGet200Item = {
   id?: string;
@@ -38206,8 +40110,17 @@ export type ApiSyncWatchlistReorder200 = {
 };
 
 export type ApiTeamMembersParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiTeamMembersExtended;
 };
+
+export type ApiTeamMembersExtended = (typeof ApiTeamMembersExtended)[keyof typeof ApiTeamMembersExtended] | null;
+
+export const ApiTeamMembersExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiTeamMembers200ItemUserIds = {
   /** @nullable */
@@ -38274,8 +40187,17 @@ export type ApiTeamMembers200Item = {
 };
 
 export type ApiUsersProfileParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersProfileExtended;
 };
+
+export type ApiUsersProfileExtended = (typeof ApiUsersProfileExtended)[keyof typeof ApiUsersProfileExtended] | null;
+
+export const ApiUsersProfileExtended = {
+  full: 'full',
+  vip: 'vip',
+  'full,vip': 'full,vip',
+} as const;
 
 export type ApiUsersProfile200Ids = {
   /** @nullable */
@@ -38338,7 +40260,8 @@ export type ApiUsersProfile200 = {
 };
 
 export type ApiUsersActivitiesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersActivitiesExtended;
   /** @nullable */
   watchnow?: ApiUsersActivitiesWatchnow;
   /** @nullable */
@@ -38384,6 +40307,42 @@ export type ApiUsersActivitiesParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersActivitiesExtended = (typeof ApiUsersActivitiesExtended)[keyof typeof ApiUsersActivitiesExtended] | null;
+
+export const ApiUsersActivitiesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  rating: 'rating',
+  'streaming_ids,rating': 'streaming_ids,rating',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'colors,rating': 'colors,rating',
+  'colors,streaming_ids,rating': 'colors,streaming_ids,rating',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,rating': 'images,rating',
+  'images,streaming_ids,rating': 'images,streaming_ids,rating',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'images,colors,rating': 'images,colors,rating',
+  'images,colors,streaming_ids,rating': 'images,colors,streaming_ids,rating',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,rating': 'full,rating',
+  'full,streaming_ids,rating': 'full,streaming_ids,rating',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,colors,rating': 'full,colors,rating',
+  'full,colors,streaming_ids,rating': 'full,colors,streaming_ids,rating',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,rating': 'full,images,rating',
+  'full,images,streaming_ids,rating': 'full,images,streaming_ids,rating',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+  'full,images,colors,rating': 'full,images,colors,rating',
+  'full,images,colors,streaming_ids,rating': 'full,images,colors,streaming_ids,rating',
+} as const;
 
 export type ApiUsersActivitiesWatchnow = (typeof ApiUsersActivitiesWatchnow)[keyof typeof ApiUsersActivitiesWatchnow] | null;
 
@@ -38774,12 +40733,33 @@ export type ApiUsersActivities200Item =
     };
 
 export type ApiUsersCollectionParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersCollectionExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersCollectionExtended = (typeof ApiUsersCollectionExtended)[keyof typeof ApiUsersCollectionExtended] | null;
+
+export const ApiUsersCollectionExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersCollection200Item = {
   collected_at?: string;
@@ -38788,7 +40768,8 @@ export type ApiUsersCollection200Item = {
 };
 
 export type ApiUsersCommentsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersCommentsExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -38796,6 +40777,14 @@ export type ApiUsersCommentsParams = {
   /** @nullable */
   include_replies?: ApiUsersCommentsIncludeReplies;
 };
+
+export type ApiUsersCommentsExtended = (typeof ApiUsersCommentsExtended)[keyof typeof ApiUsersCommentsExtended] | null;
+
+export const ApiUsersCommentsExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiUsersCommentsIncludeReplies = (typeof ApiUsersCommentsIncludeReplies)[keyof typeof ApiUsersCommentsIncludeReplies] | null;
 
@@ -39306,7 +41295,8 @@ export type ApiUsersComments200Item = {
 };
 
 export type ApiUsersFavoritesTypedSortedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersFavoritesTypedSortedExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -39316,6 +41306,28 @@ export type ApiUsersFavoritesTypedSortedParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersFavoritesTypedSortedExtended =
+  | (typeof ApiUsersFavoritesTypedSortedExtended)[keyof typeof ApiUsersFavoritesTypedSortedExtended]
+  | null;
+
+export const ApiUsersFavoritesTypedSortedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersFavoritesTypedSortedSortHow =
   | (typeof ApiUsersFavoritesTypedSortedSortHow)[keyof typeof ApiUsersFavoritesTypedSortedSortHow]
@@ -39639,7 +41651,8 @@ export type ApiUsersFavoritesComments200Item = {
 };
 
 export type ApiUsersFavoritesMediaParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersFavoritesMediaExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -39649,6 +41662,26 @@ export type ApiUsersFavoritesMediaParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersFavoritesMediaExtended = (typeof ApiUsersFavoritesMediaExtended)[keyof typeof ApiUsersFavoritesMediaExtended] | null;
+
+export const ApiUsersFavoritesMediaExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersFavoritesMediaSortHow = (typeof ApiUsersFavoritesMediaSortHow)[keyof typeof ApiUsersFavoritesMediaSortHow] | null;
 
@@ -39867,7 +41900,8 @@ export type ApiUsersFavoritesMedia200Item =
     };
 
 export type ApiUsersFavoritesMoviesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersFavoritesMoviesExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -39877,6 +41911,26 @@ export type ApiUsersFavoritesMoviesParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersFavoritesMoviesExtended = (typeof ApiUsersFavoritesMoviesExtended)[keyof typeof ApiUsersFavoritesMoviesExtended] | null;
+
+export const ApiUsersFavoritesMoviesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersFavoritesMoviesSortHow = (typeof ApiUsersFavoritesMoviesSortHow)[keyof typeof ApiUsersFavoritesMoviesSortHow] | null;
 
@@ -40012,7 +42066,8 @@ export type ApiUsersFavoritesMovies200Item = {
 };
 
 export type ApiUsersFavoritesShowsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersFavoritesShowsExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -40022,6 +42077,26 @@ export type ApiUsersFavoritesShowsParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersFavoritesShowsExtended = (typeof ApiUsersFavoritesShowsExtended)[keyof typeof ApiUsersFavoritesShowsExtended] | null;
+
+export const ApiUsersFavoritesShowsExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersFavoritesShowsSortHow = (typeof ApiUsersFavoritesShowsSortHow)[keyof typeof ApiUsersFavoritesShowsSortHow] | null;
 
@@ -40245,8 +42320,21 @@ export type ApiUsersFollow201 = {
 };
 
 export type ApiUsersFollowersParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersFollowersExtended;
 };
+
+export type ApiUsersFollowersExtended = (typeof ApiUsersFollowersExtended)[keyof typeof ApiUsersFollowersExtended] | null;
+
+export const ApiUsersFollowersExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 export type ApiUsersFollowers200ItemUserIds = {
   /** @nullable */
@@ -40314,8 +42402,21 @@ export type ApiUsersFollowers200Item = {
 };
 
 export type ApiUsersFollowingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersFollowingExtended;
 };
+
+export type ApiUsersFollowingExtended = (typeof ApiUsersFollowingExtended)[keyof typeof ApiUsersFollowingExtended] | null;
+
+export const ApiUsersFollowingExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 export type ApiUsersFollowing200ItemUserIds = {
   /** @nullable */
@@ -40383,8 +42484,21 @@ export type ApiUsersFollowing200Item = {
 };
 
 export type ApiUsersFriendsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersFriendsExtended;
 };
+
+export type ApiUsersFriendsExtended = (typeof ApiUsersFriendsExtended)[keyof typeof ApiUsersFriendsExtended] | null;
+
+export const ApiUsersFriendsExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 export type ApiUsersFriends200ItemUserIds = {
   /** @nullable */
@@ -40452,7 +42566,8 @@ export type ApiUsersFriends200Item = {
 };
 
 export type ApiUsersHistoryAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersHistoryAllExtended;
   /** @nullable */
   watchnow?: ApiUsersHistoryAllWatchnow;
   /** @nullable */
@@ -40496,6 +42611,26 @@ export type ApiUsersHistoryAllParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersHistoryAllExtended = (typeof ApiUsersHistoryAllExtended)[keyof typeof ApiUsersHistoryAllExtended] | null;
+
+export const ApiUsersHistoryAllExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersHistoryAllWatchnow = (typeof ApiUsersHistoryAllWatchnow)[keyof typeof ApiUsersHistoryAllWatchnow] | null;
 
@@ -40782,7 +42917,8 @@ export type ApiUsersHistoryAll200Item =
     };
 
 export type ApiUsersHistoryTypedItemParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersHistoryTypedItemExtended;
   /** @nullable */
   start_at?: string | null;
   /** @nullable */
@@ -40792,6 +42928,26 @@ export type ApiUsersHistoryTypedItemParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersHistoryTypedItemExtended = (typeof ApiUsersHistoryTypedItemExtended)[keyof typeof ApiUsersHistoryTypedItemExtended] | null;
+
+export const ApiUsersHistoryTypedItemExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersHistoryTypedItem200Item =
   | {
@@ -41066,7 +43222,8 @@ export type ApiUsersHistoryTypedItem200Item =
     };
 
 export type ApiUsersHistoryEpisodesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersHistoryEpisodesExtended;
   /** @nullable */
   watchnow?: ApiUsersHistoryEpisodesWatchnow;
   /** @nullable */
@@ -41110,6 +43267,26 @@ export type ApiUsersHistoryEpisodesParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersHistoryEpisodesExtended = (typeof ApiUsersHistoryEpisodesExtended)[keyof typeof ApiUsersHistoryEpisodesExtended] | null;
+
+export const ApiUsersHistoryEpisodesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersHistoryEpisodesWatchnow = (typeof ApiUsersHistoryEpisodesWatchnow)[keyof typeof ApiUsersHistoryEpisodesWatchnow] | null;
 
@@ -41365,7 +43542,8 @@ export type ApiUsersHistoryEpisodes200Item = {
 };
 
 export type ApiUsersHistoryEpisodeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersHistoryEpisodeExtended;
   /** @nullable */
   start_at?: string | null;
   /** @nullable */
@@ -41375,6 +43553,26 @@ export type ApiUsersHistoryEpisodeParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersHistoryEpisodeExtended = (typeof ApiUsersHistoryEpisodeExtended)[keyof typeof ApiUsersHistoryEpisodeExtended] | null;
+
+export const ApiUsersHistoryEpisodeExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersHistoryEpisode200ItemAction = (typeof ApiUsersHistoryEpisode200ItemAction)[keyof typeof ApiUsersHistoryEpisode200ItemAction];
 
@@ -41618,7 +43816,8 @@ export type ApiUsersHistoryEpisode200Item = {
 };
 
 export type ApiUsersHistoryMoviesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersHistoryMoviesExtended;
   /** @nullable */
   watchnow?: ApiUsersHistoryMoviesWatchnow;
   /** @nullable */
@@ -41662,6 +43861,26 @@ export type ApiUsersHistoryMoviesParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersHistoryMoviesExtended = (typeof ApiUsersHistoryMoviesExtended)[keyof typeof ApiUsersHistoryMoviesExtended] | null;
+
+export const ApiUsersHistoryMoviesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersHistoryMoviesWatchnow = (typeof ApiUsersHistoryMoviesWatchnow)[keyof typeof ApiUsersHistoryMoviesWatchnow] | null;
 
@@ -41808,7 +44027,8 @@ export type ApiUsersHistoryMovies200Item = {
 };
 
 export type ApiUsersHistoryMovieParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersHistoryMovieExtended;
   /** @nullable */
   start_at?: string | null;
   /** @nullable */
@@ -41818,6 +44038,26 @@ export type ApiUsersHistoryMovieParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersHistoryMovieExtended = (typeof ApiUsersHistoryMovieExtended)[keyof typeof ApiUsersHistoryMovieExtended] | null;
+
+export const ApiUsersHistoryMovieExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersHistoryMovie200ItemAction = (typeof ApiUsersHistoryMovie200ItemAction)[keyof typeof ApiUsersHistoryMovie200ItemAction];
 
@@ -41952,7 +44192,8 @@ export type ApiUsersHistoryMovie200Item = {
 };
 
 export type ApiUsersHistoryShowsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersHistoryShowsExtended;
   /** @nullable */
   watchnow?: ApiUsersHistoryShowsWatchnow;
   /** @nullable */
@@ -41996,6 +44237,26 @@ export type ApiUsersHistoryShowsParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersHistoryShowsExtended = (typeof ApiUsersHistoryShowsExtended)[keyof typeof ApiUsersHistoryShowsExtended] | null;
+
+export const ApiUsersHistoryShowsExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersHistoryShowsWatchnow = (typeof ApiUsersHistoryShowsWatchnow)[keyof typeof ApiUsersHistoryShowsWatchnow] | null;
 
@@ -42251,7 +44512,8 @@ export type ApiUsersHistoryShows200Item = {
 };
 
 export type ApiUsersHistoryShowParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersHistoryShowExtended;
   /** @nullable */
   start_at?: string | null;
   /** @nullable */
@@ -42261,6 +44523,26 @@ export type ApiUsersHistoryShowParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersHistoryShowExtended = (typeof ApiUsersHistoryShowExtended)[keyof typeof ApiUsersHistoryShowExtended] | null;
+
+export const ApiUsersHistoryShowExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersHistoryShow200ItemAction = (typeof ApiUsersHistoryShow200ItemAction)[keyof typeof ApiUsersHistoryShow200ItemAction];
 
@@ -42504,11 +44786,32 @@ export type ApiUsersHistoryShow200Item = {
 };
 
 export type ApiUsersLikesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersLikesExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiUsersLikesExtended = (typeof ApiUsersLikesExtended)[keyof typeof ApiUsersLikesExtended] | null;
+
+export const ApiUsersLikesExtended = {
+  comments: 'comments',
+  min: 'min',
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+  'min,full': 'min,full',
+  'min,images': 'min,images',
+  'min,full,images': 'min,full,images',
+  'comments,min': 'comments,min',
+  'comments,full': 'comments,full',
+  'comments,images': 'comments,images',
+  'comments,full,images': 'comments,full,images',
+  'comments,min,full': 'comments,min,full',
+  'comments,min,images': 'comments,min,images',
+  'comments,min,full,images': 'comments,min,full,images',
+} as const;
 
 export type ApiUsersLikes200Item =
   | ((
@@ -43106,7 +45409,8 @@ export type ApiUsersLikes200Item =
     };
 
 export type ApiUsersListsPersonalParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersListsPersonalExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -43116,6 +45420,18 @@ export type ApiUsersListsPersonalParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersListsPersonalExtended = (typeof ApiUsersListsPersonalExtended)[keyof typeof ApiUsersListsPersonalExtended] | null;
+
+export const ApiUsersListsPersonalExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 export type ApiUsersListsPersonalSortHow = (typeof ApiUsersListsPersonalSortHow)[keyof typeof ApiUsersListsPersonalSortHow] | null;
 
@@ -43398,8 +45714,21 @@ export type ApiUsersListsCreate201 = {
 };
 
 export type ApiUsersListsListSummaryParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersListsListSummaryExtended;
 };
+
+export type ApiUsersListsListSummaryExtended = (typeof ApiUsersListsListSummaryExtended)[keyof typeof ApiUsersListsListSummaryExtended] | null;
+
+export const ApiUsersListsListSummaryExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 export type ApiUsersListsListSummary200ConvertedToIds = {
   slug: string;
@@ -44324,7 +46653,8 @@ export type ApiUsersListsListAdd201 = {
 };
 
 export type ApiUsersListsListItemsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersListsListItemsExtended;
   /** @nullable */
   watchnow?: ApiUsersListsListItemsWatchnow;
   /** @nullable */
@@ -44370,6 +46700,26 @@ export type ApiUsersListsListItemsParams = {
   limit?: number | string | null;
   type?: string;
 };
+
+export type ApiUsersListsListItemsExtended = (typeof ApiUsersListsListItemsExtended)[keyof typeof ApiUsersListsListItemsExtended] | null;
+
+export const ApiUsersListsListItemsExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersListsListItemsWatchnow = (typeof ApiUsersListsListItemsWatchnow)[keyof typeof ApiUsersListsListItemsWatchnow] | null;
 
@@ -45000,7 +47350,8 @@ export type ApiUsersListsListUpdateItemBody = {
 };
 
 export type ApiUsersListsListItemsTypedSortedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersListsListItemsTypedSortedExtended;
   /** @nullable */
   watchnow?: ApiUsersListsListItemsTypedSortedWatchnow;
   /** @nullable */
@@ -45045,6 +47396,28 @@ export type ApiUsersListsListItemsTypedSortedParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiUsersListsListItemsTypedSortedExtended =
+  | (typeof ApiUsersListsListItemsTypedSortedExtended)[keyof typeof ApiUsersListsListItemsTypedSortedExtended]
+  | null;
+
+export const ApiUsersListsListItemsTypedSortedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersListsListItemsTypedSortedWatchnow =
   | (typeof ApiUsersListsListItemsTypedSortedWatchnow)[keyof typeof ApiUsersListsListItemsTypedSortedWatchnow]
@@ -45670,7 +48043,8 @@ export type ApiUsersListsListItemsTypedSorted200Item =
     };
 
 export type ApiUsersListsListItemsMovieParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersListsListItemsMovieExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -45719,6 +48093,28 @@ export type ApiUsersListsListItemsMovieParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiUsersListsListItemsMovieExtended =
+  | (typeof ApiUsersListsListItemsMovieExtended)[keyof typeof ApiUsersListsListItemsMovieExtended]
+  | null;
+
+export const ApiUsersListsListItemsMovieExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersListsListItemsMovieSortHow = (typeof ApiUsersListsListItemsMovieSortHow)[keyof typeof ApiUsersListsListItemsMovieSortHow] | null;
 
@@ -45887,7 +48283,8 @@ export type ApiUsersListsListItemsMovie200Item = {
 };
 
 export type ApiUsersListsListItemsMediaParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersListsListItemsMediaExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -45936,6 +48333,28 @@ export type ApiUsersListsListItemsMediaParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiUsersListsListItemsMediaExtended =
+  | (typeof ApiUsersListsListItemsMediaExtended)[keyof typeof ApiUsersListsListItemsMediaExtended]
+  | null;
+
+export const ApiUsersListsListItemsMediaExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersListsListItemsMediaSortHow = (typeof ApiUsersListsListItemsMediaSortHow)[keyof typeof ApiUsersListsListItemsMediaSortHow] | null;
 
@@ -46206,7 +48625,8 @@ export type ApiUsersListsListItemsMedia200Item =
     };
 
 export type ApiUsersListsListItemsAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersListsListItemsAllExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -46255,6 +48675,26 @@ export type ApiUsersListsListItemsAllParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiUsersListsListItemsAllExtended = (typeof ApiUsersListsListItemsAllExtended)[keyof typeof ApiUsersListsListItemsAllExtended] | null;
+
+export const ApiUsersListsListItemsAllExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersListsListItemsAllSortHow = (typeof ApiUsersListsListItemsAllSortHow)[keyof typeof ApiUsersListsListItemsAllSortHow] | null;
 
@@ -47427,7 +49867,8 @@ export type ApiUsersListsListReorderItems200 = {
 };
 
 export type ApiUsersListsListItemsShowParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersListsListItemsShowExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -47476,6 +49917,26 @@ export type ApiUsersListsListItemsShowParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiUsersListsListItemsShowExtended = (typeof ApiUsersListsListItemsShowExtended)[keyof typeof ApiUsersListsListItemsShowExtended] | null;
+
+export const ApiUsersListsListItemsShowExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersListsListItemsShowSortHow = (typeof ApiUsersListsListItemsShowSortHow)[keyof typeof ApiUsersListsListItemsShowSortHow] | null;
 
@@ -48118,8 +50579,23 @@ export type ApiUsersListsListConvertToSmartList404 = {
 };
 
 export type ApiUsersListsCollaborationsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersListsCollaborationsExtended;
 };
+
+export type ApiUsersListsCollaborationsExtended =
+  | (typeof ApiUsersListsCollaborationsExtended)[keyof typeof ApiUsersListsCollaborationsExtended]
+  | null;
+
+export const ApiUsersListsCollaborationsExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 export type ApiUsersListsCollaborations200ItemConvertedToIds = {
   slug: string;
@@ -48260,9 +50736,30 @@ export type ApiUsersListsReorder200 = {
 };
 
 export type ApiUsersMonthInReviewParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersMonthInReviewExtended;
   slurm?: string;
 };
+
+export type ApiUsersMonthInReviewExtended = (typeof ApiUsersMonthInReviewExtended)[keyof typeof ApiUsersMonthInReviewExtended] | null;
+
+export const ApiUsersMonthInReviewExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersMonthInReview200CountriesMoviesCountriesItem = {
   count: number;
@@ -50162,12 +52659,33 @@ export type ApiUsersMonthInReview426 = {
 };
 
 export type ApiUsersNotesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersNotesExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersNotesExtended = (typeof ApiUsersNotesExtended)[keyof typeof ApiUsersNotesExtended] | null;
+
+export const ApiUsersNotesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersNotes200ItemAttachedTo = {
   /** @nullable */
@@ -50684,12 +53202,33 @@ export type ApiUsersNotes200Item = {
 };
 
 export type ApiUsersRatingsAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersRatingsAllExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersRatingsAllExtended = (typeof ApiUsersRatingsAllExtended)[keyof typeof ApiUsersRatingsAllExtended] | null;
+
+export const ApiUsersRatingsAllExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersRatingsAll200Item =
   | {
@@ -51220,12 +53759,33 @@ export type ApiUsersRatingsAll200Item =
     };
 
 export type ApiUsersRatingsTypedRatingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersRatingsTypedRatingExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersRatingsTypedRatingExtended = (typeof ApiUsersRatingsTypedRatingExtended)[keyof typeof ApiUsersRatingsTypedRatingExtended] | null;
+
+export const ApiUsersRatingsTypedRatingExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersRatingsTypedRating200Item =
   | {
@@ -51756,12 +54316,33 @@ export type ApiUsersRatingsTypedRating200Item =
     };
 
 export type ApiUsersRatingsEpisodesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersRatingsEpisodesExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersRatingsEpisodesExtended = (typeof ApiUsersRatingsEpisodesExtended)[keyof typeof ApiUsersRatingsEpisodesExtended] | null;
+
+export const ApiUsersRatingsEpisodesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersRatingsEpisodes200Item =
   | {
@@ -52292,12 +54873,33 @@ export type ApiUsersRatingsEpisodes200Item =
     };
 
 export type ApiUsersRatingsMoviesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersRatingsMoviesExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersRatingsMoviesExtended = (typeof ApiUsersRatingsMoviesExtended)[keyof typeof ApiUsersRatingsMoviesExtended] | null;
+
+export const ApiUsersRatingsMoviesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersRatingsMovies200Item =
   | {
@@ -52828,12 +55430,33 @@ export type ApiUsersRatingsMovies200Item =
     };
 
 export type ApiUsersRatingsShowsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersRatingsShowsExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersRatingsShowsExtended = (typeof ApiUsersRatingsShowsExtended)[keyof typeof ApiUsersRatingsShowsExtended] | null;
+
+export const ApiUsersRatingsShowsExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersRatingsShows200Item =
   | {
@@ -54266,7 +56889,8 @@ export type ApiUsersStats200 = {
 };
 
 export type ApiUsersWatchedTypedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchedTypedExtended;
   /** @nullable */
   hidden?: boolean | null;
   /** @nullable */
@@ -54274,6 +56898,12 @@ export type ApiUsersWatchedTypedParams = {
   /** @nullable */
   count_specials?: boolean | null;
 };
+
+export type ApiUsersWatchedTypedExtended = (typeof ApiUsersWatchedTypedExtended)[keyof typeof ApiUsersWatchedTypedExtended] | null;
+
+export const ApiUsersWatchedTypedExtended = {
+  noseasons: 'noseasons',
+} as const;
 
 export type ApiUsersWatchedTyped200 =
   | {
@@ -54379,8 +57009,29 @@ export const ApiUsersWatchedMinimalShowsExtended = {
 export type ApiUsersWatchedMinimalShows200 = { [key: string]: { [key: string]: { [key: string]: string[] } } };
 
 export type ApiUsersWatchingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchingExtended;
 };
+
+export type ApiUsersWatchingExtended = (typeof ApiUsersWatchingExtended)[keyof typeof ApiUsersWatchingExtended] | null;
+
+export const ApiUsersWatchingExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersWatching200 =
   | {
@@ -54655,7 +57306,8 @@ export type ApiUsersWatching200 =
     };
 
 export type ApiUsersWatchlistTypedSortedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchlistTypedSortedExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -54707,6 +57359,28 @@ export type ApiUsersWatchlistTypedSortedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiUsersWatchlistTypedSortedExtended =
+  | (typeof ApiUsersWatchlistTypedSortedExtended)[keyof typeof ApiUsersWatchlistTypedSortedExtended]
+  | null;
+
+export const ApiUsersWatchlistTypedSortedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersWatchlistTypedSortedSortHow =
   | (typeof ApiUsersWatchlistTypedSortedSortHow)[keyof typeof ApiUsersWatchlistTypedSortedSortHow]
@@ -55100,7 +57774,8 @@ export type ApiUsersWatchlistComments200Item = {
 };
 
 export type ApiUsersWatchlistAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchlistAllExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -55152,6 +57827,26 @@ export type ApiUsersWatchlistAllParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiUsersWatchlistAllExtended = (typeof ApiUsersWatchlistAllExtended)[keyof typeof ApiUsersWatchlistAllExtended] | null;
+
+export const ApiUsersWatchlistAllExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersWatchlistAllSortHow = (typeof ApiUsersWatchlistAllSortHow)[keyof typeof ApiUsersWatchlistAllSortHow] | null;
 
@@ -55438,7 +58133,8 @@ export type ApiUsersWatchlistAll200Item =
     };
 
 export type ApiUsersWatchlistMoviesParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchlistMoviesExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -55490,6 +58186,26 @@ export type ApiUsersWatchlistMoviesParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiUsersWatchlistMoviesExtended = (typeof ApiUsersWatchlistMoviesExtended)[keyof typeof ApiUsersWatchlistMoviesExtended] | null;
+
+export const ApiUsersWatchlistMoviesExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersWatchlistMoviesSortHow = (typeof ApiUsersWatchlistMoviesSortHow)[keyof typeof ApiUsersWatchlistMoviesSortHow] | null;
 
@@ -55673,7 +58389,8 @@ export type ApiUsersWatchlistMovies200Item = {
 };
 
 export type ApiUsersWatchlistShowsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchlistShowsExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -55725,6 +58442,26 @@ export type ApiUsersWatchlistShowsParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiUsersWatchlistShowsExtended = (typeof ApiUsersWatchlistShowsExtended)[keyof typeof ApiUsersWatchlistShowsExtended] | null;
+
+export const ApiUsersWatchlistShowsExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersWatchlistShowsSortHow = (typeof ApiUsersWatchlistShowsSortHow)[keyof typeof ApiUsersWatchlistShowsSortHow] | null;
 
@@ -55930,9 +58667,30 @@ export type ApiUsersWatchlistShows200Item = {
 };
 
 export type ApiUsersYearInReviewParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersYearInReviewExtended;
   slurm?: string;
 };
+
+export type ApiUsersYearInReviewExtended = (typeof ApiUsersYearInReviewExtended)[keyof typeof ApiUsersYearInReviewExtended] | null;
+
+export const ApiUsersYearInReviewExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersYearInReview200CountriesMoviesCountriesItem = {
   count: number;
@@ -57817,9 +60575,30 @@ export type ApiUsersYearInReview426 = {
 };
 
 export type ApiUsersYearInReviewRangeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersYearInReviewRangeExtended;
   slurm?: string;
 };
+
+export type ApiUsersYearInReviewRangeExtended = (typeof ApiUsersYearInReviewRangeExtended)[keyof typeof ApiUsersYearInReviewRangeExtended] | null;
+
+export const ApiUsersYearInReviewRangeExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersYearInReviewRange200CountriesMoviesCountriesItem = {
   count: number;
@@ -60002,9 +62781,30 @@ export type ApiUsersYearInReviewPersona404 = {
 };
 
 export type ApiUsersYearInReviewAllParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersYearInReviewAllExtended;
   slurm?: string;
 };
+
+export type ApiUsersYearInReviewAllExtended = (typeof ApiUsersYearInReviewAllExtended)[keyof typeof ApiUsersYearInReviewAllExtended] | null;
+
+export const ApiUsersYearInReviewAllExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersYearInReviewAll200CountriesMoviesCountriesItem = {
   count: number;
@@ -62310,13 +65110,22 @@ export type ApiUsersBlocked200Item = {
 };
 
 export type ApiUsersHiddenGetBySectionParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersHiddenGetBySectionExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
   type?: string;
 };
+
+export type ApiUsersHiddenGetBySectionExtended = (typeof ApiUsersHiddenGetBySectionExtended)[keyof typeof ApiUsersHiddenGetBySectionExtended] | null;
+
+export const ApiUsersHiddenGetBySectionExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 /**
  * @nullable
@@ -64274,12 +67083,21 @@ export type ApiUsersHiddenRemoveCalendar200 = {
 };
 
 export type ApiUsersHiddenDroppedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersHiddenDroppedExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersHiddenDroppedExtended = (typeof ApiUsersHiddenDroppedExtended)[keyof typeof ApiUsersHiddenDroppedExtended] | null;
+
+export const ApiUsersHiddenDroppedExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 /**
  * @nullable
@@ -64427,13 +67245,22 @@ export type ApiUsersHiddenDropped200Item = {
 };
 
 export type ApiUsersHiddenGetParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersHiddenGetExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
   type: ApiUsersHiddenGetType;
 };
+
+export type ApiUsersHiddenGetExtended = (typeof ApiUsersHiddenGetExtended)[keyof typeof ApiUsersHiddenGetExtended] | null;
+
+export const ApiUsersHiddenGetExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiUsersHiddenGetType = (typeof ApiUsersHiddenGetType)[keyof typeof ApiUsersHiddenGetType];
 
@@ -65550,11 +68377,32 @@ export type ApiUsersFollowedPeopleTitles403 = {
 };
 
 export type ApiUsersReactionsCommentsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersReactionsCommentsExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiUsersReactionsCommentsExtended = (typeof ApiUsersReactionsCommentsExtended)[keyof typeof ApiUsersReactionsCommentsExtended] | null;
+
+export const ApiUsersReactionsCommentsExtended = {
+  comments: 'comments',
+  min: 'min',
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+  'min,full': 'min,full',
+  'min,images': 'min,images',
+  'min,full,images': 'min,full,images',
+  'comments,min': 'comments,min',
+  'comments,full': 'comments,full',
+  'comments,images': 'comments,images',
+  'comments,full,images': 'comments,full,images',
+  'comments,min,full': 'comments,min,full',
+  'comments,min,images': 'comments,min,images',
+  'comments,min,full,images': 'comments,min,full,images',
+} as const;
 
 /**
  * @nullable
@@ -65683,8 +68531,15 @@ export type ApiUsersReactionsComments200Item = {
 };
 
 export type ApiUsersRequestsFollowParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersRequestsFollowExtended;
 };
+
+export type ApiUsersRequestsFollowExtended = (typeof ApiUsersRequestsFollowExtended)[keyof typeof ApiUsersRequestsFollowExtended] | null;
+
+export const ApiUsersRequestsFollowExtended = {
+  full: 'full',
+} as const;
 
 export type ApiUsersRequestsFollow200ItemUserIds = {
   /** @nullable */
@@ -65753,8 +68608,15 @@ export type ApiUsersRequestsFollow200Item = {
 };
 
 export type ApiUsersRequestsApproveParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersRequestsApproveExtended;
 };
+
+export type ApiUsersRequestsApproveExtended = (typeof ApiUsersRequestsApproveExtended)[keyof typeof ApiUsersRequestsApproveExtended] | null;
+
+export const ApiUsersRequestsApproveExtended = {
+  full: 'full',
+} as const;
 
 export type ApiUsersRequestsApprove200UserIds = {
   /** @nullable */
@@ -65822,8 +68684,15 @@ export type ApiUsersRequestsApprove200 = {
 };
 
 export type ApiUsersRequestsFollowingParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersRequestsFollowingExtended;
 };
+
+export type ApiUsersRequestsFollowingExtended = (typeof ApiUsersRequestsFollowingExtended)[keyof typeof ApiUsersRequestsFollowingExtended] | null;
+
+export const ApiUsersRequestsFollowingExtended = {
+  full: 'full',
+} as const;
 
 export type ApiUsersRequestsFollowing200ItemUserIds = {
   /** @nullable */
@@ -65905,8 +68774,15 @@ export type ApiUsersCoverBody = {
 };
 
 export type ApiUsersSettingsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersSettingsExtended;
 };
+
+export type ApiUsersSettingsExtended = (typeof ApiUsersSettingsExtended)[keyof typeof ApiUsersSettingsExtended] | null;
+
+export const ApiUsersSettingsExtended = {
+  browsing: 'browsing',
+} as const;
 
 export type ApiUsersSettings200Account = {
   /** @nullable */
@@ -66938,12 +69814,21 @@ export type ApiYounifyRefreshAllBody = {
 };
 
 export type ApiSyncWatchlistSortedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncWatchlistSortedExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncWatchlistSortedExtended = (typeof ApiSyncWatchlistSortedExtended)[keyof typeof ApiSyncWatchlistSortedExtended] | null;
+
+export const ApiSyncWatchlistSortedExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncWatchlistSorted200Item = {
   id?: string;
@@ -66954,12 +69839,21 @@ export type ApiSyncWatchlistSorted200Item = {
 };
 
 export type ApiSyncWatchlistByTypeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncWatchlistByTypeExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncWatchlistByTypeExtended = (typeof ApiSyncWatchlistByTypeExtended)[keyof typeof ApiSyncWatchlistByTypeExtended] | null;
+
+export const ApiSyncWatchlistByTypeExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncWatchlistByType200Item = {
   id?: string;
@@ -66970,12 +69864,21 @@ export type ApiSyncWatchlistByType200Item = {
 };
 
 export type ApiSyncFavoritesSortedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncFavoritesSortedExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncFavoritesSortedExtended = (typeof ApiSyncFavoritesSortedExtended)[keyof typeof ApiSyncFavoritesSortedExtended] | null;
+
+export const ApiSyncFavoritesSortedExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncFavoritesSorted200Item = {
   id?: string;
@@ -66986,12 +69889,21 @@ export type ApiSyncFavoritesSorted200Item = {
 };
 
 export type ApiSyncFavoritesByTypeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncFavoritesByTypeExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncFavoritesByTypeExtended = (typeof ApiSyncFavoritesByTypeExtended)[keyof typeof ApiSyncFavoritesByTypeExtended] | null;
+
+export const ApiSyncFavoritesByTypeExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncFavoritesByType200Item = {
   id?: string;
@@ -67002,12 +69914,21 @@ export type ApiSyncFavoritesByType200Item = {
 };
 
 export type ApiSyncRatingsByTypeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncRatingsByTypeExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiSyncRatingsByTypeExtended = (typeof ApiSyncRatingsByTypeExtended)[keyof typeof ApiSyncRatingsByTypeExtended] | null;
+
+export const ApiSyncRatingsByTypeExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncRatingsByType200Item = {
   rated_at: string;
@@ -67017,7 +69938,8 @@ export type ApiSyncRatingsByType200Item = {
 };
 
 export type ApiSyncHistoryByTypeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiSyncHistoryByTypeExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
@@ -67025,6 +69947,14 @@ export type ApiSyncHistoryByTypeParams = {
   start_at?: string;
   end_at?: string;
 };
+
+export type ApiSyncHistoryByTypeExtended = (typeof ApiSyncHistoryByTypeExtended)[keyof typeof ApiSyncHistoryByTypeExtended] | null;
+
+export const ApiSyncHistoryByTypeExtended = {
+  full: 'full',
+  images: 'images',
+  'full,images': 'full,images',
+} as const;
 
 export type ApiSyncHistoryByType200Item = {
   action: string;
@@ -67035,7 +69965,8 @@ export type ApiSyncHistoryByType200Item = {
 };
 
 export type ApiListsItemsByTypeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsItemsByTypeExtended;
   /** @nullable */
   watchnow?: ApiListsItemsByTypeWatchnow;
   /** @nullable */
@@ -67080,6 +70011,26 @@ export type ApiListsItemsByTypeParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiListsItemsByTypeExtended = (typeof ApiListsItemsByTypeExtended)[keyof typeof ApiListsItemsByTypeExtended] | null;
+
+export const ApiListsItemsByTypeExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiListsItemsByTypeWatchnow = (typeof ApiListsItemsByTypeWatchnow)[keyof typeof ApiListsItemsByTypeWatchnow] | null;
 
@@ -67703,7 +70654,8 @@ export type ApiListsItemsByType200Item =
     };
 
 export type ApiListsItemsParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsItemsExtended;
   /** @nullable */
   watchnow?: ApiListsItemsWatchnow;
   /** @nullable */
@@ -67748,6 +70700,26 @@ export type ApiListsItemsParams = {
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiListsItemsExtended = (typeof ApiListsItemsExtended)[keyof typeof ApiListsItemsExtended] | null;
+
+export const ApiListsItemsExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiListsItemsWatchnow = (typeof ApiListsItemsWatchnow)[keyof typeof ApiListsItemsWatchnow] | null;
 
@@ -68371,7 +71343,8 @@ export type ApiListsItems200Item =
     };
 
 export type ApiUsersWatchlistSortedParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchlistSortedExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -68423,6 +71396,26 @@ export type ApiUsersWatchlistSortedParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiUsersWatchlistSortedExtended = (typeof ApiUsersWatchlistSortedExtended)[keyof typeof ApiUsersWatchlistSortedExtended] | null;
+
+export const ApiUsersWatchlistSortedExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersWatchlistSortedSortHow = (typeof ApiUsersWatchlistSortedSortHow)[keyof typeof ApiUsersWatchlistSortedSortHow] | null;
 
@@ -68709,7 +71702,8 @@ export type ApiUsersWatchlistSorted200Item =
     };
 
 export type ApiUsersWatchlistByTypeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchlistByTypeExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -68761,6 +71755,26 @@ export type ApiUsersWatchlistByTypeParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiUsersWatchlistByTypeExtended = (typeof ApiUsersWatchlistByTypeExtended)[keyof typeof ApiUsersWatchlistByTypeExtended] | null;
+
+export const ApiUsersWatchlistByTypeExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersWatchlistByTypeSortHow = (typeof ApiUsersWatchlistByTypeSortHow)[keyof typeof ApiUsersWatchlistByTypeSortHow] | null;
 
@@ -69047,7 +72061,8 @@ export type ApiUsersWatchlistByType200Item =
     };
 
 export type ApiUsersWatchlistUnfilteredParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchlistUnfilteredExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -69099,6 +72114,28 @@ export type ApiUsersWatchlistUnfilteredParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiUsersWatchlistUnfilteredExtended =
+  | (typeof ApiUsersWatchlistUnfilteredExtended)[keyof typeof ApiUsersWatchlistUnfilteredExtended]
+  | null;
+
+export const ApiUsersWatchlistUnfilteredExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersWatchlistUnfilteredSortHow = (typeof ApiUsersWatchlistUnfilteredSortHow)[keyof typeof ApiUsersWatchlistUnfilteredSortHow] | null;
 
@@ -69387,12 +72424,33 @@ export type ApiUsersWatchlistUnfiltered200Item =
     };
 
 export type ApiUsersRatingsByTypeParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersRatingsByTypeExtended;
   /** @nullable */
   page?: number | null;
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersRatingsByTypeExtended = (typeof ApiUsersRatingsByTypeExtended)[keyof typeof ApiUsersRatingsByTypeExtended] | null;
+
+export const ApiUsersRatingsByTypeExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersRatingsByType200Item =
   | {
@@ -69923,7 +72981,8 @@ export type ApiUsersRatingsByType200Item =
     };
 
 export type ApiUsersWatchlistMoviesDefaultParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchlistMoviesDefaultExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -69975,6 +73034,28 @@ export type ApiUsersWatchlistMoviesDefaultParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiUsersWatchlistMoviesDefaultExtended =
+  | (typeof ApiUsersWatchlistMoviesDefaultExtended)[keyof typeof ApiUsersWatchlistMoviesDefaultExtended]
+  | null;
+
+export const ApiUsersWatchlistMoviesDefaultExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersWatchlistMoviesDefaultSortHow =
   | (typeof ApiUsersWatchlistMoviesDefaultSortHow)[keyof typeof ApiUsersWatchlistMoviesDefaultSortHow]
@@ -70163,7 +73244,8 @@ export type ApiUsersWatchlistMoviesDefault200Item = {
 };
 
 export type ApiUsersWatchlistShowsDefaultParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchlistShowsDefaultExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -70215,6 +73297,28 @@ export type ApiUsersWatchlistShowsDefaultParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiUsersWatchlistShowsDefaultExtended =
+  | (typeof ApiUsersWatchlistShowsDefaultExtended)[keyof typeof ApiUsersWatchlistShowsDefaultExtended]
+  | null;
+
+export const ApiUsersWatchlistShowsDefaultExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersWatchlistShowsDefaultSortHow =
   | (typeof ApiUsersWatchlistShowsDefaultSortHow)[keyof typeof ApiUsersWatchlistShowsDefaultSortHow]
@@ -70425,7 +73529,8 @@ export type ApiUsersWatchlistShowsDefault200Item = {
 };
 
 export type ApiUsersWatchlistAllDefaultParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersWatchlistAllDefaultExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -70477,6 +73582,28 @@ export type ApiUsersWatchlistAllDefaultParams = {
   /** @nullable */
   ignore_watchlisted?: boolean | null;
 };
+
+export type ApiUsersWatchlistAllDefaultExtended =
+  | (typeof ApiUsersWatchlistAllDefaultExtended)[keyof typeof ApiUsersWatchlistAllDefaultExtended]
+  | null;
+
+export const ApiUsersWatchlistAllDefaultExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersWatchlistAllDefaultSortHow = (typeof ApiUsersWatchlistAllDefaultSortHow)[keyof typeof ApiUsersWatchlistAllDefaultSortHow] | null;
 
@@ -70765,7 +73892,8 @@ export type ApiUsersWatchlistAllDefault200Item =
     };
 
 export type ApiUsersFavoritesMoviesDefaultParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersFavoritesMoviesDefaultExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -70775,6 +73903,28 @@ export type ApiUsersFavoritesMoviesDefaultParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersFavoritesMoviesDefaultExtended =
+  | (typeof ApiUsersFavoritesMoviesDefaultExtended)[keyof typeof ApiUsersFavoritesMoviesDefaultExtended]
+  | null;
+
+export const ApiUsersFavoritesMoviesDefaultExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersFavoritesMoviesDefaultSortHow =
   | (typeof ApiUsersFavoritesMoviesDefaultSortHow)[keyof typeof ApiUsersFavoritesMoviesDefaultSortHow]
@@ -70913,7 +74063,8 @@ export type ApiUsersFavoritesMoviesDefault200Item = {
 };
 
 export type ApiUsersFavoritesShowsDefaultParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersFavoritesShowsDefaultExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -70923,6 +74074,28 @@ export type ApiUsersFavoritesShowsDefaultParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersFavoritesShowsDefaultExtended =
+  | (typeof ApiUsersFavoritesShowsDefaultExtended)[keyof typeof ApiUsersFavoritesShowsDefaultExtended]
+  | null;
+
+export const ApiUsersFavoritesShowsDefaultExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersFavoritesShowsDefaultSortHow =
   | (typeof ApiUsersFavoritesShowsDefaultSortHow)[keyof typeof ApiUsersFavoritesShowsDefaultSortHow]
@@ -71083,7 +74256,8 @@ export type ApiUsersFavoritesShowsDefault200Item = {
 };
 
 export type ApiUsersFavoritesMediaDefaultParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiUsersFavoritesMediaDefaultExtended;
   /** @nullable */
   sort_by?: string | null;
   /** @nullable */
@@ -71093,6 +74267,28 @@ export type ApiUsersFavoritesMediaDefaultParams = {
   /** @nullable */
   limit?: number | null;
 };
+
+export type ApiUsersFavoritesMediaDefaultExtended =
+  | (typeof ApiUsersFavoritesMediaDefaultExtended)[keyof typeof ApiUsersFavoritesMediaDefaultExtended]
+  | null;
+
+export const ApiUsersFavoritesMediaDefaultExtended = {
+  full: 'full',
+  images: 'images',
+  colors: 'colors',
+  streaming_ids: 'streaming_ids',
+  'colors,streaming_ids': 'colors,streaming_ids',
+  'images,colors': 'images,colors',
+  'images,streaming_ids': 'images,streaming_ids',
+  'images,colors,streaming_ids': 'images,colors,streaming_ids',
+  'full,images': 'full,images',
+  'full,colors': 'full,colors',
+  'full,streaming_ids': 'full,streaming_ids',
+  'full,colors,streaming_ids': 'full,colors,streaming_ids',
+  'full,images,colors': 'full,images,colors',
+  'full,images,streaming_ids': 'full,images,streaming_ids',
+  'full,images,colors,streaming_ids': 'full,images,colors,streaming_ids',
+} as const;
 
 export type ApiUsersFavoritesMediaDefaultSortHow =
   | (typeof ApiUsersFavoritesMediaDefaultSortHow)[keyof typeof ApiUsersFavoritesMediaDefaultSortHow]
@@ -71622,11 +74818,24 @@ export type ApiUsersListsListCommentsDefault200Item = {
 };
 
 export type ApiListsCommentsDefaultParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiListsCommentsDefaultExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
 };
+
+export type ApiListsCommentsDefaultExtended = (typeof ApiListsCommentsDefaultExtended)[keyof typeof ApiListsCommentsDefaultExtended] | null;
+
+export const ApiListsCommentsDefaultExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -71725,13 +74934,26 @@ export type ApiListsCommentsDefault200Item = {
 };
 
 export type ApiMoviesCommentsDefaultParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiMoviesCommentsDefaultExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
+
+export type ApiMoviesCommentsDefaultExtended = (typeof ApiMoviesCommentsDefaultExtended)[keyof typeof ApiMoviesCommentsDefaultExtended] | null;
+
+export const ApiMoviesCommentsDefaultExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -71830,13 +75052,26 @@ export type ApiMoviesCommentsDefault200Item = {
 };
 
 export type ApiShowsCommentsDefaultParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsCommentsDefaultExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
+
+export type ApiShowsCommentsDefaultExtended = (typeof ApiShowsCommentsDefaultExtended)[keyof typeof ApiShowsCommentsDefaultExtended] | null;
+
+export const ApiShowsCommentsDefaultExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -71935,13 +75170,28 @@ export type ApiShowsCommentsDefault200Item = {
 };
 
 export type ApiShowsSeasonCommentsDefaultParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsSeasonCommentsDefaultExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
+
+export type ApiShowsSeasonCommentsDefaultExtended =
+  | (typeof ApiShowsSeasonCommentsDefaultExtended)[keyof typeof ApiShowsSeasonCommentsDefaultExtended]
+  | null;
+
+export const ApiShowsSeasonCommentsDefaultExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -72040,13 +75290,28 @@ export type ApiShowsSeasonCommentsDefault200Item = {
 };
 
 export type ApiShowsEpisodeCommentsDefaultParams = {
-  extended?: unknown;
+  /** @nullable */
+  extended?: ApiShowsEpisodeCommentsDefaultExtended;
   /** @nullable */
   page?: number | null;
   limit?: number | string | null;
   /** @nullable */
   language?: string | null;
 };
+
+export type ApiShowsEpisodeCommentsDefaultExtended =
+  | (typeof ApiShowsEpisodeCommentsDefaultExtended)[keyof typeof ApiShowsEpisodeCommentsDefaultExtended]
+  | null;
+
+export const ApiShowsEpisodeCommentsDefaultExtended = {
+  full: 'full',
+  images: 'images',
+  vip: 'vip',
+  'images,vip': 'images,vip',
+  'full,images': 'full,images',
+  'full,vip': 'full,vip',
+  'full,images,vip': 'full,images,vip',
+} as const;
 
 /**
  * @nullable
@@ -72142,6 +75407,2437 @@ export type ApiShowsEpisodeCommentsDefault200Item = {
   /** @nullable */
   user_rating?: number | null;
   user_stats: ApiShowsEpisodeCommentsDefault200ItemUserStats;
+};
+
+export type ApiMoviesReleasesDefault200Item = {
+  /** @nullable */
+  certification?: string | null;
+  country: string;
+  /** @nullable */
+  note?: string | null;
+  release_date: string;
+  release_type?: string;
+  [key: string]: unknown;
+};
+
+export type ApiMoviesWatchnowDefaultParams = {
+  /** @nullable */
+  links?: ApiMoviesWatchnowDefaultLinks;
+  /** @nullable */
+  extended?: ApiMoviesWatchnowDefaultExtended;
+};
+
+export type ApiMoviesWatchnowDefaultLinks = (typeof ApiMoviesWatchnowDefaultLinks)[keyof typeof ApiMoviesWatchnowDefaultLinks] | null;
+
+export const ApiMoviesWatchnowDefaultLinks = {
+  tvos: 'tvos',
+  direct: 'direct',
+  android: 'android',
+  webos: 'webos',
+  'android,webos': 'android,webos',
+  'direct,android': 'direct,android',
+  'direct,webos': 'direct,webos',
+  'direct,android,webos': 'direct,android,webos',
+  'tvos,direct': 'tvos,direct',
+  'tvos,android': 'tvos,android',
+  'tvos,webos': 'tvos,webos',
+  'tvos,android,webos': 'tvos,android,webos',
+  'tvos,direct,android': 'tvos,direct,android',
+  'tvos,direct,webos': 'tvos,direct,webos',
+  'tvos,direct,android,webos': 'tvos,direct,android,webos',
+} as const;
+
+export type ApiMoviesWatchnowDefaultExtended = (typeof ApiMoviesWatchnowDefaultExtended)[keyof typeof ApiMoviesWatchnowDefaultExtended] | null;
+
+export const ApiMoviesWatchnowDefaultExtended = {
+  streaming_ranks: 'streaming_ranks',
+} as const;
+
+export type ApiMoviesWatchnowDefault200CableItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiMoviesWatchnowDefault200CableItemLinkWebos = {
+  id: string;
+  params: ApiMoviesWatchnowDefault200CableItemLinkWebosParams;
+} | null;
+
+export type ApiMoviesWatchnowDefault200CableItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiMoviesWatchnowDefault200CableItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiMoviesWatchnowDefault200CableItemLinkWebos;
+  prices: ApiMoviesWatchnowDefault200CableItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiMoviesWatchnowDefault200CinemaItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiMoviesWatchnowDefault200CinemaItemLinkWebos = {
+  id: string;
+  params: ApiMoviesWatchnowDefault200CinemaItemLinkWebosParams;
+} | null;
+
+export type ApiMoviesWatchnowDefault200CinemaItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiMoviesWatchnowDefault200CinemaItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiMoviesWatchnowDefault200CinemaItemLinkWebos;
+  prices: ApiMoviesWatchnowDefault200CinemaItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiMoviesWatchnowDefault200FreeItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiMoviesWatchnowDefault200FreeItemLinkWebos = {
+  id: string;
+  params: ApiMoviesWatchnowDefault200FreeItemLinkWebosParams;
+} | null;
+
+export type ApiMoviesWatchnowDefault200FreeItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiMoviesWatchnowDefault200FreeItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiMoviesWatchnowDefault200FreeItemLinkWebos;
+  prices: ApiMoviesWatchnowDefault200FreeItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiMoviesWatchnowDefault200PurchaseItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiMoviesWatchnowDefault200PurchaseItemLinkWebos = {
+  id: string;
+  params: ApiMoviesWatchnowDefault200PurchaseItemLinkWebosParams;
+} | null;
+
+export type ApiMoviesWatchnowDefault200PurchaseItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiMoviesWatchnowDefault200PurchaseItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiMoviesWatchnowDefault200PurchaseItemLinkWebos;
+  prices: ApiMoviesWatchnowDefault200PurchaseItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type ApiMoviesWatchnowDefault200StreamingRanks = {
+  /** @nullable */
+  delta?: number | null;
+  /** @nullable */
+  link?: string | null;
+  /** @nullable */
+  rank?: number | null;
+} | null;
+
+export type ApiMoviesWatchnowDefault200SubscriptionItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiMoviesWatchnowDefault200SubscriptionItemLinkWebos = {
+  id: string;
+  params: ApiMoviesWatchnowDefault200SubscriptionItemLinkWebosParams;
+} | null;
+
+export type ApiMoviesWatchnowDefault200SubscriptionItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiMoviesWatchnowDefault200SubscriptionItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiMoviesWatchnowDefault200SubscriptionItemLinkWebos;
+  prices: ApiMoviesWatchnowDefault200SubscriptionItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiMoviesWatchnowDefault200 = {
+  [key: string]: {
+    cable: ApiMoviesWatchnowDefault200CableItem[];
+    cinema: ApiMoviesWatchnowDefault200CinemaItem[];
+    free: ApiMoviesWatchnowDefault200FreeItem[];
+    purchase: ApiMoviesWatchnowDefault200PurchaseItem[];
+    /** @nullable */
+    streaming_ranks?: ApiMoviesWatchnowDefault200StreamingRanks;
+    subscription: ApiMoviesWatchnowDefault200SubscriptionItem[];
+  };
+};
+
+export type ApiShowsWatchnowDefaultParams = {
+  /** @nullable */
+  links?: ApiShowsWatchnowDefaultLinks;
+  /** @nullable */
+  extended?: ApiShowsWatchnowDefaultExtended;
+};
+
+export type ApiShowsWatchnowDefaultLinks = (typeof ApiShowsWatchnowDefaultLinks)[keyof typeof ApiShowsWatchnowDefaultLinks] | null;
+
+export const ApiShowsWatchnowDefaultLinks = {
+  tvos: 'tvos',
+  direct: 'direct',
+  android: 'android',
+  webos: 'webos',
+  'android,webos': 'android,webos',
+  'direct,android': 'direct,android',
+  'direct,webos': 'direct,webos',
+  'direct,android,webos': 'direct,android,webos',
+  'tvos,direct': 'tvos,direct',
+  'tvos,android': 'tvos,android',
+  'tvos,webos': 'tvos,webos',
+  'tvos,android,webos': 'tvos,android,webos',
+  'tvos,direct,android': 'tvos,direct,android',
+  'tvos,direct,webos': 'tvos,direct,webos',
+  'tvos,direct,android,webos': 'tvos,direct,android,webos',
+} as const;
+
+export type ApiShowsWatchnowDefaultExtended = (typeof ApiShowsWatchnowDefaultExtended)[keyof typeof ApiShowsWatchnowDefaultExtended] | null;
+
+export const ApiShowsWatchnowDefaultExtended = {
+  streaming_ranks: 'streaming_ranks',
+} as const;
+
+export type ApiShowsWatchnowDefault200CableItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsWatchnowDefault200CableItemLinkWebos = {
+  id: string;
+  params: ApiShowsWatchnowDefault200CableItemLinkWebosParams;
+} | null;
+
+export type ApiShowsWatchnowDefault200CableItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiShowsWatchnowDefault200CableItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiShowsWatchnowDefault200CableItemLinkWebos;
+  prices: ApiShowsWatchnowDefault200CableItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiShowsWatchnowDefault200CinemaItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsWatchnowDefault200CinemaItemLinkWebos = {
+  id: string;
+  params: ApiShowsWatchnowDefault200CinemaItemLinkWebosParams;
+} | null;
+
+export type ApiShowsWatchnowDefault200CinemaItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiShowsWatchnowDefault200CinemaItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiShowsWatchnowDefault200CinemaItemLinkWebos;
+  prices: ApiShowsWatchnowDefault200CinemaItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiShowsWatchnowDefault200FreeItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsWatchnowDefault200FreeItemLinkWebos = {
+  id: string;
+  params: ApiShowsWatchnowDefault200FreeItemLinkWebosParams;
+} | null;
+
+export type ApiShowsWatchnowDefault200FreeItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiShowsWatchnowDefault200FreeItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiShowsWatchnowDefault200FreeItemLinkWebos;
+  prices: ApiShowsWatchnowDefault200FreeItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiShowsWatchnowDefault200PurchaseItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsWatchnowDefault200PurchaseItemLinkWebos = {
+  id: string;
+  params: ApiShowsWatchnowDefault200PurchaseItemLinkWebosParams;
+} | null;
+
+export type ApiShowsWatchnowDefault200PurchaseItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiShowsWatchnowDefault200PurchaseItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiShowsWatchnowDefault200PurchaseItemLinkWebos;
+  prices: ApiShowsWatchnowDefault200PurchaseItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsWatchnowDefault200StreamingRanks = {
+  /** @nullable */
+  delta?: number | null;
+  /** @nullable */
+  link?: string | null;
+  /** @nullable */
+  rank?: number | null;
+} | null;
+
+export type ApiShowsWatchnowDefault200SubscriptionItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsWatchnowDefault200SubscriptionItemLinkWebos = {
+  id: string;
+  params: ApiShowsWatchnowDefault200SubscriptionItemLinkWebosParams;
+} | null;
+
+export type ApiShowsWatchnowDefault200SubscriptionItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiShowsWatchnowDefault200SubscriptionItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiShowsWatchnowDefault200SubscriptionItemLinkWebos;
+  prices: ApiShowsWatchnowDefault200SubscriptionItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiShowsWatchnowDefault200 = {
+  [key: string]: {
+    cable: ApiShowsWatchnowDefault200CableItem[];
+    cinema: ApiShowsWatchnowDefault200CinemaItem[];
+    free: ApiShowsWatchnowDefault200FreeItem[];
+    purchase: ApiShowsWatchnowDefault200PurchaseItem[];
+    /** @nullable */
+    streaming_ranks?: ApiShowsWatchnowDefault200StreamingRanks;
+    subscription: ApiShowsWatchnowDefault200SubscriptionItem[];
+  };
+};
+
+export type ApiShowsEpisodeWatchnowDefaultParams = {
+  /** @nullable */
+  links?: ApiShowsEpisodeWatchnowDefaultLinks;
+  /** @nullable */
+  extended?: ApiShowsEpisodeWatchnowDefaultExtended;
+};
+
+export type ApiShowsEpisodeWatchnowDefaultLinks =
+  | (typeof ApiShowsEpisodeWatchnowDefaultLinks)[keyof typeof ApiShowsEpisodeWatchnowDefaultLinks]
+  | null;
+
+export const ApiShowsEpisodeWatchnowDefaultLinks = {
+  tvos: 'tvos',
+  direct: 'direct',
+  android: 'android',
+  webos: 'webos',
+  'android,webos': 'android,webos',
+  'direct,android': 'direct,android',
+  'direct,webos': 'direct,webos',
+  'direct,android,webos': 'direct,android,webos',
+  'tvos,direct': 'tvos,direct',
+  'tvos,android': 'tvos,android',
+  'tvos,webos': 'tvos,webos',
+  'tvos,android,webos': 'tvos,android,webos',
+  'tvos,direct,android': 'tvos,direct,android',
+  'tvos,direct,webos': 'tvos,direct,webos',
+  'tvos,direct,android,webos': 'tvos,direct,android,webos',
+} as const;
+
+export type ApiShowsEpisodeWatchnowDefaultExtended =
+  | (typeof ApiShowsEpisodeWatchnowDefaultExtended)[keyof typeof ApiShowsEpisodeWatchnowDefaultExtended]
+  | null;
+
+export const ApiShowsEpisodeWatchnowDefaultExtended = {
+  streaming_ranks: 'streaming_ranks',
+} as const;
+
+export type ApiShowsEpisodeWatchnowDefault200CableItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsEpisodeWatchnowDefault200CableItemLinkWebos = {
+  id: string;
+  params: ApiShowsEpisodeWatchnowDefault200CableItemLinkWebosParams;
+} | null;
+
+export type ApiShowsEpisodeWatchnowDefault200CableItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiShowsEpisodeWatchnowDefault200CableItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiShowsEpisodeWatchnowDefault200CableItemLinkWebos;
+  prices: ApiShowsEpisodeWatchnowDefault200CableItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiShowsEpisodeWatchnowDefault200CinemaItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsEpisodeWatchnowDefault200CinemaItemLinkWebos = {
+  id: string;
+  params: ApiShowsEpisodeWatchnowDefault200CinemaItemLinkWebosParams;
+} | null;
+
+export type ApiShowsEpisodeWatchnowDefault200CinemaItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiShowsEpisodeWatchnowDefault200CinemaItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiShowsEpisodeWatchnowDefault200CinemaItemLinkWebos;
+  prices: ApiShowsEpisodeWatchnowDefault200CinemaItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiShowsEpisodeWatchnowDefault200FreeItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsEpisodeWatchnowDefault200FreeItemLinkWebos = {
+  id: string;
+  params: ApiShowsEpisodeWatchnowDefault200FreeItemLinkWebosParams;
+} | null;
+
+export type ApiShowsEpisodeWatchnowDefault200FreeItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiShowsEpisodeWatchnowDefault200FreeItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiShowsEpisodeWatchnowDefault200FreeItemLinkWebos;
+  prices: ApiShowsEpisodeWatchnowDefault200FreeItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiShowsEpisodeWatchnowDefault200PurchaseItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsEpisodeWatchnowDefault200PurchaseItemLinkWebos = {
+  id: string;
+  params: ApiShowsEpisodeWatchnowDefault200PurchaseItemLinkWebosParams;
+} | null;
+
+export type ApiShowsEpisodeWatchnowDefault200PurchaseItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiShowsEpisodeWatchnowDefault200PurchaseItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiShowsEpisodeWatchnowDefault200PurchaseItemLinkWebos;
+  prices: ApiShowsEpisodeWatchnowDefault200PurchaseItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsEpisodeWatchnowDefault200StreamingRanks = {
+  /** @nullable */
+  delta?: number | null;
+  /** @nullable */
+  link?: string | null;
+  /** @nullable */
+  rank?: number | null;
+} | null;
+
+export type ApiShowsEpisodeWatchnowDefault200SubscriptionItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiShowsEpisodeWatchnowDefault200SubscriptionItemLinkWebos = {
+  id: string;
+  params: ApiShowsEpisodeWatchnowDefault200SubscriptionItemLinkWebosParams;
+} | null;
+
+export type ApiShowsEpisodeWatchnowDefault200SubscriptionItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiShowsEpisodeWatchnowDefault200SubscriptionItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiShowsEpisodeWatchnowDefault200SubscriptionItemLinkWebos;
+  prices: ApiShowsEpisodeWatchnowDefault200SubscriptionItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiShowsEpisodeWatchnowDefault200 = {
+  [key: string]: {
+    cable: ApiShowsEpisodeWatchnowDefault200CableItem[];
+    cinema: ApiShowsEpisodeWatchnowDefault200CinemaItem[];
+    free: ApiShowsEpisodeWatchnowDefault200FreeItem[];
+    purchase: ApiShowsEpisodeWatchnowDefault200PurchaseItem[];
+    /** @nullable */
+    streaming_ranks?: ApiShowsEpisodeWatchnowDefault200StreamingRanks;
+    subscription: ApiShowsEpisodeWatchnowDefault200SubscriptionItem[];
+  };
+};
+
+export type ApiEpisodesWatchnowDefaultParams = {
+  /** @nullable */
+  links?: ApiEpisodesWatchnowDefaultLinks;
+  /** @nullable */
+  extended?: ApiEpisodesWatchnowDefaultExtended;
+};
+
+export type ApiEpisodesWatchnowDefaultLinks = (typeof ApiEpisodesWatchnowDefaultLinks)[keyof typeof ApiEpisodesWatchnowDefaultLinks] | null;
+
+export const ApiEpisodesWatchnowDefaultLinks = {
+  tvos: 'tvos',
+  direct: 'direct',
+  android: 'android',
+  webos: 'webos',
+  'android,webos': 'android,webos',
+  'direct,android': 'direct,android',
+  'direct,webos': 'direct,webos',
+  'direct,android,webos': 'direct,android,webos',
+  'tvos,direct': 'tvos,direct',
+  'tvos,android': 'tvos,android',
+  'tvos,webos': 'tvos,webos',
+  'tvos,android,webos': 'tvos,android,webos',
+  'tvos,direct,android': 'tvos,direct,android',
+  'tvos,direct,webos': 'tvos,direct,webos',
+  'tvos,direct,android,webos': 'tvos,direct,android,webos',
+} as const;
+
+export type ApiEpisodesWatchnowDefaultExtended = (typeof ApiEpisodesWatchnowDefaultExtended)[keyof typeof ApiEpisodesWatchnowDefaultExtended] | null;
+
+export const ApiEpisodesWatchnowDefaultExtended = {
+  streaming_ranks: 'streaming_ranks',
+} as const;
+
+export type ApiEpisodesWatchnowDefault200CableItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiEpisodesWatchnowDefault200CableItemLinkWebos = {
+  id: string;
+  params: ApiEpisodesWatchnowDefault200CableItemLinkWebosParams;
+} | null;
+
+export type ApiEpisodesWatchnowDefault200CableItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiEpisodesWatchnowDefault200CableItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiEpisodesWatchnowDefault200CableItemLinkWebos;
+  prices: ApiEpisodesWatchnowDefault200CableItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiEpisodesWatchnowDefault200CinemaItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiEpisodesWatchnowDefault200CinemaItemLinkWebos = {
+  id: string;
+  params: ApiEpisodesWatchnowDefault200CinemaItemLinkWebosParams;
+} | null;
+
+export type ApiEpisodesWatchnowDefault200CinemaItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiEpisodesWatchnowDefault200CinemaItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiEpisodesWatchnowDefault200CinemaItemLinkWebos;
+  prices: ApiEpisodesWatchnowDefault200CinemaItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiEpisodesWatchnowDefault200FreeItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiEpisodesWatchnowDefault200FreeItemLinkWebos = {
+  id: string;
+  params: ApiEpisodesWatchnowDefault200FreeItemLinkWebosParams;
+} | null;
+
+export type ApiEpisodesWatchnowDefault200FreeItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiEpisodesWatchnowDefault200FreeItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiEpisodesWatchnowDefault200FreeItemLinkWebos;
+  prices: ApiEpisodesWatchnowDefault200FreeItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiEpisodesWatchnowDefault200PurchaseItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiEpisodesWatchnowDefault200PurchaseItemLinkWebos = {
+  id: string;
+  params: ApiEpisodesWatchnowDefault200PurchaseItemLinkWebosParams;
+} | null;
+
+export type ApiEpisodesWatchnowDefault200PurchaseItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiEpisodesWatchnowDefault200PurchaseItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiEpisodesWatchnowDefault200PurchaseItemLinkWebos;
+  prices: ApiEpisodesWatchnowDefault200PurchaseItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type ApiEpisodesWatchnowDefault200StreamingRanks = {
+  /** @nullable */
+  delta?: number | null;
+  /** @nullable */
+  link?: string | null;
+  /** @nullable */
+  rank?: number | null;
+} | null;
+
+export type ApiEpisodesWatchnowDefault200SubscriptionItemLinkWebosParams = {
+  contentTarget: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiEpisodesWatchnowDefault200SubscriptionItemLinkWebos = {
+  id: string;
+  params: ApiEpisodesWatchnowDefault200SubscriptionItemLinkWebosParams;
+} | null;
+
+export type ApiEpisodesWatchnowDefault200SubscriptionItemPrices = {
+  /** @nullable */
+  purchase?: string | null;
+  /** @nullable */
+  rent?: string | null;
+};
+
+export type ApiEpisodesWatchnowDefault200SubscriptionItem = {
+  /** @nullable */
+  currency?: string | null;
+  link: string;
+  /** @nullable */
+  link_android?: string | null;
+  /** @nullable */
+  link_direct?: string | null;
+  /** @nullable */
+  link_tvos?: string | null;
+  /** @nullable */
+  link_webos?: ApiEpisodesWatchnowDefault200SubscriptionItemLinkWebos;
+  prices: ApiEpisodesWatchnowDefault200SubscriptionItemPrices;
+  source: string;
+  uhd: boolean;
+};
+
+export type ApiEpisodesWatchnowDefault200 = {
+  [key: string]: {
+    cable: ApiEpisodesWatchnowDefault200CableItem[];
+    cinema: ApiEpisodesWatchnowDefault200CinemaItem[];
+    free: ApiEpisodesWatchnowDefault200FreeItem[];
+    purchase: ApiEpisodesWatchnowDefault200PurchaseItem[];
+    /** @nullable */
+    streaming_ranks?: ApiEpisodesWatchnowDefault200StreamingRanks;
+    subscription: ApiEpisodesWatchnowDefault200SubscriptionItem[];
+  };
+};
+
+export type ApiSearchQueryDefaultParams = {
+  /** @nullable */
+  query?: string | null;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+  /** @nullable */
+  extended?: ApiSearchQueryDefaultExtended;
+  fields?: string;
+};
+
+export type ApiSearchQueryDefaultExtended = (typeof ApiSearchQueryDefaultExtended)[keyof typeof ApiSearchQueryDefaultExtended] | null;
+
+export const ApiSearchQueryDefaultExtended = {
+  'full,images': 'full,images',
+  markdown: 'markdown',
+  'full,images,markdown': 'full,images,markdown',
+  full: 'full',
+  images: 'images',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemEpisodeEpisodeType =
+  | (typeof ApiSearchQueryDefault200ItemEpisodeEpisodeType)[keyof typeof ApiSearchQueryDefault200ItemEpisodeEpisodeType]
+  | null;
+
+export const ApiSearchQueryDefault200ItemEpisodeEpisodeType = {
+  standard: 'standard',
+  series_premiere: 'series_premiere',
+  season_premiere: 'season_premiere',
+  mid_season_finale: 'mid_season_finale',
+  mid_season_premiere: 'mid_season_premiere',
+  season_finale: 'season_finale',
+  series_finale: 'series_finale',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemEpisodeIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiSearchQueryDefault200ItemEpisodeIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiSearchQueryDefault200ItemEpisodeIdsPlex;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemEpisodeImages = {
+  screenshot: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?: ApiSearchQueryDefault200ItemEpisodeEpisodeType;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: ApiSearchQueryDefault200ItemEpisodeIds;
+  /** @nullable */
+  images?: ApiSearchQueryDefault200ItemEpisodeImages;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
+
+export type ApiSearchQueryDefault200ItemListConvertedToIds = {
+  slug: string;
+  trakt: number;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemListConvertedTo = {
+  ids: ApiSearchQueryDefault200ItemListConvertedToIds;
+} | null;
+
+export type ApiSearchQueryDefault200ItemListIds = {
+  slug: string;
+  trakt: number;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemListImages = {
+  posters: string[];
+} | null;
+
+export type ApiSearchQueryDefault200ItemListSortHow =
+  (typeof ApiSearchQueryDefault200ItemListSortHow)[keyof typeof ApiSearchQueryDefault200ItemListSortHow];
+
+export const ApiSearchQueryDefault200ItemListSortHow = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemListStaleOrigin = {
+  name: string;
+  /** @nullable */
+  url: string | null;
+} | null;
+
+export type ApiSearchQueryDefault200ItemListUserIds = {
+  /** @nullable */
+  slug?: string | null;
+  trakt: number;
+};
+
+export type ApiSearchQueryDefault200ItemListUserImagesAvatar = {
+  full: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemListUserImages = {
+  avatar: ApiSearchQueryDefault200ItemListUserImagesAvatar;
+} | null;
+
+export type ApiSearchQueryDefault200ItemListUser = {
+  /** @nullable */
+  about?: string | null;
+  /** @nullable */
+  age?: number | null;
+  deleted: boolean;
+  /** @nullable */
+  director?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  ids: ApiSearchQueryDefault200ItemListUserIds;
+  /** @nullable */
+  images?: ApiSearchQueryDefault200ItemListUserImages;
+  /** @nullable */
+  joined_at?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  name?: string | null;
+  private: boolean;
+  username: string;
+  /** @nullable */
+  vip?: boolean | null;
+  /** @nullable */
+  vip_cover_image?: string | null;
+  /** @nullable */
+  vip_ep?: boolean | null;
+  /** @nullable */
+  vip_grace_ends_at?: string | null;
+  /** @nullable */
+  vip_og?: boolean | null;
+  /** @nullable */
+  vip_veteran_since?: string | null;
+  /** @nullable */
+  vip_veteran_tier?: number | null;
+  /** @nullable */
+  vip_veteran_title?: string | null;
+  /** @nullable */
+  vip_veteran_years?: number | null;
+  /** @nullable */
+  vip_years?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemList = {
+  allow_comments: boolean;
+  comment_count: number;
+  /** @nullable */
+  converted_to?: ApiSearchQueryDefault200ItemListConvertedTo;
+  created_at: string;
+  /** @nullable */
+  description?: string | null;
+  display_numbers: boolean;
+  ids: ApiSearchQueryDefault200ItemListIds;
+  /** @nullable */
+  images?: ApiSearchQueryDefault200ItemListImages;
+  item_count: number;
+  likes: number;
+  name: string;
+  privacy: string;
+  share_link: string;
+  sort_by: string;
+  sort_how: ApiSearchQueryDefault200ItemListSortHow;
+  /** @nullable */
+  stale_origin?: ApiSearchQueryDefault200ItemListStaleOrigin;
+  /** @nullable */
+  total_runtime?: number | null;
+  type: string;
+  updated_at: string;
+  user: ApiSearchQueryDefault200ItemListUser;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemMovieColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemMovieIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiSearchQueryDefault200ItemMovieIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiSearchQueryDefault200ItemMovieIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemMovieImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemMovieSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemMovie = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiSearchQueryDefault200ItemMovieColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiSearchQueryDefault200ItemMovieIds;
+  /** @nullable */
+  images?: ApiSearchQueryDefault200ItemMovieImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiSearchQueryDefault200ItemMovieSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+} | null;
+
+export type ApiSearchQueryDefault200ItemPersonIds = {
+  /** @nullable */
+  imdb?: string | null;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemPersonImages = {
+  fanart: string[];
+  headshot: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemPersonSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  tiktok?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikidata?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+  /** @nullable */
+  wikipedia_language?: string | null;
+  /** @nullable */
+  youtube?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemPerson = {
+  /** @nullable */
+  biography?: string | null;
+  /** @nullable */
+  birthday?: string | null;
+  /** @nullable */
+  birthplace?: string | null;
+  /** @nullable */
+  death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  /** @nullable */
+  height?: number | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiSearchQueryDefault200ItemPersonIds;
+  /** @nullable */
+  images?: ApiSearchQueryDefault200ItemPersonImages;
+  /** @nullable */
+  known_for_department?: string | null;
+  name: string;
+  /** @nullable */
+  social_ids?: ApiSearchQueryDefault200ItemPersonSocialIds;
+  /** @nullable */
+  summary?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemShowAirs = {
+  /** @nullable */
+  day?: string | null;
+  /** @nullable */
+  time?: string | null;
+  /** @nullable */
+  timezone?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemShowColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemShowIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiSearchQueryDefault200ItemShowIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiSearchQueryDefault200ItemShowIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemShowImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemShowSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchQueryDefault200ItemShow = {
+  /** @nullable */
+  aired_episodes?: number | null;
+  /** @nullable */
+  airs?: ApiSearchQueryDefault200ItemShowAirs;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiSearchQueryDefault200ItemShowColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  ending?: string | null;
+  /** @nullable */
+  first_aired?: string | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiSearchQueryDefault200ItemShowIds;
+  /** @nullable */
+  images?: ApiSearchQueryDefault200ItemShowImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  last_aired?: string | null;
+  /** @nullable */
+  network?: string | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiSearchQueryDefault200ItemShowSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  total_runtime?: number | null;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+} | null;
+
+export type ApiSearchQueryDefault200ItemType = (typeof ApiSearchQueryDefault200ItemType)[keyof typeof ApiSearchQueryDefault200ItemType];
+
+export const ApiSearchQueryDefault200ItemType = {
+  movie: 'movie',
+  show: 'show',
+  episode: 'episode',
+  person: 'person',
+  list: 'list',
+} as const;
+
+export type ApiSearchQueryDefault200Item = {
+  /** @nullable */
+  episode?: ApiSearchQueryDefault200ItemEpisode;
+  /** @nullable */
+  list?: ApiSearchQueryDefault200ItemList;
+  /** @nullable */
+  movie?: ApiSearchQueryDefault200ItemMovie;
+  /** @nullable */
+  person?: ApiSearchQueryDefault200ItemPerson;
+  score: number;
+  /** @nullable */
+  show?: ApiSearchQueryDefault200ItemShow;
+  type: ApiSearchQueryDefault200ItemType;
+};
+
+export type ApiSearchTrendingDefaultParams = {
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+  /** @nullable */
+  query?: string | null;
+  /** @nullable */
+  extended?: ApiSearchTrendingDefaultExtended;
+};
+
+export type ApiSearchTrendingDefaultExtended = (typeof ApiSearchTrendingDefaultExtended)[keyof typeof ApiSearchTrendingDefaultExtended] | null;
+
+export const ApiSearchTrendingDefaultExtended = {
+  'full,images': 'full,images',
+  full: 'full',
+  images: 'images',
+} as const;
+
+export type ApiSearchTrendingDefault200Item =
+  | {
+      count: number;
+      id: string;
+      /** @nullable */
+      movie?: {
+        /** @nullable */
+        after_credits?: boolean | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        during_credits?: boolean | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        released?: string | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'movie';
+    }
+  | {
+      count: number;
+      id: string;
+      /** @nullable */
+      show?: {
+        /** @nullable */
+        aired_episodes?: number | null;
+        /** @nullable */
+        airs?: {
+          /** @nullable */
+          day?: string | null;
+          /** @nullable */
+          time?: string | null;
+          /** @nullable */
+          timezone?: string | null;
+        } | null;
+        /** @nullable */
+        available_translations?: string[] | null;
+        /** @nullable */
+        certification?: string | null;
+        /** @nullable */
+        colors?: {
+          /** @nullable */
+          poster?: string[] | null;
+        } | null;
+        /** @nullable */
+        comment_count?: number | null;
+        /** @nullable */
+        country?: string | null;
+        /** @nullable */
+        ending?: string | null;
+        /** @nullable */
+        first_aired?: string | null;
+        /** @nullable */
+        genres?: string[] | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          /** @nullable */
+          plex?: {
+            /** @nullable */
+            guid?: string | null;
+            /** @nullable */
+            slug?: string | null;
+          } | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          banner: string[];
+          clearart: string[];
+          fanart: string[];
+          logo: string[];
+          poster: string[];
+          thumb: string[];
+        } | null;
+        /** @nullable */
+        language?: string | null;
+        /** @nullable */
+        languages?: string[] | null;
+        /** @nullable */
+        last_aired?: string | null;
+        /** @nullable */
+        network?: string | null;
+        /** @nullable */
+        original_title?: string | null;
+        /** @nullable */
+        overview?: string | null;
+        /** @nullable */
+        rating?: number | null;
+        /** @nullable */
+        runtime?: number | null;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+        } | null;
+        /** @nullable */
+        status?: string | null;
+        /** @nullable */
+        subgenres?: string[] | null;
+        /** @nullable */
+        tagline?: string | null;
+        title: string;
+        /** @nullable */
+        total_runtime?: number | null;
+        /** @nullable */
+        trailer?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+        /** @nullable */
+        votes?: number | null;
+        /** @nullable */
+        year?: number | null;
+      } | null;
+      type: 'show';
+    }
+  | {
+      count: number;
+      id: string;
+      /** @nullable */
+      person?: {
+        /** @nullable */
+        biography?: string | null;
+        /** @nullable */
+        birthday?: string | null;
+        /** @nullable */
+        birthplace?: string | null;
+        /** @nullable */
+        death?: string | null;
+        /** @nullable */
+        followable?: boolean | null;
+        /** @nullable */
+        gender?: string | null;
+        /** @nullable */
+        height?: number | null;
+        /** @nullable */
+        homepage?: string | null;
+        ids: {
+          /** @nullable */
+          imdb?: string | null;
+          slug: string;
+          /** @nullable */
+          tmdb?: number | null;
+          trakt: number;
+          /** @nullable */
+          tvdb?: number | null;
+        };
+        /** @nullable */
+        images?: {
+          fanart: string[];
+          headshot: string[];
+        } | null;
+        /** @nullable */
+        known_for_department?: string | null;
+        name: string;
+        /** @nullable */
+        social_ids?: {
+          /** @nullable */
+          facebook?: string | null;
+          /** @nullable */
+          instagram?: string | null;
+          /** @nullable */
+          tiktok?: string | null;
+          /** @nullable */
+          twitter?: string | null;
+          /** @nullable */
+          wikidata?: string | null;
+          /** @nullable */
+          wikipedia?: string | null;
+          /** @nullable */
+          wikipedia_language?: string | null;
+          /** @nullable */
+          youtube?: string | null;
+        } | null;
+        /** @nullable */
+        summary?: string | null;
+        /** @nullable */
+        updated_at?: string | null;
+      } | null;
+      type: 'person';
+    };
+
+export type ApiSearchExactDefaultParams = {
+  /** @nullable */
+  query?: string | null;
+  /** @nullable */
+  page?: number | null;
+  /** @nullable */
+  limit?: number | null;
+  /** @nullable */
+  extended?: ApiSearchExactDefaultExtended;
+};
+
+export type ApiSearchExactDefaultExtended = (typeof ApiSearchExactDefaultExtended)[keyof typeof ApiSearchExactDefaultExtended] | null;
+
+export const ApiSearchExactDefaultExtended = {
+  'full,images': 'full,images',
+  full: 'full',
+  images: 'images',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemEpisodeEpisodeType =
+  | (typeof ApiSearchExactDefault200ItemEpisodeEpisodeType)[keyof typeof ApiSearchExactDefault200ItemEpisodeEpisodeType]
+  | null;
+
+export const ApiSearchExactDefault200ItemEpisodeEpisodeType = {
+  standard: 'standard',
+  series_premiere: 'series_premiere',
+  season_premiere: 'season_premiere',
+  mid_season_finale: 'mid_season_finale',
+  mid_season_premiere: 'mid_season_premiere',
+  season_finale: 'season_finale',
+  series_finale: 'series_finale',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemEpisodeIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiSearchExactDefault200ItemEpisodeIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiSearchExactDefault200ItemEpisodeIdsPlex;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemEpisodeImages = {
+  screenshot: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemEpisode = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  effective_release_date?: string | null;
+  /** @nullable */
+  episode_type?: ApiSearchExactDefault200ItemEpisodeEpisodeType;
+  /** @nullable */
+  first_aired?: string | null;
+  ids: ApiSearchExactDefault200ItemEpisodeIds;
+  /** @nullable */
+  images?: ApiSearchExactDefault200ItemEpisodeImages;
+  number: number;
+  /** @nullable */
+  number_abs?: number | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  season: number;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+} | null;
+
+export type ApiSearchExactDefault200ItemListConvertedToIds = {
+  slug: string;
+  trakt: number;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemListConvertedTo = {
+  ids: ApiSearchExactDefault200ItemListConvertedToIds;
+} | null;
+
+export type ApiSearchExactDefault200ItemListIds = {
+  slug: string;
+  trakt: number;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemListImages = {
+  posters: string[];
+} | null;
+
+export type ApiSearchExactDefault200ItemListSortHow =
+  (typeof ApiSearchExactDefault200ItemListSortHow)[keyof typeof ApiSearchExactDefault200ItemListSortHow];
+
+export const ApiSearchExactDefault200ItemListSortHow = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemListStaleOrigin = {
+  name: string;
+  /** @nullable */
+  url: string | null;
+} | null;
+
+export type ApiSearchExactDefault200ItemListUserIds = {
+  /** @nullable */
+  slug?: string | null;
+  trakt: number;
+};
+
+export type ApiSearchExactDefault200ItemListUserImagesAvatar = {
+  full: string;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemListUserImages = {
+  avatar: ApiSearchExactDefault200ItemListUserImagesAvatar;
+} | null;
+
+export type ApiSearchExactDefault200ItemListUser = {
+  /** @nullable */
+  about?: string | null;
+  /** @nullable */
+  age?: number | null;
+  deleted: boolean;
+  /** @nullable */
+  director?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  ids: ApiSearchExactDefault200ItemListUserIds;
+  /** @nullable */
+  images?: ApiSearchExactDefault200ItemListUserImages;
+  /** @nullable */
+  joined_at?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  name?: string | null;
+  private: boolean;
+  username: string;
+  /** @nullable */
+  vip?: boolean | null;
+  /** @nullable */
+  vip_cover_image?: string | null;
+  /** @nullable */
+  vip_ep?: boolean | null;
+  /** @nullable */
+  vip_grace_ends_at?: string | null;
+  /** @nullable */
+  vip_og?: boolean | null;
+  /** @nullable */
+  vip_veteran_since?: string | null;
+  /** @nullable */
+  vip_veteran_tier?: number | null;
+  /** @nullable */
+  vip_veteran_title?: string | null;
+  /** @nullable */
+  vip_veteran_years?: number | null;
+  /** @nullable */
+  vip_years?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemList = {
+  allow_comments: boolean;
+  comment_count: number;
+  /** @nullable */
+  converted_to?: ApiSearchExactDefault200ItemListConvertedTo;
+  created_at: string;
+  /** @nullable */
+  description?: string | null;
+  display_numbers: boolean;
+  ids: ApiSearchExactDefault200ItemListIds;
+  /** @nullable */
+  images?: ApiSearchExactDefault200ItemListImages;
+  item_count: number;
+  likes: number;
+  name: string;
+  privacy: string;
+  share_link: string;
+  sort_by: string;
+  sort_how: ApiSearchExactDefault200ItemListSortHow;
+  /** @nullable */
+  stale_origin?: ApiSearchExactDefault200ItemListStaleOrigin;
+  /** @nullable */
+  total_runtime?: number | null;
+  type: string;
+  updated_at: string;
+  user: ApiSearchExactDefault200ItemListUser;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemMovieColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemMovieIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiSearchExactDefault200ItemMovieIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiSearchExactDefault200ItemMovieIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemMovieImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemMovieSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemMovie = {
+  /** @nullable */
+  after_credits?: boolean | null;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiSearchExactDefault200ItemMovieColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  during_credits?: boolean | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiSearchExactDefault200ItemMovieIds;
+  /** @nullable */
+  images?: ApiSearchExactDefault200ItemMovieImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  released?: string | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiSearchExactDefault200ItemMovieSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+} | null;
+
+export type ApiSearchExactDefault200ItemPersonIds = {
+  /** @nullable */
+  imdb?: string | null;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemPersonImages = {
+  fanart: string[];
+  headshot: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemPersonSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  tiktok?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikidata?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+  /** @nullable */
+  wikipedia_language?: string | null;
+  /** @nullable */
+  youtube?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemPerson = {
+  /** @nullable */
+  biography?: string | null;
+  /** @nullable */
+  birthday?: string | null;
+  /** @nullable */
+  birthplace?: string | null;
+  /** @nullable */
+  death?: string | null;
+  /** @nullable */
+  followable?: boolean | null;
+  /** @nullable */
+  gender?: string | null;
+  /** @nullable */
+  height?: number | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiSearchExactDefault200ItemPersonIds;
+  /** @nullable */
+  images?: ApiSearchExactDefault200ItemPersonImages;
+  /** @nullable */
+  known_for_department?: string | null;
+  name: string;
+  /** @nullable */
+  social_ids?: ApiSearchExactDefault200ItemPersonSocialIds;
+  /** @nullable */
+  summary?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemShowAirs = {
+  /** @nullable */
+  day?: string | null;
+  /** @nullable */
+  time?: string | null;
+  /** @nullable */
+  timezone?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemShowColors = {
+  /** @nullable */
+  poster?: string[] | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemShowIdsPlex = {
+  /** @nullable */
+  guid?: string | null;
+  /** @nullable */
+  slug?: string | null;
+} | null;
+
+export type ApiSearchExactDefault200ItemShowIds = {
+  /** @nullable */
+  imdb?: string | null;
+  /** @nullable */
+  plex?: ApiSearchExactDefault200ItemShowIdsPlex;
+  slug: string;
+  /** @nullable */
+  tmdb?: number | null;
+  trakt: number;
+  /** @nullable */
+  tvdb?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemShowImages = {
+  banner: string[];
+  clearart: string[];
+  fanart: string[];
+  logo: string[];
+  poster: string[];
+  thumb: string[];
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemShowSocialIds = {
+  /** @nullable */
+  facebook?: string | null;
+  /** @nullable */
+  instagram?: string | null;
+  /** @nullable */
+  twitter?: string | null;
+  /** @nullable */
+  wikipedia?: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ApiSearchExactDefault200ItemShow = {
+  /** @nullable */
+  aired_episodes?: number | null;
+  /** @nullable */
+  airs?: ApiSearchExactDefault200ItemShowAirs;
+  /** @nullable */
+  available_translations?: string[] | null;
+  /** @nullable */
+  certification?: string | null;
+  /** @nullable */
+  colors?: ApiSearchExactDefault200ItemShowColors;
+  /** @nullable */
+  comment_count?: number | null;
+  /** @nullable */
+  country?: string | null;
+  /** @nullable */
+  ending?: string | null;
+  /** @nullable */
+  first_aired?: string | null;
+  /** @nullable */
+  genres?: string[] | null;
+  /** @nullable */
+  homepage?: string | null;
+  ids: ApiSearchExactDefault200ItemShowIds;
+  /** @nullable */
+  images?: ApiSearchExactDefault200ItemShowImages;
+  /** @nullable */
+  language?: string | null;
+  /** @nullable */
+  languages?: string[] | null;
+  /** @nullable */
+  last_aired?: string | null;
+  /** @nullable */
+  network?: string | null;
+  /** @nullable */
+  original_title?: string | null;
+  /** @nullable */
+  overview?: string | null;
+  /** @nullable */
+  rating?: number | null;
+  /** @nullable */
+  runtime?: number | null;
+  /** @nullable */
+  social_ids?: ApiSearchExactDefault200ItemShowSocialIds;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  subgenres?: string[] | null;
+  /** @nullable */
+  tagline?: string | null;
+  title: string;
+  /** @nullable */
+  total_runtime?: number | null;
+  /** @nullable */
+  trailer?: string | null;
+  /** @nullable */
+  updated_at?: string | null;
+  /** @nullable */
+  votes?: number | null;
+  /** @nullable */
+  year?: number | null;
+} | null;
+
+export type ApiSearchExactDefault200ItemType = (typeof ApiSearchExactDefault200ItemType)[keyof typeof ApiSearchExactDefault200ItemType];
+
+export const ApiSearchExactDefault200ItemType = {
+  movie: 'movie',
+  show: 'show',
+  episode: 'episode',
+  person: 'person',
+  list: 'list',
+} as const;
+
+export type ApiSearchExactDefault200Item = {
+  /** @nullable */
+  episode?: ApiSearchExactDefault200ItemEpisode;
+  /** @nullable */
+  list?: ApiSearchExactDefault200ItemList;
+  /** @nullable */
+  movie?: ApiSearchExactDefault200ItemMovie;
+  /** @nullable */
+  person?: ApiSearchExactDefault200ItemPerson;
+  score: number;
+  /** @nullable */
+  show?: ApiSearchExactDefault200ItemShow;
+  type: ApiSearchExactDefault200ItemType;
 };
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
@@ -72796,7 +78492,7 @@ const getApiCheckinStartUrl = () => {
 
 const apiCheckinStart =
   (send: $Send) =>
-  async (apiCheckinStartBody?: ApiCheckinStartBody, options?: RequestInit): Promise<apiCheckinStartResponseSuccess> => {
+  async (apiCheckinStartBody: ApiCheckinStartBody, options?: RequestInit): Promise<apiCheckinStartResponseSuccess> => {
     return send<apiCheckinStartResponseSuccess>(getApiCheckinStartUrl(), {
       ...options,
       method: 'POST',
@@ -72820,7 +78516,7 @@ const getApiCommentsPostUrl = () => {
 
 const apiCommentsPost =
   (send: $Send) =>
-  async (apiCommentsPostBody?: ApiCommentsPostBody, options?: RequestInit): Promise<apiCommentsPostResponseSuccess> => {
+  async (apiCommentsPostBody: ApiCommentsPostBody, options?: RequestInit): Promise<apiCommentsPostResponseSuccess> => {
     return send<apiCommentsPostResponseSuccess>(getApiCommentsPostUrl(), {
       ...options,
       method: 'POST',
@@ -72888,7 +78584,7 @@ const getApiCommentsEditUrl = (id: string) => {
 
 const apiCommentsEdit =
   (send: $Send) =>
-  async (id: string, apiCommentsEditBody?: ApiCommentsEditBody, options?: RequestInit): Promise<apiCommentsEditResponseSuccess> => {
+  async (id: string, apiCommentsEditBody: ApiCommentsEditBody, options?: RequestInit): Promise<apiCommentsEditResponseSuccess> => {
     return send<apiCommentsEditResponseSuccess>(getApiCommentsEditUrl(id), {
       ...options,
       method: 'PUT',
@@ -72968,7 +78664,7 @@ const getApiCommentsLikeUrl = (id: string) => {
 
 const apiCommentsLike =
   (send: $Send) =>
-  async (id: string, apiCommentsLikeBody?: unknown, options?: RequestInit): Promise<apiCommentsLikeResponseSuccess> => {
+  async (id: string, apiCommentsLikeBody?: undefined, options?: RequestInit): Promise<apiCommentsLikeResponseSuccess> => {
     return send<apiCommentsLikeResponseSuccess>(getApiCommentsLikeUrl(id), {
       ...options,
       method: 'POST',
@@ -73089,7 +78785,7 @@ const apiCommentsReactionsAdd =
   async (
     id: string,
     reactionType: 'like' | 'dislike' | 'love' | 'laugh' | 'shocked' | 'bravo' | 'spoiler',
-    apiCommentsReactionsAddBody?: unknown,
+    apiCommentsReactionsAddBody?: undefined,
     options?: RequestInit,
   ): Promise<apiCommentsReactionsAddResponseSuccess> => {
     return send<apiCommentsReactionsAddResponseSuccess>(getApiCommentsReactionsAddUrl(id, reactionType), {
@@ -73171,7 +78867,7 @@ const getApiCommentsReplyUrl = (id: string) => {
 
 const apiCommentsReply =
   (send: $Send) =>
-  async (id: string, apiCommentsReplyBody?: ApiCommentsReplyBody, options?: RequestInit): Promise<apiCommentsReplyResponseSuccess> => {
+  async (id: string, apiCommentsReplyBody: ApiCommentsReplyBody, options?: RequestInit): Promise<apiCommentsReplyResponseSuccess> => {
     return send<apiCommentsReplyResponseSuccess>(getApiCommentsReplyUrl(id), {
       ...options,
       method: 'POST',
@@ -73208,7 +78904,7 @@ const getApiCommentsReportUrl = (id: string) => {
 
 const apiCommentsReport =
   (send: $Send) =>
-  async (id: string, apiCommentsReportBody?: ApiCommentsReportBody, options?: RequestInit): Promise<apiCommentsReportResponseSuccess> => {
+  async (id: string, apiCommentsReportBody: ApiCommentsReportBody, options?: RequestInit): Promise<apiCommentsReportResponseSuccess> => {
     return send<apiCommentsReportResponseSuccess>(getApiCommentsReportUrl(id), {
       ...options,
       method: 'POST',
@@ -73374,7 +79070,7 @@ const getApiEpisodesReportUrl = (id: string) => {
 
 const apiEpisodesReport =
   (send: $Send) =>
-  async (id: string, apiEpisodesReportBody?: ApiEpisodesReportBody, options?: RequestInit): Promise<apiEpisodesReportResponseSuccess> => {
+  async (id: string, apiEpisodesReportBody: ApiEpisodesReportBody, options?: RequestInit): Promise<apiEpisodesReportResponseSuccess> => {
     return send<apiEpisodesReportResponseSuccess>(getApiEpisodesReportUrl(id), {
       ...options,
       method: 'POST',
@@ -73763,7 +79459,7 @@ const getApiListsLikeUrl = (id: string) => {
 
 const apiListsLike =
   (send: $Send) =>
-  async (id: string, apiListsLikeBody?: unknown, options?: RequestInit): Promise<apiListsLikeResponseSuccess> => {
+  async (id: string, apiListsLikeBody?: undefined, options?: RequestInit): Promise<apiListsLikeResponseSuccess> => {
     return send<apiListsLikeResponseSuccess>(getApiListsLikeUrl(id), {
       ...options,
       method: 'POST',
@@ -73834,7 +79530,7 @@ const getApiListsReportUrl = (id: string) => {
 
 const apiListsReport =
   (send: $Send) =>
-  async (id: string, apiListsReportBody?: ApiListsReportBody, options?: RequestInit): Promise<apiListsReportResponseSuccess> => {
+  async (id: string, apiListsReportBody: ApiListsReportBody, options?: RequestInit): Promise<apiListsReportResponseSuccess> => {
     return send<apiListsReportResponseSuccess>(getApiListsReportUrl(id), {
       ...options,
       method: 'POST',
@@ -74368,7 +80064,7 @@ const getApiMoviesJustwatchRefreshUrl = (id: string) => {
 
 const apiMoviesJustwatchRefresh =
   (send: $Send) =>
-  async (id: string, apiMoviesJustwatchRefreshBody?: unknown, options?: RequestInit): Promise<apiMoviesJustwatchRefreshResponseSuccess> => {
+  async (id: string, apiMoviesJustwatchRefreshBody?: undefined, options?: RequestInit): Promise<apiMoviesJustwatchRefreshResponseSuccess> => {
     return send<apiMoviesJustwatchRefreshResponseSuccess>(getApiMoviesJustwatchRefreshUrl(id), {
       ...options,
       method: 'POST',
@@ -74461,7 +80157,7 @@ const getApiMoviesReportUrl = (id: string) => {
 
 const apiMoviesReport =
   (send: $Send) =>
-  async (id: string, apiMoviesReportBody?: ApiMoviesReportBody, options?: RequestInit): Promise<apiMoviesReportResponseSuccess> => {
+  async (id: string, apiMoviesReportBody: ApiMoviesReportBody, options?: RequestInit): Promise<apiMoviesReportResponseSuccess> => {
     return send<apiMoviesReportResponseSuccess>(getApiMoviesReportUrl(id), {
       ...options,
       method: 'POST',
@@ -75107,7 +80803,7 @@ const getApiNotesCreateUrl = () => {
 
 const apiNotesCreate =
   (send: $Send) =>
-  async (apiNotesCreateBody?: ApiNotesCreateBody, options?: RequestInit): Promise<apiNotesCreateResponseSuccess> => {
+  async (apiNotesCreateBody: ApiNotesCreateBody, options?: RequestInit): Promise<apiNotesCreateResponseSuccess> => {
     return send<apiNotesCreateResponseSuccess>(getApiNotesCreateUrl(), {
       ...options,
       method: 'POST',
@@ -75175,7 +80871,7 @@ const getApiNotesUpdateUrl = (id: string) => {
 
 const apiNotesUpdate =
   (send: $Send) =>
-  async (id: string, apiNotesUpdateBody?: ApiNotesUpdateBody, options?: RequestInit): Promise<apiNotesUpdateResponseSuccess> => {
+  async (id: string, apiNotesUpdateBody: ApiNotesUpdateBody, options?: RequestInit): Promise<apiNotesUpdateResponseSuccess> => {
     return send<apiNotesUpdateResponseSuccess>(getApiNotesUpdateUrl(id), {
       ...options,
       method: 'PUT',
@@ -75253,7 +80949,7 @@ const getApiOauthDeviceCodeUrl = () => {
 
 const apiOauthDeviceCode =
   (send: $Send) =>
-  async (apiOauthDeviceCodeBody?: ApiOauthDeviceCodeBody, options?: RequestInit): Promise<apiOauthDeviceCodeResponseSuccess> => {
+  async (apiOauthDeviceCodeBody: ApiOauthDeviceCodeBody, options?: RequestInit): Promise<apiOauthDeviceCodeResponseSuccess> => {
     return send<apiOauthDeviceCodeResponseSuccess>(getApiOauthDeviceCodeUrl(), {
       ...options,
       method: 'POST',
@@ -75285,7 +80981,7 @@ const getApiOauthDeviceTokenUrl = () => {
 
 const apiOauthDeviceToken =
   (send: $Send) =>
-  async (apiOauthDeviceTokenBody?: ApiOauthDeviceTokenBody, options?: RequestInit): Promise<apiOauthDeviceTokenResponseSuccess> => {
+  async (apiOauthDeviceTokenBody: ApiOauthDeviceTokenBody, options?: RequestInit): Promise<apiOauthDeviceTokenResponseSuccess> => {
     return send<apiOauthDeviceTokenResponseSuccess>(getApiOauthDeviceTokenUrl(), {
       ...options,
       method: 'POST',
@@ -75309,7 +81005,7 @@ const getApiOauthRevokeUrl = () => {
 
 const apiOauthRevoke =
   (send: $Send) =>
-  async (apiOauthRevokeBody?: ApiOauthRevokeBody, options?: RequestInit): Promise<apiOauthRevokeResponseSuccess> => {
+  async (apiOauthRevokeBody: ApiOauthRevokeBody, options?: RequestInit): Promise<apiOauthRevokeResponseSuccess> => {
     return send<apiOauthRevokeResponseSuccess>(getApiOauthRevokeUrl(), {
       ...options,
       method: 'POST',
@@ -75341,7 +81037,7 @@ const getApiOauthTokenUrl = () => {
 
 const apiOauthToken =
   (send: $Send) =>
-  async (apiOauthTokenBody?: ApiOauthTokenBody, options?: RequestInit): Promise<apiOauthTokenResponseSuccess> => {
+  async (apiOauthTokenBody: ApiOauthTokenBody, options?: RequestInit): Promise<apiOauthTokenResponseSuccess> => {
     return send<apiOauthTokenResponseSuccess>(getApiOauthTokenUrl(), {
       ...options,
       method: 'POST',
@@ -75511,7 +81207,7 @@ const getApiPeopleFollowUrl = (id: string) => {
 
 const apiPeopleFollow =
   (send: $Send) =>
-  async (id: string, apiPeopleFollowBody?: unknown, options?: RequestInit): Promise<apiPeopleFollowResponseSuccess> => {
+  async (id: string, apiPeopleFollowBody?: undefined, options?: RequestInit): Promise<apiPeopleFollowResponseSuccess> => {
     return send<apiPeopleFollowResponseSuccess>(getApiPeopleFollowUrl(id), {
       ...options,
       method: 'POST',
@@ -75630,7 +81326,7 @@ const getApiPeopleReportUrl = (id: string) => {
 
 const apiPeopleReport =
   (send: $Send) =>
-  async (id: string, apiPeopleReportBody?: ApiPeopleReportBody, options?: RequestInit): Promise<apiPeopleReportResponseSuccess> => {
+  async (id: string, apiPeopleReportBody: ApiPeopleReportBody, options?: RequestInit): Promise<apiPeopleReportResponseSuccess> => {
     return send<apiPeopleReportResponseSuccess>(getApiPeopleReportUrl(id), {
       ...options,
       method: 'POST',
@@ -75948,7 +81644,7 @@ const getApiRecommendationsPeopleHideUrl = (id: string) => {
 
 const apiRecommendationsPeopleHide =
   (send: $Send) =>
-  async (id: string, apiRecommendationsPeopleHideBody?: unknown, options?: RequestInit): Promise<apiRecommendationsPeopleHideResponseSuccess> => {
+  async (id: string, apiRecommendationsPeopleHideBody?: undefined, options?: RequestInit): Promise<apiRecommendationsPeopleHideResponseSuccess> => {
     return send<apiRecommendationsPeopleHideResponseSuccess>(getApiRecommendationsPeopleHideUrl(id), {
       ...options,
       method: 'POST',
@@ -76026,7 +81722,7 @@ const getApiScrobblePauseUrl = () => {
 
 const apiScrobblePause =
   (send: $Send) =>
-  async (apiScrobblePauseBody?: ApiScrobblePauseBody, options?: RequestInit): Promise<apiScrobblePauseResponseSuccess> => {
+  async (apiScrobblePauseBody: ApiScrobblePauseBody, options?: RequestInit): Promise<apiScrobblePauseResponseSuccess> => {
     return send<apiScrobblePauseResponseSuccess>(getApiScrobblePauseUrl(), {
       ...options,
       method: 'POST',
@@ -76050,7 +81746,7 @@ const getApiScrobbleStartUrl = () => {
 
 const apiScrobbleStart =
   (send: $Send) =>
-  async (apiScrobbleStartBody?: ApiScrobbleStartBody, options?: RequestInit): Promise<apiScrobbleStartResponseSuccess> => {
+  async (apiScrobbleStartBody: ApiScrobbleStartBody, options?: RequestInit): Promise<apiScrobbleStartResponseSuccess> => {
     return send<apiScrobbleStartResponseSuccess>(getApiScrobbleStartUrl(), {
       ...options,
       method: 'POST',
@@ -76074,7 +81770,7 @@ const getApiScrobbleStopUrl = () => {
 
 const apiScrobbleStop =
   (send: $Send) =>
-  async (apiScrobbleStopBody?: ApiScrobbleStopBody, options?: RequestInit): Promise<apiScrobbleStopResponseSuccess> => {
+  async (apiScrobbleStopBody: ApiScrobbleStopBody, options?: RequestInit): Promise<apiScrobbleStopResponseSuccess> => {
     return send<apiScrobbleStopResponseSuccess>(getApiScrobbleStopUrl(), {
       ...options,
       method: 'POST',
@@ -76932,7 +82628,7 @@ const getApiSearchRecentAddUrl = () => {
 
 const apiSearchRecentAdd =
   (send: $Send) =>
-  async (apiSearchRecentAddBody?: ApiSearchRecentAddBody, options?: RequestInit): Promise<apiSearchRecentAddResponseSuccess> => {
+  async (apiSearchRecentAddBody: ApiSearchRecentAddBody, options?: RequestInit): Promise<apiSearchRecentAddResponseSuccess> => {
     return send<apiSearchRecentAddResponseSuccess>(getApiSearchRecentAddUrl(), {
       ...options,
       method: 'POST',
@@ -76969,7 +82665,7 @@ const getApiSeasonsReportUrl = (id: string) => {
 
 const apiSeasonsReport =
   (send: $Send) =>
-  async (id: string, apiSeasonsReportBody?: ApiSeasonsReportBody, options?: RequestInit): Promise<apiSeasonsReportResponseSuccess> => {
+  async (id: string, apiSeasonsReportBody: ApiSeasonsReportBody, options?: RequestInit): Promise<apiSeasonsReportResponseSuccess> => {
     return send<apiSeasonsReportResponseSuccess>(getApiSeasonsReportUrl(id), {
       ...options,
       method: 'POST',
@@ -77389,7 +83085,7 @@ const getApiShowsProgressResetUrl = (id: string) => {
 
 const apiShowsProgressReset =
   (send: $Send) =>
-  async (id: string, apiShowsProgressResetBody?: ApiShowsProgressResetBody, options?: RequestInit): Promise<apiShowsProgressResetResponseSuccess> => {
+  async (id: string, apiShowsProgressResetBody: ApiShowsProgressResetBody, options?: RequestInit): Promise<apiShowsProgressResetResponseSuccess> => {
     return send<apiShowsProgressResetResponseSuccess>(getApiShowsProgressResetUrl(id), {
       ...options,
       method: 'POST',
@@ -77447,7 +83143,7 @@ const getApiShowsJustwatchRefreshUrl = (id: string) => {
 
 const apiShowsJustwatchRefresh =
   (send: $Send) =>
-  async (id: string, apiShowsJustwatchRefreshBody?: unknown, options?: RequestInit): Promise<apiShowsJustwatchRefreshResponseSuccess> => {
+  async (id: string, apiShowsJustwatchRefreshBody?: undefined, options?: RequestInit): Promise<apiShowsJustwatchRefreshResponseSuccess> => {
     return send<apiShowsJustwatchRefreshResponseSuccess>(getApiShowsJustwatchRefreshUrl(id), {
       ...options,
       method: 'POST',
@@ -77518,7 +83214,7 @@ const getApiShowsReportUrl = (id: string) => {
 
 const apiShowsReport =
   (send: $Send) =>
-  async (id: string, apiShowsReportBody?: ApiShowsReportBody, options?: RequestInit): Promise<apiShowsReportResponseSuccess> => {
+  async (id: string, apiShowsReportBody: ApiShowsReportBody, options?: RequestInit): Promise<apiShowsReportResponseSuccess> => {
     return send<apiShowsReportResponseSuccess>(getApiShowsReportUrl(id), {
       ...options,
       method: 'POST',
@@ -77893,7 +83589,7 @@ const apiShowsEpisodeReport =
     id: string,
     season: number,
     episode: number,
-    apiShowsEpisodeReportBody?: ApiShowsEpisodeReportBody,
+    apiShowsEpisodeReportBody: ApiShowsEpisodeReportBody,
     options?: RequestInit,
   ): Promise<apiShowsEpisodeReportResponseSuccess> => {
     return send<apiShowsEpisodeReportResponseSuccess>(getApiShowsEpisodeReportUrl(id, season, episode), {
@@ -78249,7 +83945,7 @@ const apiShowsSeasonReport =
   async (
     id: string,
     season: number,
-    apiShowsSeasonReportBody?: ApiShowsSeasonReportBody,
+    apiShowsSeasonReportBody: ApiShowsSeasonReportBody,
     options?: RequestInit,
   ): Promise<apiShowsSeasonReportResponseSuccess> => {
     return send<apiShowsSeasonReportResponseSuccess>(getApiShowsSeasonReportUrl(id, season), {
@@ -79124,7 +84820,7 @@ const getApiSyncCollectionAddUrl = () => {
 
 const apiSyncCollectionAdd =
   (send: $Send) =>
-  async (apiSyncCollectionAddBody?: ApiSyncCollectionAddBody, options?: RequestInit): Promise<apiSyncCollectionAddResponseSuccess> => {
+  async (apiSyncCollectionAddBody: ApiSyncCollectionAddBody, options?: RequestInit): Promise<apiSyncCollectionAddResponseSuccess> => {
     return send<apiSyncCollectionAddResponseSuccess>(getApiSyncCollectionAddUrl(), {
       ...options,
       method: 'POST',
@@ -79374,7 +85070,7 @@ const getApiSyncCollectionRemoveUrl = () => {
 
 const apiSyncCollectionRemove =
   (send: $Send) =>
-  async (apiSyncCollectionRemoveBody?: ApiSyncCollectionRemoveBody, options?: RequestInit): Promise<apiSyncCollectionRemoveResponseSuccess> => {
+  async (apiSyncCollectionRemoveBody: ApiSyncCollectionRemoveBody, options?: RequestInit): Promise<apiSyncCollectionRemoveResponseSuccess> => {
     return send<apiSyncCollectionRemoveResponseSuccess>(getApiSyncCollectionRemoveUrl(), {
       ...options,
       method: 'POST',
@@ -79430,7 +85126,7 @@ const getApiSyncFavoritesAddUrl = () => {
 
 const apiSyncFavoritesAdd =
   (send: $Send) =>
-  async (apiSyncFavoritesAddBody?: ApiSyncFavoritesAddBody, options?: RequestInit): Promise<apiSyncFavoritesAddResponseSuccess> => {
+  async (apiSyncFavoritesAddBody: ApiSyncFavoritesAddBody, options?: RequestInit): Promise<apiSyncFavoritesAddResponseSuccess> => {
     return send<apiSyncFavoritesAddResponseSuccess>(getApiSyncFavoritesAddUrl(), {
       ...options,
       method: 'POST',
@@ -79488,7 +85184,7 @@ const apiSyncFavoritesUpdateItem =
   (send: $Send) =>
   async (
     listItemId: string,
-    apiSyncFavoritesUpdateItemBody?: ApiSyncFavoritesUpdateItemBody,
+    apiSyncFavoritesUpdateItemBody: ApiSyncFavoritesUpdateItemBody,
     options?: RequestInit,
   ): Promise<apiSyncFavoritesUpdateItemResponseSuccess> => {
     return send<apiSyncFavoritesUpdateItemResponseSuccess>(getApiSyncFavoritesUpdateItemUrl(listItemId), {
@@ -79554,7 +85250,7 @@ const getApiSyncFavoritesRemoveUrl = () => {
 
 const apiSyncFavoritesRemove =
   (send: $Send) =>
-  async (apiSyncFavoritesRemoveBody?: ApiSyncFavoritesRemoveBody, options?: RequestInit): Promise<apiSyncFavoritesRemoveResponseSuccess> => {
+  async (apiSyncFavoritesRemoveBody: ApiSyncFavoritesRemoveBody, options?: RequestInit): Promise<apiSyncFavoritesRemoveResponseSuccess> => {
     return send<apiSyncFavoritesRemoveResponseSuccess>(getApiSyncFavoritesRemoveUrl(), {
       ...options,
       method: 'POST',
@@ -79578,7 +85274,7 @@ const getApiSyncFavoritesReorderUrl = () => {
 
 const apiSyncFavoritesReorder =
   (send: $Send) =>
-  async (apiSyncFavoritesReorderBody?: ApiSyncFavoritesReorderBody, options?: RequestInit): Promise<apiSyncFavoritesReorderResponseSuccess> => {
+  async (apiSyncFavoritesReorderBody: ApiSyncFavoritesReorderBody, options?: RequestInit): Promise<apiSyncFavoritesReorderResponseSuccess> => {
     return send<apiSyncFavoritesReorderResponseSuccess>(getApiSyncFavoritesReorderUrl(), {
       ...options,
       method: 'POST',
@@ -79602,7 +85298,7 @@ const getApiHistoryAddUrl = () => {
 
 const apiHistoryAdd =
   (send: $Send) =>
-  async (apiHistoryAddBody?: ApiHistoryAddBody, options?: RequestInit): Promise<apiHistoryAddResponseSuccess> => {
+  async (apiHistoryAddBody: ApiHistoryAddBody, options?: RequestInit): Promise<apiHistoryAddResponseSuccess> => {
     return send<apiHistoryAddResponseSuccess>(getApiHistoryAddUrl(), {
       ...options,
       method: 'POST',
@@ -79692,7 +85388,7 @@ const getApiHistoryRemoveUrl = () => {
 
 const apiHistoryRemove =
   (send: $Send) =>
-  async (apiHistoryRemoveBody?: ApiHistoryRemoveBody, options?: RequestInit): Promise<apiHistoryRemoveResponseSuccess> => {
+  async (apiHistoryRemoveBody: ApiHistoryRemoveBody, options?: RequestInit): Promise<apiHistoryRemoveResponseSuccess> => {
     return send<apiHistoryRemoveResponseSuccess>(getApiHistoryRemoveUrl(), {
       ...options,
       method: 'POST',
@@ -79952,7 +85648,7 @@ const getApiSyncRatingsAddUrl = () => {
 
 const apiSyncRatingsAdd =
   (send: $Send) =>
-  async (apiSyncRatingsAddBody?: ApiSyncRatingsAddBody, options?: RequestInit): Promise<apiSyncRatingsAddResponseSuccess> => {
+  async (apiSyncRatingsAddBody: ApiSyncRatingsAddBody, options?: RequestInit): Promise<apiSyncRatingsAddResponseSuccess> => {
     return send<apiSyncRatingsAddResponseSuccess>(getApiSyncRatingsAddUrl(), {
       ...options,
       method: 'POST',
@@ -80042,7 +85738,7 @@ const getApiSyncRatingsRemoveUrl = () => {
 
 const apiSyncRatingsRemove =
   (send: $Send) =>
-  async (apiSyncRatingsRemoveBody?: ApiSyncRatingsRemoveBody, options?: RequestInit): Promise<apiSyncRatingsRemoveResponseSuccess> => {
+  async (apiSyncRatingsRemoveBody: ApiSyncRatingsRemoveBody, options?: RequestInit): Promise<apiSyncRatingsRemoveResponseSuccess> => {
     return send<apiSyncRatingsRemoveResponseSuccess>(getApiSyncRatingsRemoveUrl(), {
       ...options,
       method: 'POST',
@@ -80100,7 +85796,7 @@ const getApiSyncWatchlistAddUrl = () => {
 
 const apiSyncWatchlistAdd =
   (send: $Send) =>
-  async (apiSyncWatchlistAddBody?: ApiSyncWatchlistAddBody, options?: RequestInit): Promise<apiSyncWatchlistAddResponseSuccess> => {
+  async (apiSyncWatchlistAddBody: ApiSyncWatchlistAddBody, options?: RequestInit): Promise<apiSyncWatchlistAddResponseSuccess> => {
     return send<apiSyncWatchlistAddResponseSuccess>(getApiSyncWatchlistAddUrl(), {
       ...options,
       method: 'POST',
@@ -80135,7 +85831,7 @@ const getApiSyncWatchlistUpdateUrl = (params?: ApiSyncWatchlistUpdateParams) => 
 const apiSyncWatchlistUpdate =
   (send: $Send) =>
   async (
-    apiSyncWatchlistUpdateBody?: ApiSyncWatchlistUpdateBody,
+    apiSyncWatchlistUpdateBody: ApiSyncWatchlistUpdateBody,
     params?: ApiSyncWatchlistUpdateParams,
     options?: RequestInit,
   ): Promise<apiSyncWatchlistUpdateResponseSuccess> => {
@@ -80196,7 +85892,7 @@ const apiSyncWatchlistUpdateItem =
   (send: $Send) =>
   async (
     listItemId: string,
-    apiSyncWatchlistUpdateItemBody?: ApiSyncWatchlistUpdateItemBody,
+    apiSyncWatchlistUpdateItemBody: ApiSyncWatchlistUpdateItemBody,
     options?: RequestInit,
   ): Promise<apiSyncWatchlistUpdateItemResponseSuccess> => {
     return send<apiSyncWatchlistUpdateItemResponseSuccess>(getApiSyncWatchlistUpdateItemUrl(listItemId), {
@@ -80262,7 +85958,7 @@ const getApiSyncWatchlistRemoveUrl = () => {
 
 const apiSyncWatchlistRemove =
   (send: $Send) =>
-  async (apiSyncWatchlistRemoveBody?: ApiSyncWatchlistRemoveBody, options?: RequestInit): Promise<apiSyncWatchlistRemoveResponseSuccess> => {
+  async (apiSyncWatchlistRemoveBody: ApiSyncWatchlistRemoveBody, options?: RequestInit): Promise<apiSyncWatchlistRemoveResponseSuccess> => {
     return send<apiSyncWatchlistRemoveResponseSuccess>(getApiSyncWatchlistRemoveUrl(), {
       ...options,
       method: 'POST',
@@ -80286,7 +85982,7 @@ const getApiSyncWatchlistReorderUrl = () => {
 
 const apiSyncWatchlistReorder =
   (send: $Send) =>
-  async (apiSyncWatchlistReorderBody?: ApiSyncWatchlistReorderBody, options?: RequestInit): Promise<apiSyncWatchlistReorderResponseSuccess> => {
+  async (apiSyncWatchlistReorderBody: ApiSyncWatchlistReorderBody, options?: RequestInit): Promise<apiSyncWatchlistReorderResponseSuccess> => {
     return send<apiSyncWatchlistReorderResponseSuccess>(getApiSyncWatchlistReorderUrl(), {
       ...options,
       method: 'POST',
@@ -80445,7 +86141,7 @@ const getApiUsersBlockUrl = (id: string) => {
 
 const apiUsersBlock =
   (send: $Send) =>
-  async (id: string, apiUsersBlockBody?: unknown, options?: RequestInit): Promise<apiUsersBlockResponseSuccess> => {
+  async (id: string, apiUsersBlockBody?: undefined, options?: RequestInit): Promise<apiUsersBlockResponseSuccess> => {
     return send<apiUsersBlockResponseSuccess>(getApiUsersBlockUrl(id), {
       ...options,
       method: 'POST',
@@ -80775,7 +86471,7 @@ const getApiUsersFollowUrl = (id: string) => {
 
 const apiUsersFollow =
   (send: $Send) =>
-  async (id: string, apiUsersFollowBody?: unknown, options?: RequestInit): Promise<apiUsersFollowResponseSuccess> => {
+  async (id: string, apiUsersFollowBody?: undefined, options?: RequestInit): Promise<apiUsersFollowResponseSuccess> => {
     return send<apiUsersFollowResponseSuccess>(getApiUsersFollowUrl(id), {
       ...options,
       method: 'POST',
@@ -81252,7 +86948,7 @@ const getApiUsersListsCreateUrl = (id: string) => {
 
 const apiUsersListsCreate =
   (send: $Send) =>
-  async (id: string, apiUsersListsCreateBody?: ApiUsersListsCreateBody, options?: RequestInit): Promise<apiUsersListsCreateResponseSuccess> => {
+  async (id: string, apiUsersListsCreateBody: ApiUsersListsCreateBody, options?: RequestInit): Promise<apiUsersListsCreateResponseSuccess> => {
     return send<apiUsersListsCreateResponseSuccess>(getApiUsersListsCreateUrl(id), {
       ...options,
       method: 'POST',
@@ -81348,7 +87044,7 @@ const apiUsersListsListUpdate =
   async (
     id: string,
     listId: string,
-    apiUsersListsListUpdateBody?: ApiUsersListsListUpdateBody,
+    apiUsersListsListUpdateBody: ApiUsersListsListUpdateBody,
     options?: RequestInit,
   ): Promise<apiUsersListsListUpdateResponseSuccess> => {
     return send<apiUsersListsListUpdateResponseSuccess>(getApiUsersListsListUpdateUrl(id, listId), {
@@ -81430,7 +87126,7 @@ const apiUsersListsListAdd =
   async (
     id: string,
     listId: string,
-    apiUsersListsListAddBody?: ApiUsersListsListAddBody,
+    apiUsersListsListAddBody: ApiUsersListsListAddBody,
     options?: RequestInit,
   ): Promise<apiUsersListsListAddResponseSuccess> => {
     return send<apiUsersListsListAddResponseSuccess>(getApiUsersListsListAddUrl(id, listId), {
@@ -81499,7 +87195,7 @@ const apiUsersListsListUpdateItem =
     id: string,
     listId: string,
     listItemId: string,
-    apiUsersListsListUpdateItemBody?: ApiUsersListsListUpdateItemBody,
+    apiUsersListsListUpdateItemBody: ApiUsersListsListUpdateItemBody,
     options?: RequestInit,
   ): Promise<apiUsersListsListUpdateItemResponseSuccess> => {
     return send<apiUsersListsListUpdateItemResponseSuccess>(getApiUsersListsListUpdateItemUrl(id, listId, listItemId), {
@@ -81697,7 +87393,7 @@ const apiUsersListsListRemove =
   async (
     id: string,
     listId: string,
-    apiUsersListsListRemoveBody?: ApiUsersListsListRemoveBody,
+    apiUsersListsListRemoveBody: ApiUsersListsListRemoveBody,
     options?: RequestInit,
   ): Promise<apiUsersListsListRemoveResponseSuccess> => {
     return send<apiUsersListsListRemoveResponseSuccess>(getApiUsersListsListRemoveUrl(id, listId), {
@@ -81726,7 +87422,7 @@ const apiUsersListsListReorderItems =
   async (
     id: string,
     listId: string,
-    apiUsersListsListReorderItemsBody?: ApiUsersListsListReorderItemsBody,
+    apiUsersListsListReorderItemsBody: ApiUsersListsListReorderItemsBody,
     options?: RequestInit,
   ): Promise<apiUsersListsListReorderItemsResponseSuccess> => {
     return send<apiUsersListsListReorderItemsResponseSuccess>(getApiUsersListsListReorderItemsUrl(id, listId), {
@@ -81813,7 +87509,7 @@ const getApiUsersListsListLikeUrl = (id: string, listId: string) => {
 
 const apiUsersListsListLike =
   (send: $Send) =>
-  async (id: string, listId: string, apiUsersListsListLikeBody?: unknown, options?: RequestInit): Promise<apiUsersListsListLikeResponseSuccess> => {
+  async (id: string, listId: string, apiUsersListsListLikeBody?: undefined, options?: RequestInit): Promise<apiUsersListsListLikeResponseSuccess> => {
     return send<apiUsersListsListLikeResponseSuccess>(getApiUsersListsListLikeUrl(id, listId), {
       ...options,
       method: 'POST',
@@ -81879,7 +87575,7 @@ const apiUsersListsListReorder =
   async (
     id: string,
     listId: string,
-    apiUsersListsListReorderBody?: ApiUsersListsListReorderBody,
+    apiUsersListsListReorderBody: ApiUsersListsListReorderBody,
     options?: RequestInit,
   ): Promise<apiUsersListsListReorderResponseSuccess> => {
     return send<apiUsersListsListReorderResponseSuccess>(getApiUsersListsListReorderUrl(id, listId), {
@@ -81921,7 +87617,7 @@ const apiUsersListsListReport =
   async (
     id: string,
     listId: string,
-    apiUsersListsListReportBody?: ApiUsersListsListReportBody,
+    apiUsersListsListReportBody: ApiUsersListsListReportBody,
     options?: RequestInit,
   ): Promise<apiUsersListsListReportResponseSuccess> => {
     return send<apiUsersListsListReportResponseSuccess>(getApiUsersListsListReportUrl(id, listId), {
@@ -82024,7 +87720,7 @@ const apiUsersListsListConvertToSmartList =
   async (
     id: string,
     listId: string,
-    apiUsersListsListConvertToSmartListBody?: ApiUsersListsListConvertToSmartListBody,
+    apiUsersListsListConvertToSmartListBody: ApiUsersListsListConvertToSmartListBody,
     options?: RequestInit,
   ): Promise<apiUsersListsListConvertToSmartListResponseSuccess> => {
     return send<apiUsersListsListConvertToSmartListResponseSuccess>(getApiUsersListsListConvertToSmartListUrl(id, listId), {
@@ -82084,7 +87780,7 @@ const getApiUsersListsReorderUrl = (id: string) => {
 
 const apiUsersListsReorder =
   (send: $Send) =>
-  async (id: string, apiUsersListsReorderBody?: ApiUsersListsReorderBody, options?: RequestInit): Promise<apiUsersListsReorderResponseSuccess> => {
+  async (id: string, apiUsersListsReorderBody: ApiUsersListsReorderBody, options?: RequestInit): Promise<apiUsersListsReorderResponseSuccess> => {
     return send<apiUsersListsReorderResponseSuccess>(getApiUsersListsReorderUrl(id), {
       ...options,
       method: 'POST',
@@ -82399,7 +88095,7 @@ const getApiUsersReportUrl = (id: string) => {
 
 const apiUsersReport =
   (send: $Send) =>
-  async (id: string, apiUsersReportBody?: ApiUsersReportBody, options?: RequestInit): Promise<apiUsersReportResponseSuccess> => {
+  async (id: string, apiUsersReportBody: ApiUsersReportBody, options?: RequestInit): Promise<apiUsersReportResponseSuccess> => {
     return send<apiUsersReportResponseSuccess>(getApiUsersReportUrl(id), {
       ...options,
       method: 'POST',
@@ -82482,7 +88178,7 @@ const apiUsersSmartListsCreate =
   (send: $Send) =>
   async (
     id: string,
-    apiUsersSmartListsCreateBody?: ApiUsersSmartListsCreateBody,
+    apiUsersSmartListsCreateBody: ApiUsersSmartListsCreateBody,
     options?: RequestInit,
   ): Promise<apiUsersSmartListsCreateResponseSuccess> => {
     return send<apiUsersSmartListsCreateResponseSuccess>(getApiUsersSmartListsCreateUrl(id), {
@@ -82579,7 +88275,7 @@ const apiUsersSmartListsSmartListUpdate =
   async (
     id: string,
     listId: string,
-    apiUsersSmartListsSmartListUpdateBody?: ApiUsersSmartListsSmartListUpdateBody,
+    apiUsersSmartListsSmartListUpdateBody: ApiUsersSmartListsSmartListUpdateBody,
     options?: RequestInit,
   ): Promise<apiUsersSmartListsSmartListUpdateResponseSuccess> => {
     return send<apiUsersSmartListsSmartListUpdateResponseSuccess>(getApiUsersSmartListsSmartListUpdateUrl(id, listId), {
@@ -83242,7 +88938,7 @@ const getApiUsersAvatarUrl = () => {
 
 const apiUsersAvatar =
   (send: $Send) =>
-  async (apiUsersAvatarBody?: ApiUsersAvatarBody, options?: RequestInit): Promise<apiUsersAvatarResponseSuccess> => {
+  async (apiUsersAvatarBody: ApiUsersAvatarBody, options?: RequestInit): Promise<apiUsersAvatarResponseSuccess> => {
     return send<apiUsersAvatarResponseSuccess>(getApiUsersAvatarUrl(), {
       ...options,
       method: 'PUT',
@@ -83331,7 +89027,7 @@ const apiUsersHiddenAdd =
   (send: $Send) =>
   async (
     section: 'calendar' | 'progress_watched' | 'progress_collected' | 'recommendations' | 'comments' | 'dropped',
-    apiUsersHiddenAddBody?: ApiUsersHiddenAddBody,
+    apiUsersHiddenAddBody: ApiUsersHiddenAddBody,
     options?: RequestInit,
   ): Promise<apiUsersHiddenAddResponseSuccess> => {
     return send<apiUsersHiddenAddResponseSuccess>(getApiUsersHiddenAddUrl(section), {
@@ -83361,7 +89057,7 @@ const apiUsersHiddenRemoveSection =
   (send: $Send) =>
   async (
     section: 'calendar' | 'progress_watched' | 'progress_collected' | 'recommendations' | 'comments' | 'dropped',
-    apiUsersHiddenRemoveSectionBody?: ApiUsersHiddenRemoveSectionBody,
+    apiUsersHiddenRemoveSectionBody: ApiUsersHiddenRemoveSectionBody,
     options?: RequestInit,
   ): Promise<apiUsersHiddenRemoveSectionResponseSuccess> => {
     return send<apiUsersHiddenRemoveSectionResponseSuccess>(getApiUsersHiddenRemoveSectionUrl(section), {
@@ -83388,7 +89084,7 @@ const getApiUsersHiddenRemoveCalendarUrl = () => {
 const apiUsersHiddenRemoveCalendar =
   (send: $Send) =>
   async (
-    apiUsersHiddenRemoveCalendarBody?: ApiUsersHiddenRemoveCalendarBody,
+    apiUsersHiddenRemoveCalendarBody: ApiUsersHiddenRemoveCalendarBody,
     options?: RequestInit,
   ): Promise<apiUsersHiddenRemoveCalendarResponseSuccess> => {
     return send<apiUsersHiddenRemoveCalendarResponseSuccess>(getApiUsersHiddenRemoveCalendarUrl(), {
@@ -83479,7 +89175,7 @@ const getApiUsersHiddenRemoveProgressUrl = () => {
 const apiUsersHiddenRemoveProgress =
   (send: $Send) =>
   async (
-    apiUsersHiddenRemoveProgressBody?: ApiUsersHiddenRemoveProgressBody,
+    apiUsersHiddenRemoveProgressBody: ApiUsersHiddenRemoveProgressBody,
     options?: RequestInit,
   ): Promise<apiUsersHiddenRemoveProgressResponseSuccess> => {
     return send<apiUsersHiddenRemoveProgressResponseSuccess>(getApiUsersHiddenRemoveProgressUrl(), {
@@ -83701,7 +89397,7 @@ const apiUsersRequestsApprove =
   (send: $Send) =>
   async (
     id: string,
-    apiUsersRequestsApproveBody?: unknown,
+    apiUsersRequestsApproveBody?: undefined,
     params?: ApiUsersRequestsApproveParams,
     options?: RequestInit,
   ): Promise<apiUsersRequestsApproveResponseSuccess> => {
@@ -83768,7 +89464,7 @@ const getApiUsersCoverUrl = () => {
 
 const apiUsersCover =
   (send: $Send) =>
-  async (apiUsersCoverBody?: ApiUsersCoverBody, options?: RequestInit): Promise<apiUsersCoverResponseSuccess> => {
+  async (apiUsersCoverBody: ApiUsersCoverBody, options?: RequestInit): Promise<apiUsersCoverResponseSuccess> => {
     return send<apiUsersCoverResponseSuccess>(getApiUsersCoverUrl(), {
       ...options,
       method: 'PUT',
@@ -83824,7 +89520,7 @@ const getApiUsersSaveSettingsUrl = () => {
 
 const apiUsersSaveSettings =
   (send: $Send) =>
-  async (apiUsersSaveSettingsBody?: ApiUsersSaveSettingsBody, options?: RequestInit): Promise<apiUsersSaveSettingsResponseSuccess> => {
+  async (apiUsersSaveSettingsBody: ApiUsersSaveSettingsBody, options?: RequestInit): Promise<apiUsersSaveSettingsResponseSuccess> => {
     return send<apiUsersSaveSettingsResponseSuccess>(getApiUsersSaveSettingsUrl(), {
       ...options,
       method: 'PUT',
@@ -84127,7 +89823,7 @@ const getApiYounifyConnectUrl = () => {
 
 const apiYounifyConnect =
   (send: $Send) =>
-  async (apiYounifyConnectBody?: ApiYounifyConnectBody, options?: RequestInit): Promise<apiYounifyConnectResponseSuccess> => {
+  async (apiYounifyConnectBody: ApiYounifyConnectBody, options?: RequestInit): Promise<apiYounifyConnectResponseSuccess> => {
     return send<apiYounifyConnectResponseSuccess>(getApiYounifyConnectUrl(), {
       ...options,
       method: 'POST',
@@ -84173,7 +89869,7 @@ const getApiYounifyRefreshServiceUrl = () => {
 
 const apiYounifyRefreshService =
   (send: $Send) =>
-  async (apiYounifyRefreshServiceBody?: ApiYounifyRefreshServiceBody, options?: RequestInit): Promise<apiYounifyRefreshServiceResponseSuccess> => {
+  async (apiYounifyRefreshServiceBody: ApiYounifyRefreshServiceBody, options?: RequestInit): Promise<apiYounifyRefreshServiceResponseSuccess> => {
     return send<apiYounifyRefreshServiceResponseSuccess>(getApiYounifyRefreshServiceUrl(), {
       ...options,
       method: 'POST',
@@ -85194,6 +90890,292 @@ const apiShowsEpisodeCommentsDefault =
     });
   };
 
+export type apiMoviesReleasesDefaultResponse200 = {
+  data: ApiMoviesReleasesDefault200Item[];
+  status: 200;
+};
+
+export type apiMoviesReleasesDefaultResponseSuccess = apiMoviesReleasesDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiMoviesReleasesDefaultUrl = (id: string) => {
+  return `/movies/${encodeURIComponent(String(id))}/releases`;
+};
+
+const apiMoviesReleasesDefault =
+  (send: $Send) =>
+  async (id: string, options?: RequestInit): Promise<apiMoviesReleasesDefaultResponseSuccess> => {
+    return send<apiMoviesReleasesDefaultResponseSuccess>(getApiMoviesReleasesDefaultUrl(id), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiMoviesWatchnowDefaultResponse200 = {
+  data: ApiMoviesWatchnowDefault200;
+  status: 200;
+};
+
+export type apiMoviesWatchnowDefaultResponseSuccess = apiMoviesWatchnowDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiMoviesWatchnowDefaultUrl = (id: string, params?: ApiMoviesWatchnowDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/movies/${encodeURIComponent(String(id))}/watchnow?${stringifiedParams}`
+    : `/movies/${encodeURIComponent(String(id))}/watchnow`;
+};
+
+const apiMoviesWatchnowDefault =
+  (send: $Send) =>
+  async (id: string, params?: ApiMoviesWatchnowDefaultParams, options?: RequestInit): Promise<apiMoviesWatchnowDefaultResponseSuccess> => {
+    return send<apiMoviesWatchnowDefaultResponseSuccess>(getApiMoviesWatchnowDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiShowsWatchnowDefaultResponse200 = {
+  data: ApiShowsWatchnowDefault200;
+  status: 200;
+};
+
+export type apiShowsWatchnowDefaultResponseSuccess = apiShowsWatchnowDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiShowsWatchnowDefaultUrl = (id: string, params?: ApiShowsWatchnowDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/shows/${encodeURIComponent(String(id))}/watchnow?${stringifiedParams}`
+    : `/shows/${encodeURIComponent(String(id))}/watchnow`;
+};
+
+const apiShowsWatchnowDefault =
+  (send: $Send) =>
+  async (id: string, params?: ApiShowsWatchnowDefaultParams, options?: RequestInit): Promise<apiShowsWatchnowDefaultResponseSuccess> => {
+    return send<apiShowsWatchnowDefaultResponseSuccess>(getApiShowsWatchnowDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiShowsEpisodeWatchnowDefaultResponse200 = {
+  data: ApiShowsEpisodeWatchnowDefault200;
+  status: 200;
+};
+
+export type apiShowsEpisodeWatchnowDefaultResponseSuccess = apiShowsEpisodeWatchnowDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiShowsEpisodeWatchnowDefaultUrl = (id: string, season: number, episode: number, params?: ApiShowsEpisodeWatchnowDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/episodes/${encodeURIComponent(String(episode))}/watchnow?${stringifiedParams}`
+    : `/shows/${encodeURIComponent(String(id))}/seasons/${encodeURIComponent(String(season))}/episodes/${encodeURIComponent(String(episode))}/watchnow`;
+};
+
+const apiShowsEpisodeWatchnowDefault =
+  (send: $Send) =>
+  async (
+    id: string,
+    season: number,
+    episode: number,
+    params?: ApiShowsEpisodeWatchnowDefaultParams,
+    options?: RequestInit,
+  ): Promise<apiShowsEpisodeWatchnowDefaultResponseSuccess> => {
+    return send<apiShowsEpisodeWatchnowDefaultResponseSuccess>(getApiShowsEpisodeWatchnowDefaultUrl(id, season, episode, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiEpisodesWatchnowDefaultResponse200 = {
+  data: ApiEpisodesWatchnowDefault200;
+  status: 200;
+};
+
+export type apiEpisodesWatchnowDefaultResponseSuccess = apiEpisodesWatchnowDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiEpisodesWatchnowDefaultUrl = (id: string | number, params?: ApiEpisodesWatchnowDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/episodes/${encodeURIComponent(String(id))}/watchnow?${stringifiedParams}`
+    : `/episodes/${encodeURIComponent(String(id))}/watchnow`;
+};
+
+const apiEpisodesWatchnowDefault =
+  (send: $Send) =>
+  async (
+    id: string | number,
+    params?: ApiEpisodesWatchnowDefaultParams,
+    options?: RequestInit,
+  ): Promise<apiEpisodesWatchnowDefaultResponseSuccess> => {
+    return send<apiEpisodesWatchnowDefaultResponseSuccess>(getApiEpisodesWatchnowDefaultUrl(id, params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiSearchQueryDefaultResponse200 = {
+  data: ApiSearchQueryDefault200Item[];
+  status: 200;
+};
+
+export type apiSearchQueryDefaultResponseSuccess = apiSearchQueryDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiSearchQueryDefaultUrl = (params?: ApiSearchQueryDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/search?${stringifiedParams}` : `/search`;
+};
+
+const apiSearchQueryDefault =
+  (send: $Send) =>
+  async (params?: ApiSearchQueryDefaultParams, options?: RequestInit): Promise<apiSearchQueryDefaultResponseSuccess> => {
+    return send<apiSearchQueryDefaultResponseSuccess>(getApiSearchQueryDefaultUrl(params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiSearchTrendingDefaultResponse200 = {
+  data: ApiSearchTrendingDefault200Item[];
+  status: 200;
+};
+
+export type apiSearchTrendingDefaultResponseSuccess = apiSearchTrendingDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiSearchTrendingDefaultUrl = (params?: ApiSearchTrendingDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/search/recent_by_id/global?${stringifiedParams}` : `/search/recent_by_id/global`;
+};
+
+const apiSearchTrendingDefault =
+  (send: $Send) =>
+  async (params?: ApiSearchTrendingDefaultParams, options?: RequestInit): Promise<apiSearchTrendingDefaultResponseSuccess> => {
+    return send<apiSearchTrendingDefaultResponseSuccess>(getApiSearchTrendingDefaultUrl(params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiSearchExactDefaultResponse200 = {
+  data: ApiSearchExactDefault200Item[];
+  status: 200;
+};
+
+export type apiSearchExactDefaultResponseSuccess = apiSearchExactDefaultResponse200 & {
+  headers: Headers;
+};
+
+const getApiSearchExactDefaultUrl = (params?: ApiSearchExactDefaultParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/search/exact?${stringifiedParams}` : `/search/exact`;
+};
+
+const apiSearchExactDefault =
+  (send: $Send) =>
+  async (params?: ApiSearchExactDefaultParams, options?: RequestInit): Promise<apiSearchExactDefaultResponseSuccess> => {
+    return send<apiSearchExactDefaultResponseSuccess>(getApiSearchExactDefaultUrl(params), {
+      ...options,
+      method: 'GET',
+    });
+  };
+
+export type apiCommentsReactionsRemoveDefaultResponse204 = {
+  data: unknown;
+  status: 204;
+};
+
+export type apiCommentsReactionsRemoveDefaultResponseSuccess = apiCommentsReactionsRemoveDefaultResponse204 & {
+  headers: Headers;
+};
+
+const getApiCommentsReactionsRemoveDefaultUrl = (id: string) => {
+  return `/comments/${encodeURIComponent(String(id))}/reactions`;
+};
+
+const apiCommentsReactionsRemoveDefault =
+  (send: $Send) =>
+  async (id: string, options?: RequestInit): Promise<apiCommentsReactionsRemoveDefaultResponseSuccess> => {
+    return send<apiCommentsReactionsRemoveDefaultResponseSuccess>(getApiCommentsReactionsRemoveDefaultUrl(id), {
+      ...options,
+      method: 'DELETE',
+    });
+  };
+
 type $Send = <Result>(path: string, init: RequestInit) => Promise<Result>;
 
 export function createClient(options: $ClientOptions) {
@@ -85235,9 +91217,10 @@ export function createClient(options: $ClientOptions) {
       recent: apiCommentsRecent(send),
       trending: apiCommentsTrending(send),
       updates: apiCommentsUpdates(send),
+      reactionsRemoveDefault: apiCommentsReactionsRemoveDefault(send),
     },
     countries: { list: apiCountriesList(send) },
-    episodes: { report: apiEpisodesReport(send), watchnow: apiEpisodesWatchnow(send) },
+    episodes: { report: apiEpisodesReport(send), watchnow: apiEpisodesWatchnow(send), watchnowDefault: apiEpisodesWatchnowDefault(send) },
     genres: { list: apiGenresList(send) },
     languages: { list: apiLanguagesList(send) },
     lists: {
@@ -85298,6 +91281,8 @@ export function createClient(options: $ClientOptions) {
       updatedIds: apiMoviesUpdatedIds(send),
       watched: apiMoviesWatched(send),
       commentsDefault: apiMoviesCommentsDefault(send),
+      releasesDefault: apiMoviesReleasesDefault(send),
+      watchnowDefault: apiMoviesWatchnowDefault(send),
     },
     networks: { list: apiNetworksList(send) },
     notes: {
@@ -85343,6 +91328,9 @@ export function createClient(options: $ClientOptions) {
       exact: apiSearchExact(send),
       trending: apiSearchTrending(send),
       recentAdd: apiSearchRecentAdd(send),
+      queryDefault: apiSearchQueryDefault(send),
+      trendingDefault: apiSearchTrendingDefault(send),
+      exactDefault: apiSearchExactDefault(send),
     },
     seasons: { report: apiSeasonsReport(send) },
     shows: {
@@ -85408,6 +91396,8 @@ export function createClient(options: $ClientOptions) {
       commentsDefault: apiShowsCommentsDefault(send),
       seasonCommentsDefault: apiShowsSeasonCommentsDefault(send),
       episodeCommentsDefault: apiShowsEpisodeCommentsDefault(send),
+      watchnowDefault: apiShowsWatchnowDefault(send),
+      episodeWatchnowDefault: apiShowsEpisodeWatchnowDefault(send),
     },
     smartLists: {
       summary: apiSmartListsSummary(send),

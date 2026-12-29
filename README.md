@@ -31,7 +31,7 @@ const plays = await client.history.list({ type: 'movies', id: '17' }, { page: 1 
 Use `client.search.query('show,movie', { query: 'Fargo' })` for one mixed page with server ranking. Use `sync.watchlistAll()`, `sync.ratingsByType('movies')` and `sync.historyAll({ page: 1 })` when filters are absent. The [contract corrections](https://github.com/dvcol/trakt-http-client/blob/main/contracts/README.md) list the supported shorter paths. Keep the type and `ids.trakt` together when selecting a result. A title, date or result position alone cannot distinguish remakes. Read pagination from the response headers. A person result has a name and a separate Trakt ID.
 
 ```ts
-const params = { query: 'Preview', page: 1, limit: 10, extended: 'images' };
+const params = { query: 'Preview', page: 1, limit: 10, extended: 'images' } as const;
 const page = await client.search.query('show', params, { signal });
 const pages = page.headers.get('X-Pagination-Page-Count');
 const people = await client.search.query('person', { query: 'Alex' }, { signal });
@@ -40,7 +40,7 @@ const people = await client.search.query('person', { query: 'Alex' }, { signal }
 For a selected show, use its ID throughout. Season and episode paths take **numbers within the show**, including season zero for specials. Keep each returned Trakt ID for actions on that specific record. List calls include the requested extended data without a second call per row.
 
 ```ts
-const details = { extended: 'full,images' };
+const details = { extended: 'full,images' } as const;
 const show = await client.shows.summary(showId, details, { signal });
 const seasons = await client.shows.seasons(showId, details, { signal });
 const season = await client.shows.seasonInfo(showId, seasonNumber, details, { signal });

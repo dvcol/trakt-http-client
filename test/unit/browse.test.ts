@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { HttpError } from '../../src/index.ts';
 import { captured, fixture, GRANT } from './fixture.ts';
 
-const FULL = { extended: 'full,images' };
+const FULL = { extended: 'full,images' } as const;
 const HEADERS = { 'X-Pagination-Page-Count': '5' };
 const MOVIES = [
   { type: 'movie', score: 9, movie: { title: 'Tide & Time', year: 1998, ids: { trakt: 41 } } },

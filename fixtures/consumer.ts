@@ -22,7 +22,7 @@ const client = createTrakt({
     }
     if (url === 'https://api.trakt.tv/users/me/lists/2/items?limit=25') return Response.json([]);
     if (url === 'https://api.trakt.tv/movies/trending?page=1&limit=20') return movies;
-    if (url === 'https://api.trakt.tv/search/show%2Cmovie?query=Preview') return search;
+    if (url === 'https://api.trakt.tv/search/show,movie?query=Preview') return search;
     assert.equal(url, 'https://api.trakt.tv/shows/42/seasons/0/episodes/1?extended=full%2Cimages');
     return episode;
   },
@@ -42,3 +42,17 @@ const [playback] = progress.data;
 assert.ok(playback);
 const removed = await client.sync.progressDropMovie(playback.id);
 assert.equal(removed.status, NO_CONTENT);
+
+// Compile against the installed declarations without performing any writes.
+type Watchlist = Parameters<typeof client.sync.watchlistAdd>;
+type Follow = Parameters<typeof client.users.follow>;
+type WatchNow = Parameters<typeof client.movies.watchnowDefault>;
+const inputChecks: [Watchlist, Follow, WatchNow] = [
+  // @ts-expect-error The native write requires a JSON body.
+  [],
+  // @ts-expect-error Bodyless requests reserve this slot for undefined.
+  ['me', { unexpected: true }],
+  // @ts-expect-error Watch-now links are ordered strings.
+  ['4', { links: ['direct'] }],
+];
+assert.ok(inputChecks.length);

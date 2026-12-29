@@ -16,6 +16,14 @@ The December 2026 audit compared the [native TypeScript contracts](https://githu
 
 Calendar target parameters already cover both v1 scopes. Translation paths with a language suffix, saved filters and old recommendation routes have insufficient evidence for restoring a route from v1 alone. History removal already has both payloads in the contract. Its public API belongs in the account client.
 
+## Native requests
+
+[The OpenAPI exporter](https://github.com/trakt/trakt-api/blob/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/openapi/generateOpenApi.ts) omits body requiredness. [The input corrections](../scripts/inputs.ts) require 61 bodies, keep both optional Younify payloads and reserve the existing body argument as `undefined` on 11 bodyless methods. Remove the overlay when export preserves the native distinction.
+
+[Extended selections](../scripts/extended.json) group the 167 affected operations by the ordered flags in the [native factory](https://github.com/trakt/trakt-api/tree/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts/_internal/request/extendedQuerySchemaFactory.ts). Spaces separate flags. A comma inside a flag stays part of that selection. Generate nonempty ordered subsets for these and watch-now links until upstream publishes the literal unions. We also allow individual `full` and `images` on search and `full` on cast reads for existing callers. Use literal query values or `as const` for shared options. Keep fields widened by the native [asString helper](https://github.com/trakt/trakt-api/tree/638f3e8538d665e9b81c6b4a0e08ede20d27b808/projects/api/src/contracts/_internal/z.ts) open to strings.
+
+Native requests can omit country on releases and four watch-now routes, type on three searches and reaction on comment deletion. Keep each `Default` variant separate until the shorter route is published. Only the search path uses literal CSV delimiters. These URL checks use intercepted fetch. The reaction description still asks for an explicit value, so prefer the explicit delete until server support for omission is confirmed.
+
 ## Updating
 
 1. Run `pnpm run update:contract` and review snapshot changes. Only add an exception with specific evidence and a regression case in [corrections.test.ts](../test/unit/corrections.test.ts).
