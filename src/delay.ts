@@ -5,7 +5,9 @@ async function delay(milliseconds: number, signal?: AbortSignal | null): Promise
   const elapsed = Promise.withResolvers<undefined>();
   const timer = globalThis.setTimeout(elapsed.resolve, milliseconds, undefined);
   const cancel = (): void => {
-    elapsed.reject(cancellation?.reason);
+    // Preserve the timer error contract even when the caller supplied a string as the abort reason.
+    const error = new Error('The operation was aborted', { cause: cancellation?.reason });
+    elapsed.reject(Object.assign(error, { name: 'AbortError', code: 'ABORT_ERR' }));
   };
   cancellation?.addEventListener('abort', cancel, { once: true });
   try {

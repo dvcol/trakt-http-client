@@ -142,15 +142,16 @@ describe('device sign-in', () => {
     expect(save).toHaveBeenCalledExactlyOnceWith(GRANT);
   });
 
-  it('stops before the next request on cancellation', async () => {
+  it.each([undefined, 'route'])('stops polling with an AbortError when cancelled with %s', async (reason) => {
     expect.assertions(2);
     const { client, request } = fixture();
     request.mockResolvedValueOnce(Response.json(DEVICE));
     const device = await client.oauth.startDevice();
     const controller = new AbortController();
     const polling = client.oauth.poll(device, controller.signal);
-    controller.abort();
-    await expect(polling).rejects.toMatchObject({ name: 'AbortError' });
+    controller.abort(reason);
+    const cause: unknown = controller.signal.reason;
+    await expect(polling).rejects.toMatchObject({ name: 'AbortError', code: 'ABORT_ERR', cause });
     expect(request).toHaveBeenCalledOnce();
   });
 
