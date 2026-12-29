@@ -47,5 +47,6 @@ it('generates every operation and exposes each data method through the account c
   const generated = createClient({ baseUrl: 'https://api.invalid' });
   const { client } = fixture();
   expect(names(generated)).toHaveLength(operations.length);
-  expect(names({ ...client })).toStrictEqual(names(generated).filter((name) => !name.startsWith('oauth.')));
+  const data = names(generated).filter((name) => !name.startsWith('oauth.'));
+  expect(names({ ...client }).toSorted()).toStrictEqual([...data, 'history.removePlays', 'history.removeTitles'].toSorted());
 });

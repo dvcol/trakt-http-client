@@ -20,6 +20,57 @@ it.each([{ ids: '42' }, { ids: [42] }, { ids: [{ toJSON: (): string => '42' }] }
   },
 );
 
+describe('history removal scope', () => {
+  it('keeps the original and explicit play methods on the same exact-ID path', async () => {
+    expect.assertions(2);
+    const { client, request } = fixture();
+    request.mockResolvedValueOnce(Response.json({}));
+    expect(client.history.removePlays).toBe(client.history.remove);
+    await client.history.removePlays([SECOND]);
+    expect(captured(request, 0).body).toBe(`{"ids":[${SECOND}]}`);
+  });
+
+  it.each([
+    { movies: [{ ids: { trakt: 17 } }] },
+    { shows: [{ ids: { trakt: 7 } }] },
+    { seasons: [{ ids: { trakt: 18 } }] },
+    { episodes: [{ ids: { trakt: 13 } }] },
+  ])('removes titles using the explicit media group %j', async (selection) => {
+    expect.assertions(3);
+    const { client, request } = fixture();
+    request.mockResolvedValueOnce(Response.json({ deleted: {} }));
+    await client.history.removeTitles(selection);
+    expect(captured(request, 0).url).toBe('https://api.trakt.tv/sync/history/remove');
+    expect(request.mock.calls[0]?.[1]?.method).toBe('POST');
+    expect(captured(request, 0).body).toBe(JSON.stringify(selection));
+  });
+
+  const movie = { ids: { trakt: 17 } };
+  it('rejects mixed media groups even when supplied as a variable', async () => {
+    expect.assertions(2);
+    const { client, request } = fixture();
+    const mixed = { movies: [movie], shows: [movie] };
+    // @ts-expect-error Title removal requires exactly one media group.
+    await expect(client.history.removeTitles(mixed)).rejects.toThrow();
+    expect(request).not.toHaveBeenCalled();
+  });
+  it.each([
+    {},
+    { movies: [] },
+    { movies: [movie, movie] },
+    { movies: [movie], ids: [FIRST] },
+    { movies: [{ ids: { trakt: 0 } }] },
+    { episodes: [{ ids: { trakt: Number.MAX_SAFE_INTEGER + 1 } }] },
+    { shows: [{ ...movie, seasons: [{ number: 1 }] }] },
+  ])('refuses to broaden ambiguous selections %j', async (selection) => {
+    expect.assertions(2);
+    const { client, request } = fixture();
+    // @ts-expect-error Exercise invalid JavaScript callers at the public boundary.
+    await expect(client.history.removeTitles(selection)).rejects.toThrow();
+    expect(request).not.toHaveBeenCalled();
+  });
+});
+
 describe('history', () => {
   it('keeps distinct plays past the safe integer range and removes only selected IDs', async () => {
     expect.assertions(4);

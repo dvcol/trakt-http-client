@@ -22,7 +22,7 @@ const plays = await client.history.list({ type: 'movies', id: '17' }, { page: 1 
 ```
 
 - [PKCE](https://developer.trakt.tv/docs/pkce) uses a fresh verifier and state. Starting either sign-in flow cancels any earlier attempt, including an exchange in flight. A completed login or sign-out cancels outstanding API requests so reads cannot retry under another account. For device sign-in, show the user the verification URL and user code from `startDevice()`, then call `poll(device, signal)` once with the exact returned object. Use `refresh()` or `revoke()` on the same OAuth client. Explicit refreshes and expired reads share one rotation. Cancelling one caller stops its wait. Signing out cancels pending sign-ins and waits for any credential write already in progress. Device polling honors `Retry-After` and stops if the next attempt would reach the expiry time.
-- API methods return data, headers and status. Rejected authenticated reads share an in-flight refresh. Writes are never replayed. Each viewing has an exact decimal string ID. Pass only selected viewing IDs to `history.remove(ids)`.
+- API methods return data, headers and status. Rejected authenticated reads share an in-flight refresh. Writes are never replayed. Each viewing has an exact decimal string ID. Pass only selected viewing IDs to `history.removePlays(ids)`. The existing `history.remove(ids)` calls the same method.
 - There is no response cache. Supply a common `RateLimit` for separate clients that share a [rate limit](https://developer.trakt.tv/docs/rate-limiting). Keep title freshness, account activity and artwork caches in the consuming application.
 - For API failures, catch `HttpError` from the package root and inspect `error.response.status`. Rate-limited reads retry within the client's existing limits. OAuth errors remain separate.
 
@@ -49,6 +49,12 @@ const episode = await client.shows.episodeSummary(showId, seasonNumber, episodeN
 ```
 
 Movie search uses `client.search.query('movie', params)` and `client.movies.summary(movieId, details)`. Treat missing years, artwork and descriptions as normal. Consumers choose which images to retrieve and cache.
+
+## Removing history
+
+Use `history.removePlays(['9007199254740993'])` for one recorded play. This leaves other plays of that title alone.
+
+**`history.removeTitles({ movies: [{ ids: { trakt: 17 } }] })` removes every play of the selected movie.** Choose exactly one of `movies`, `shows`, `seasons` or `episodes` and provide distinct positive Trakt media IDs. Selecting a show includes all its episodes. To target specific episodes use their IDs directly. The client rejects mixed selections and nested filters before sending a request.
 
 ## Development
 
