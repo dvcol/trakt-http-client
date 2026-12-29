@@ -21,8 +21,10 @@ interface Endpoint {
   name: string;
   route: Route;
   id: string;
+  tags: string[];
   fields: string[];
 }
+const TAGS = z.array(z.string());
 const SEGMENT = /:(?<field>\w+)/gu;
 
 /** Keep both native definitions even when the exporter overwrites the first one. */
@@ -47,7 +49,7 @@ function endpoint(paths: Paths, name: string, route: Route): Endpoint {
       assert.ok(paths[shorter]?.[route.method.toLowerCase()], `Missing optional ${route.method} ${shorter} for ${name}`);
     }
   }
-  return { name, route, fields, id: operation.operationId };
+  return { name, route, fields, id: operation.operationId, tags: TAGS.parse(operation.tags) };
 }
 
 function endpoints(paths: Paths, tree: unknown): Endpoint[] {
@@ -70,7 +72,7 @@ function variants(paths: Paths, entries: Endpoint[]): Endpoint[] {
       const entry = source === undefined ? undefined : original.get(source);
       assert.ok(entry, `Review missing native source for ${id}`);
       const fields = entry.fields.filter((field) => path.includes(`{${field}}`));
-      return { name: entry.name, route: entry.route, id, fields };
+      return { name: entry.name, route: entry.route, id, fields, tags: TAGS.parse(operation.tags) };
     });
 }
 export { endpoints, variants };

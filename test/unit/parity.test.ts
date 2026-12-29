@@ -1,9 +1,10 @@
 import type { Equal, ResponseShape, Shape } from '../../scripts/parity-types.ts';
 import { expect, expectTypeOf, it } from 'vitest';
 import { endpoints, variants } from '../../scripts/native.ts';
+import { signatures } from '../../scripts/signatures.ts';
 
 const SCHEMA = { method: 'GET', path: '/movies/:id', responses: { 200: {} } };
-const OPERATION = { operationId: 'getMoviesSummary', responses: { 200: {} } };
+const OPERATION = { tags: ['movies'], operationId: 'getMoviesSummary', responses: { 200: {} } };
 const PATHS = { '/movies/{id}': { get: OPERATION } };
 
 it('detects native methods, statuses and optional variants missing from the snapshot', () => {
@@ -47,4 +48,11 @@ it('rejects a detached variant and nested fields lost from its response', () => 
   expectTypeOf<
     [Equal<Native, Page>, Equal<Native, Missing>, Equal<Native, Required>, Equal<Native, NonNullableTitle>, Equal<Native, Rounded>]
   >().toEqualTypeOf<[true, false, false, false, false]>();
+});
+
+it('uses the first contract tag and preserves unrelated operation names during parity checks', () => {
+  expect.assertions(1);
+  const paths = { '/movies/{id}': { get: { ...OPERATION, operationId: 'getPopular' } } };
+  const routes = endpoints(paths, { catalog: { popular: SCHEMA } });
+  expect(routes.flatMap((entry) => signatures(entry))).toContain("type apiMoviesGetPopularMethod = Api['movies']['getPopular'];");
 });

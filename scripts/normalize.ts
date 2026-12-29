@@ -1,6 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
 
+const PARAMETER = z.looseObject({ in: z.string(), name: z.string(), schema: z.looseObject({}) });
+const MEDIA = z.looseObject({ schema: z.looseObject({}) });
+const JSON_BODY = z.looseObject({ content: z.looseObject({ 'application/json': MEDIA }) });
 const OPERATION = z.looseObject({
   operationId: z.string().min(1),
   responses: z.record(z.string(), z.looseObject({})),
@@ -72,4 +75,4 @@ async function loadContract(): Promise<z.infer<typeof DOCUMENT>> {
   return parseContract(JSON.parse(snapshot));
 }
 
-export { loadContract, normalize, parseContract };
+export { JSON_BODY, loadContract, normalize, PARAMETER, parseContract };

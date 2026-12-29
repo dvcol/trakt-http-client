@@ -1,6 +1,7 @@
 import type { loadContract } from './normalize.ts';
 import assert from 'node:assert/strict';
 import { z } from 'zod';
+import { JSON_BODY } from './normalize.ts';
 
 type Paths = Awaited<ReturnType<typeof loadContract>>['paths'];
 const KEYS = z.array(z.string()).nonempty();
@@ -36,16 +37,23 @@ function correctNulls(value: unknown): void {
   for (const field of Object.values(value)) correctNulls(field);
 }
 
-function correctResponses(paths: Paths): void {
-  correctDistribution(paths);
-  for (const methods of Object.values(paths)) for (const operation of Object.values(methods)) correctNulls(operation.responses);
+/** The pinned exporter uses {} for z.undefined(). Verify each top-level payload against native parity. */
+function correctPayload(response: Record<string, unknown>): Record<string, unknown> {
+  const media = JSON_BODY.safeParse(response);
+  if (!media.success) return response;
+  const { schema } = media.data.content['application/json'];
+  if (Object.keys(schema).length === 0) schema['x-undefined'] = true;
+  return media.data;
 }
 
-/** Every empty response schema at the pinned revision represents z.undefined(), including the short reaction route. */
-function emptyResponses(source: string): string {
-  const count = 117;
-  const placeholder = /\bdata: unknown\b/gu;
-  assert.equal([...source.matchAll(placeholder)].length, count, 'Review empty response emission');
-  return source.replaceAll(placeholder, 'data: undefined');
+function correctResponses(paths: Paths): void {
+  correctDistribution(paths);
+  for (const methods of Object.values(paths)) {
+    for (const { responses } of Object.values(methods)) {
+      correctNulls(responses);
+      for (const [status, response] of Object.entries(responses)) responses[status] = correctPayload(response);
+    }
+  }
 }
-export { correctResponses, emptyResponses };
+
+export { correctResponses };

@@ -67,20 +67,10 @@ function encode(body: string): string {
   return JSON.stringify({ ...payload, attached_to: { ...target, id: integerToken(target.id) } });
 }
 
-const SEARCH_PATH = /^\/search\/(?:recent_by_id\/global\/)?[a-z]+(?:%2C[a-z]+)+(?:\/exact)?$/u;
-
-/** Only the search type segment uses literal comma separators. Preserve encoded query and ID data. */
-function searchUrl(input: RequestInfo | URL): RequestInfo | URL {
-  if (!(input instanceof URL) || !SEARCH_PATH.test(input.pathname)) return input;
-  const url = new URL(input);
-  url.pathname = url.pathname.replaceAll('%2C', ',');
-  return url;
-}
-
 /** Apply exact integer encoding before reserving a write slot or sending credentials. */
 function exactRequests(request: typeof fetch): typeof fetch {
   return async (input, init): Promise<Response> => {
-    if (init?.method !== 'POST' || typeof init.body !== 'string') return request(searchUrl(input), init);
+    if (init?.method !== 'POST' || typeof init.body !== 'string') return request(input, init);
     return request(input, { ...init, body: encode(init.body) });
   };
 }

@@ -7,3 +7,5 @@ minimumReleaseAgeExclude:
 allowBuilds:
   # Tests use the platform binary installed by pnpm without running a download script.
   esbuild: false
+  # Draft only. Remove this exact build pin when the generator release replaces the preview.
+  '@dvcol/open-api-fetch-client@https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/d4136534a25b12ae8b1efae48d9d069c42dde95e': true

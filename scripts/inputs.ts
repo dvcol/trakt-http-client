@@ -1,13 +1,11 @@
 import type { loadContract } from './normalize.ts';
 import assert from 'node:assert/strict';
-import { z } from 'zod';
+import type { z } from 'zod';
+import { JSON_BODY, PARAMETER } from './normalize.ts';
 import extended from './extended.json' with { type: 'json' };
 
 type Operation = Awaited<ReturnType<typeof loadContract>>['paths'][string][string];
 
-const MEDIA = z.looseObject({ schema: z.looseObject({}) });
-const BODY = z.looseObject({ content: z.looseObject({ 'application/json': MEDIA }) });
-const PARAMETER = z.looseObject({ in: z.string(), name: z.string(), schema: z.looseObject({}) });
 const OPTIONAL = new Set(['postYounifyRefresh', 'postYounifyRefreshAll']);
 const EMPTY = new Set([
   'postUsersFollow',
@@ -49,34 +47,38 @@ function correctLinks(parameters: z.infer<typeof PARAMETER>[], id: string): void
 }
 
 /** The Zod custom schema stores its literal type only in the native TypeScript declarations. */
-function correctQuery(operation: Operation): void {
+function correctQuery(operation: Operation, parameters: z.infer<typeof PARAMETER>[]): void {
   const fields = EXTENDED.get(operation.operationId);
   if (fields === undefined) return;
-  const parameters = PARAMETER.array().parse(operation.parameters);
   const value = parameters.find((parameter) => parameter.in === 'query' && parameter.name === 'extended');
   assert.ok(value, `Review missing extended for ${operation.operationId}`);
   assert.deepEqual(value.schema, { nullable: true }, `Review extended for ${operation.operationId}`);
   value.schema = { type: 'string', nullable: true, enum: extendedValues(operation.operationId, fields) };
   correctLinks(parameters, operation.operationId);
+}
+
+/** Only nullable path arguments represent an omitted segment in the native client. */
+function correctParameters(operation: Operation): void {
+  if (operation.parameters === undefined) return;
+  const parameters = PARAMETER.array().parse(operation.parameters);
+  correctQuery(operation, parameters);
+  for (const parameter of parameters) {
+    if (parameter.in === 'path' && parameter.schema.nullable === true) parameter.schema['x-omit-if-null'] = true;
+  }
   operation.parameters = parameters;
 }
 
 /** The exporter never sets requestBody.required, even for an object or a union that rejects undefined. */
 function correctInput(operation: Operation): void {
-  correctQuery(operation);
+  correctParameters(operation);
   if (operation.requestBody === undefined) return;
-  const body = BODY.parse(operation.requestBody);
+  const body = JSON_BODY.parse(operation.requestBody);
   assert.equal(body.required, undefined, `Review request body for ${operation.operationId}`);
   const empty = Object.keys(body.content['application/json'].schema).length === 0;
   assert.equal(empty, EMPTY.has(operation.operationId), `Review empty body for ${operation.operationId}`);
-  if (!empty && !OPTIONAL.has(operation.operationId)) operation.requestBody = { ...body, required: true };
+  if (empty) body.content['application/json'].schema['x-undefined'] = true;
+  else if (!OPTIONAL.has(operation.operationId)) body.required = true;
+  operation.requestBody = body;
 }
 
-/** Preserve the argument position for request options when z.undefined() became an empty JSON schema. */
-function emptyBodies(source: string): string {
-  const placeholder = /Body\?: unknown\b/gu;
-  assert.equal([...source.matchAll(placeholder)].length, EMPTY.size, 'Review empty body emission');
-  return source.replaceAll(placeholder, 'Body?: undefined');
-}
-
-export { correctInput, emptyBodies };
+export { correctInput };

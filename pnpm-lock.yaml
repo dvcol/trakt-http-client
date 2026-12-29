@@ -207,6 +207,9 @@ importers:
       '@dvcol/lint-config':
         specifier: 1.0.0
         version: 1.0.0(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)(typescript@7.1.2))(@commitlint/config-conventional@21.3.0)(@commitlint/types@21.3.0)(oxfmt@0.83.0)(oxlint@1.98.0)(tsrs@7.1.0)
+      '@dvcol/open-api-generator':
+        specifier: github:dvcol/open-api-fetch-client#d4136534a25b12ae8b1efae48d9d069c42dde95e
+        version: '@dvcol/open-api-fetch-client@https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/d4136534a25b12ae8b1efae48d9d069c42dde95e(orval@8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7))'
       '@faker-js/faker':
         specifier: 10.3.0
         version: 10.3.0
@@ -419,6 +422,16 @@ packages:
 
   '@dvcol/open-api-fetch-client@1.1.0':
     resolution: {integrity: sha512-UiH3nijQY0Huz5qlnsahyTq94rOfY+SJ4J0KmkHjbfgsUa8TP29alm7Jm9GOdNNMV4AL7GrIiGukLFtfugUpbg==}
+    engines: {node: '>=26.0.0'}
+    peerDependencies:
+      orval: 8.54.0
+    peerDependenciesMeta:
+      orval:
+        optional: true
+
+  '@dvcol/open-api-fetch-client@https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/d4136534a25b12ae8b1efae48d9d069c42dde95e':
+    resolution: {gitHosted: true, integrity: sha512-WDIXoYnVfTseUiT52MPtQGHXeqAk7KBQtra8foJCXk8qbWeiZGsOEsKBC/M3D1a14XNgbniLg9pYkuz2/k9Aig==, tarball: https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/d4136534a25b12ae8b1efae48d9d069c42dde95e}
+    version: 1.1.0
     engines: {node: '>=26.0.0'}
     peerDependencies:
       orval: 8.54.0
@@ -2506,6 +2519,10 @@ snapshots:
       tsrs: 7.1.0
 
   '@dvcol/open-api-fetch-client@1.1.0(orval@8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7))':
+    optionalDependencies:
+      orval: 8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
+
+  '@dvcol/open-api-fetch-client@https://codeload.github.com/dvcol/open-api-fetch-client/tar.gz/d4136534a25b12ae8b1efae48d9d069c42dde95e(orval@8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7))':
     optionalDependencies:
       orval: 8.54.0(@faker-js/faker@10.3.0)(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
 
