@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { env } from 'node:process';
 
+import { build } from 'esbuild';
 import { execa as run } from 'execa';
 import { describe, expect, it } from 'vitest';
 
@@ -42,13 +43,24 @@ describe('packed Trakt client', () => {
   }
 
   it(
-    'resolves public declarations and runs natively without the generator or a cache',
+    'checks public declarations, bundles for browsers and runs natively without the generator',
     async () => {
-      expect.assertions(1);
+      expect.assertions(2);
       await using sandbox = await mkdtempDisposable(path.join(tmpdir(), 'trakt-consumer-'));
       const cwd = sandbox.path;
       await install(cwd);
       await run('pnpm', ['exec', 'tsc', '--noEmit'], { cwd });
+      // Resolve the installed package as a browser would. Built-in Node imports must fail this bundle.
+      const browser = await build({
+        absWorkingDir: cwd,
+        entryPoints: [manifest.name],
+        platform: 'browser',
+        tsconfigRaw: {},
+        format: 'esm',
+        bundle: true,
+        write: false,
+      });
+      expect(browser.outputFiles).toHaveLength(1);
       const result = await run(process.execPath, ['consumer.ts'], { cwd });
       expect(result.exitCode).toBe(0);
     },

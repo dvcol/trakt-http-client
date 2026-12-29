@@ -1,18 +1,15 @@
-import type { ApiOauthAuthorizeParams } from './generated/api.ts';
-
+import type { OAuthAttemptStore } from './authorization.ts';
 import type { GrantSession, GrantStore } from './session.ts';
-
-import { createHash, randomBytes } from 'node:crypto';
-import { setTimeout as delay } from 'node:timers/promises';
 
 import { z } from 'zod';
 
 import { OAuthError, authorizedFetch } from './error.ts';
 import { createClient } from './generated/api.ts';
+import { authorize, consume, memoryStore } from './authorization.ts';
+import { delay } from './delay.ts';
 import { decode } from './identifiers.ts';
 
 const ORIGIN = 'https://auth.trakt.tv';
-const ENTROPY = 32;
 const SECOND = 1000;
 const PENDING = 400;
 const SLOW_DOWN = 429;
@@ -29,12 +26,7 @@ interface OAuthOptions extends GrantStore {
   clientId: string;
   redirectUri: string;
   fetch?: typeof globalThis.fetch;
-}
-
-interface Authorization {
-  state: string;
-  verifier: string;
-  url: string;
+  attempts?: OAuthAttemptStore;
 }
 
 interface Device extends z.infer<typeof DEVICE> {
@@ -47,26 +39,8 @@ type Endpoints = ReturnType<typeof createClient>['oauth'];
 async function waitForDevice(device: Device, interval: number, signal?: AbortSignal): Promise<void> {
   signal?.throwIfAborted();
   if (Date.now() + interval >= device.expiresAt) throw new OAuthError(PENDING, 'expired_token');
-  await delay(interval, undefined, { signal });
+  await delay(interval, signal);
   if (Date.now() >= device.expiresAt) throw new OAuthError(PENDING, 'expired_token');
-}
-
-/** Generate independent state and verifier values for each browser login. */
-function begin(options: OAuthOptions): Authorization {
-  const verifier = randomBytes(ENTROPY).toString('base64url');
-  const state = randomBytes(ENTROPY).toString('base64url');
-  const challenge = createHash('sha256').update(verifier).digest('base64url');
-  const params = {
-    client_id: options.clientId,
-    response_type: 'code',
-    redirect_uri: options.redirectUri,
-    state,
-    code_challenge: challenge,
-    code_challenge_method: 'S256',
-  } satisfies ApiOauthAuthorizeParams;
-  const url = new URL('/oauth/authorize', ORIGIN);
-  url.search = new URLSearchParams(params).toString();
-  return { state, verifier, url: url.href };
 }
 
 /** A malformed token response can include credential fragments in a JSON syntax error. */
@@ -84,26 +58,29 @@ class OAuth {
   readonly #options: OAuthOptions;
   readonly #api: Endpoints;
   readonly #session: GrantSession;
-  #pending: Authorization | Device | undefined;
+  readonly #attempts: OAuthAttemptStore;
+  #pending: Device | undefined;
 
   public constructor(options: OAuthOptions, session: GrantSession) {
     this.#options = options;
+    this.#attempts = options.attempts ?? memoryStore();
     this.#session = session;
     this.#api = createClient({ baseUrl: ORIGIN, fetch: authorizedFetch(options.fetch ?? globalThis.fetch), decode: decodeGrant }).oauth;
   }
 
   public authorize(): string {
     this.#session.beginLogin();
-    this.#pending = begin(this.#options);
-    return this.#pending.url;
+    this.#pending = undefined;
+    this.#attempts.clear();
+    return authorize(this.#options, this.#attempts);
   }
 
   /** Consume state once. Keep the exact configured redirect URI for both grant types. */
   public async exchange(code: string, state: string, signal?: AbortSignal): Promise<void> {
-    const pending = this.#pending;
-    if (!pending || !('state' in pending) || state !== pending.state || !code) throw new OAuthError(PENDING, 'invalid_callback');
-    this.#pending = undefined;
-    await this.#token({ code, code_verifier: pending.verifier, grant_type: 'authorization_code' }, this.#session.loginSignal(signal));
+    if (!code || !state) throw new OAuthError(PENDING, 'invalid_callback');
+    const lifetime = this.#session.loginSignal(signal);
+    const verifier = consume(this.#options, this.#attempts, state);
+    await this.#token({ code, code_verifier: verifier, grant_type: 'authorization_code' }, lifetime);
   }
 
   public async refresh(signal?: AbortSignal): Promise<void> {
@@ -126,6 +103,7 @@ class OAuth {
   public async startDevice(signal?: AbortSignal): Promise<Device> {
     this.#session.beginLogin(signal);
     this.#pending = undefined;
+    this.#attempts.clear();
     const lifetime = this.#session.loginSignal(signal);
     const result = await this.#api.deviceCode({ client_id: this.#options.clientId }, { signal: lifetime });
     lifetime.throwIfAborted();
@@ -161,9 +139,15 @@ class OAuth {
   public async revoke(signal?: AbortSignal): Promise<void> {
     signal?.throwIfAborted();
     this.#pending = undefined;
-    await this.#session.revoke(async (token) => {
+    // A storage failure must not leave the current session or an in-flight sign-in active.
+    const revoking = this.#session.revoke(async (token) => {
       await this.#api.revoke({ client_id: this.#options.clientId, token }, { ...(signal && { signal }) });
     });
+    try {
+      this.#attempts.clear();
+    } finally {
+      await revoking;
+    }
   }
 }
 

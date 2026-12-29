@@ -1,4 +1,4 @@
-import { setTimeout as delay } from 'node:timers/promises';
+import { delay } from './delay.ts';
 
 import { z } from 'zod';
 
@@ -40,7 +40,7 @@ class RateLimit {
     const nextRead = this.#reads.length >= READ_LIMIT ? (this.#reads[0] ?? now) + WINDOW : now;
     const wait = Math.max(this.#after, read ? nextRead : this.#nextWrite) - now;
     if (wait > 0) {
-      await delay(wait, undefined, { signal: signal ?? undefined });
+      await delay(wait, signal);
       await this.reserve(read, signal);
       return;
     }

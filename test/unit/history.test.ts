@@ -104,6 +104,21 @@ describe('history', () => {
     expect(ids).toStrictEqual([FIRST, SECOND]);
     expect(page.data[0]?.movie.ids.trakt).toBe(17);
   });
+});
+
+describe('history conflicts', () => {
+  it('ignores object key order but preserves nested array order for repeat plays', async () => {
+    expect.assertions(2);
+    const { client, request } = fixture();
+    const item = { id: 17, details: { title: 'Preview', tags: ['first', 'second'] } };
+    const repeated = { details: { tags: ['first', 'second'], title: 'Preview' }, id: 17 };
+    request.mockResolvedValueOnce(Response.json([item, repeated]));
+    const page = await client.history.list(MOVIE);
+    expect(page.data).toHaveLength(1);
+    repeated.details.tags.reverse();
+    request.mockResolvedValueOnce(Response.json([item, repeated]));
+    await expect(client.history.list(MOVIE)).rejects.toThrow('Conflicting history entries');
+  });
 
   it('refuses different titles claiming the same viewing', async () => {
     expect.assertions(1);

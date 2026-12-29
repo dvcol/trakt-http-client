@@ -5,15 +5,6 @@ import { fixture, GRANT } from './fixture.ts';
 
 const ENTRY = { movies: [{ title: 'Test' }] };
 
-// Node's promise timers bypass Vitest's global clock. Route this suite's waits through it.
-vi.mock('node:timers/promises', () => ({
-  setTimeout: async (milliseconds: number): Promise<void> => {
-    const timer = Promise.withResolvers<boolean>();
-    globalThis.setTimeout(timer.resolve, milliseconds, true);
-    await timer.promise;
-  },
-}));
-
 beforeEach(() => {
   vi.useFakeTimers();
 });

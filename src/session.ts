@@ -1,7 +1,5 @@
 import type { ApiOauthToken200 } from './generated/api.ts';
 
-import { addAbortListener } from 'node:events';
-
 import { z } from 'zod';
 
 import { OAuthError } from './error.ts';
@@ -32,13 +30,16 @@ async function waitForRotation(rotation: Promise<void>, signal?: AbortSignal): P
     return;
   }
   const cancelled = Promise.withResolvers<never>();
-  const listener = addAbortListener(signal, () => {
-    cancelled.reject(signal.reason);
-  });
+  const cancellation = AbortSignal.any([signal]);
+  const cancel = (): void => {
+    cancelled.reject(cancellation.reason);
+  };
+  if (cancellation.aborted) cancel();
+  else cancellation.addEventListener('abort', cancel, { once: true });
   try {
     await Promise.race([rotation, cancelled.promise]);
   } finally {
-    listener[Symbol.dispose]();
+    cancellation.removeEventListener('abort', cancel);
   }
 }
 
