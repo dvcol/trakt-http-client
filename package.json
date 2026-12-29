@@ -39,6 +39,7 @@
     "update:contract": "node scripts/update.ts",
     "generate": "node scripts/generate.ts",
     "check:generated": "node scripts/generate.ts --check",
+    "check:parity": "node scripts/parity.ts",
     "build": "tsc -p tsconfig.build.json",
     "pack:tarball": "pnpm pack --out trakt-http-client.tgz",
     "format": "oxfmt --write",

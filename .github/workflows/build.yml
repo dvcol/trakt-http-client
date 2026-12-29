@@ -56,6 +56,52 @@ jobs:
       - name: ${{ matrix.name }}
         run: pnpm exec turbo run "${{ matrix.task }}"
 
+  parity:
+    name: 🔎 Native contract parity
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⛙ Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 🧱 Install the SDK tools
+        uses: dvcol/ci-tools/actions/setup@v2.0.0
+
+      - name: Read the reviewed Trakt revision
+        id: native
+        run: |
+          grep -Ex '[0-9a-f]{40}' contracts/native-revision
+          echo "ref=$(cat contracts/native-revision)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the native schemas
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: trakt/trakt-api
+          ref: ${{ steps.native.outputs.ref }}
+          path: .local/trakt-api
+          persist-credentials: false
+
+      - name: Install Bun for the upstream exporter
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install only the native contract workspaces
+        working-directory: .local/trakt-api
+        run: bun install --ignore-scripts --frozen-lockfile --filter @trakt/api --filter @trakt/openapi
+
+      - name: Compare native declarations with the SDK
+        run: pnpm run check:parity
+
+      # Compare source without executing an unreviewed revision, including changes invisible in OpenAPI.
+      - name: Flag changes since the pinned revision
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        working-directory: .local/trakt-api
+        run: |
+          git fetch --depth=1 origin master
+          git diff --exit-code --stat HEAD FETCH_HEAD -- projects/api/src projects/openapi bun.lock
+
   verify:
     name: 🧪 Generate and verify
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
